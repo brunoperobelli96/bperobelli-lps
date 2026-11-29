@@ -91,13 +91,14 @@
     .step { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem; transition: border-color 0.3s var(--ease); }
     .step:hover { border-color: var(--accent-border); }
     .step-head { display: flex; gap: 1rem; align-items: flex-start; }
+    .step-head > div { min-width: 0; }
     .step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); font-weight: 800; display: grid; place-items: center; }
     .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.3; }
     .step p { font-size: 0.92rem; color: var(--text-muted); }
     .step p + p { margin-top: 0.5rem; }
     .step strong { color: var(--text); }
     .code { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-left: 2px solid var(--accent); border-radius: 6px; padding: 0.9rem 5.5rem 0.9rem 1rem; margin-top: 0.9rem; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 0.78rem; color: #BBF7D0; white-space: pre-wrap; word-break: break-word; }
-    .prompt { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-radius: 8px; padding: 0.9rem 5.5rem 0.9rem 1rem; margin-top: 0.9rem; font-size: 0.9rem; color: var(--text); font-style: italic; }
+    .prompt { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-radius: 8px; padding: 0.9rem 5.5rem 0.9rem 1rem; margin-top: 0.9rem; font-size: 0.9rem; color: var(--text); font-style: italic; overflow-wrap: anywhere; }
     .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; min-height: 32px; background: var(--text-faint); border: none; border-radius: 6px; color: var(--text); cursor: pointer; font-family: 'Figtree', sans-serif; font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.7rem; font-style: normal; }
     .copy-btn:hover { background: var(--accent); color: #062b14; }
     .copy-btn.copied { background: #10B981; color: #fff; }
@@ -255,7 +256,7 @@
       <div class="section-header fade-in">
         <span class="eyebrow">Passo a passo</span>
         <h2>Instale em 2 passos</h2>
-        <p class="lead">É o jeito que o próprio criador do Founder ensina. Funciona melhor no aplicativo do Claude no computador ou no Claude Code, onde ele consegue criar arquivos.</p>
+        <p class="lead">É o jeito que o próprio criador do Founder ensina, feito no Claude Code, que consegue criar os arquivos das skills no seu computador.</p>
         <span class="selo partes">◐ Confirmado em partes, teremos que testar!</span>
       </div>
       <div class="steps">
@@ -263,8 +264,8 @@
           <div class="step-head">
             <span class="step-num">1</span>
             <div>
-              <h3>Abra uma conversa nova no Claude e cole o link com o pedido</h3>
-              <div class="prompt">https://github.com/Jakeschincariol/founder-skill install skill</div>
+              <h3>Abra o Claude Code e cole o link com o pedido</h3>
+              <div class="prompt">https://github.com/Jakeschincariol/founder-skill instala essa skill pra mim</div>
             </div>
           </div>
         </div>
@@ -273,8 +274,8 @@
             <span class="step-num">2</span>
             <div>
               <h3>Confira se as skills apareceram</h3>
-              <p>Digite <strong>/founder</strong> no chat. Se aparecer a lista com as 11 skills, está pronto.</p>
-              <p>Usa o Claude Code? Também dá pra instalar com estas duas linhas:</p>
+              <p>Digite <strong>/founder</strong> no Claude Code. Se aparecer a lista com as 11 skills, está pronto.</p>
+              <p>Prefere instalar como plugin? Também dá com estas duas linhas:</p>
               <div class="code">/plugin marketplace add Jakeschincariol/founder-skill
 /plugin install founder-skill@founder-skill</div>
             </div>
