@@ -76,7 +76,9 @@
 
     section { padding: 5rem 0; }
     section.elevated { background: var(--bg-elevated); }
-    #sete-dias, #oito-horas { scroll-margin-top: 72px; }
+    #sete-dias, #oito-horas, #carreira { scroll-margin-top: 72px; }
+    .course .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .course a.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--accent-border); }
     .section-header { max-width: 680px; margin-bottom: 2.5rem; }
     .section-header h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.75rem; }
     .section-header h2 .accent { color: var(--accent); font-style: italic; }
@@ -149,6 +151,12 @@
               <span class="desc">Anthropic, Google, Microsoft, Meta, J.P. Morgan e mais. Cursos curtos de empresas gigantes.</span>
               <span class="go">Ver a lista <span aria-hidden="true">↓</span></span>
             </button>
+            <button class="choice" onclick="scrollToSection('carreira')">
+              <span class="big">5</span>
+              <span class="title">5 certificações pra conseguir emprego</span>
+              <span class="desc">Anthropic, GitHub, Google, AWS e IBM. Provas e certificados oficiais que pesam no currículo.</span>
+              <span class="go">Ver as 5 <span aria-hidden="true">↓</span></span>
+            </button>
           </div>
 
           <div class="hero-meta">
@@ -167,6 +175,7 @@
             <li>Lista de 8 cursos curtos de empresas grandes</li>
             <li>Anthropic, Google, Microsoft, Meta, Salesforce</li>
             <li>Simulações de trabalho da Deloitte e do J.P. Morgan</li>
+            <li>5 certificações oficiais pra conseguir emprego</li>
             <li>Link direto para a inscrição de cada curso</li>
           </ul>
         </aside>
@@ -297,6 +306,62 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
         <p><strong>Dica:</strong> a maioria dos cursos está em inglês. Abra no Chrome e use o tradutor da página para acompanhar em português.</p>
       </div>
+    </div>
+  </section>
+
+  <section id="carreira" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Trilha 3 · Currículo</span>
+        <h2>5 certificações de IA pra <span class="accent">conseguir emprego</span></h2>
+        <p>Diferente das trilhas acima, aqui são credenciais oficiais que as empresas reconhecem. O estudo dá pra fazer de graça; a prova ou o certificado costumam ser pagos. Preços em dólar, conferidos em novembro de 2026.</p>
+      </div>
+      <ol class="course-list">
+        <li class="course fade-in">
+          <div class="course-top"><span class="step">1/5</span><span class="provider">Anthropic</span></div>
+          <h3>Claude Certified Architect – Foundations</h3>
+          <p>Para quem monta sistemas com o Claude: agentes, API e MCP. A prova é feita pelo programa de parceiros da Anthropic: a sua empresa entra de graça e você faz pela conta dela. Os cursos de preparo são grátis.</p>
+          <div class="tags"><span class="tag">US$ 125 a prova</span><span class="tag">Prova de 2 h</span><span class="tag">Via empresa parceira</span></div>
+          <div class="links">
+            <a class="btn" href="https://www.claude.com/blog/four-role-based-claude-certifications" target="_blank" rel="noopener">Ver a certificação <span aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="https://claude.com/partners" target="_blank" rel="noopener">Programa de parceiros <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="course fade-in">
+          <div class="course-top"><span class="step">2/5</span><span class="provider">GitHub</span></div>
+          <h3>GitHub Foundations</h3>
+          <p>O básico de Git e GitHub, que todo projeto de verdade usa. Estudante verificado no GitHub Education pode receber o voucher da prova de graça, enquanto houver estoque.</p>
+          <div class="tags"><span class="tag">US$ 99 · estudante grátis</span><span class="tag">Prova de 100 min</span><span class="tag">Em português</span></div>
+          <div class="links">
+            <a class="btn" href="https://learn.microsoft.com/pt-br/credentials/certifications/github-foundations/" target="_blank" rel="noopener">Ver a prova <span aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="https://education.github.com/experiences/foundations_certificate" target="_blank" rel="noopener">Voucher de estudante <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="course fade-in">
+          <div class="course-top"><span class="step">3/5</span><span class="provider">Google</span></div>
+          <h3>Google AI Essentials</h3>
+          <p>Curso do Google para usar IA no trabalho do dia a dia, sem experiência nenhuma. No final você recebe o certificado do Google. Tem 7 dias de teste grátis no Coursera e auxílio financeiro.</p>
+          <div class="tags"><span class="tag">US$ 49/mês (Coursera)</span><span class="tag">Menos de 10 h</span><span class="tag">Sem experiência</span></div>
+          <a class="btn" href="https://www.coursera.org/google-certificates/ai-essentials-google" target="_blank" rel="noopener">Acessar curso <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="course fade-in">
+          <div class="course-top"><span class="step">4/5</span><span class="provider">AWS</span></div>
+          <h3>AWS Certified AI Practitioner</h3>
+          <p>A certificação oficial de IA da Amazon, nível inicial. O material de preparo (cursos e simulado de 20 questões) é grátis no AWS Skill Builder.</p>
+          <div class="tags"><span class="tag">US$ 100 a prova</span><span class="tag">Prova de 90 min</span><span class="tag">Preparo grátis</span></div>
+          <div class="links">
+            <a class="btn" href="https://aws.amazon.com/certification/certified-ai-practitioner/" target="_blank" rel="noopener">Ver a prova <span aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="https://aws.amazon.com/certification/certification-prep/" target="_blank" rel="noopener">Preparo grátis <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="course fade-in">
+          <div class="course-top"><span class="step">5/5</span><span class="provider">IBM</span></div>
+          <h3>IBM Generative AI Engineering</h3>
+          <p>A mais técnica das cinco: são 16 cursos sobre como construir com IA generativa. Alguns cursos dá pra fazer de graça sem certificado; o certificado com o selo da IBM é pago, com auxílio financeiro.</p>
+          <div class="tags"><span class="tag">16 cursos</span><span class="tag">~6 meses, 6 h/semana</span><span class="tag">Certificado pago</span></div>
+          <a class="btn" href="https://www.coursera.org/professional-certificates/ibm-generative-ai-engineering" target="_blank" rel="noopener">Acessar curso <span aria-hidden="true">↗</span></a>
+        </li>
+      </ol>
     </div>
   </section>
 
