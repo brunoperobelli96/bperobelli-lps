@@ -4,705 +4,807 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090023">
-<title>Guia do Muse: 14 coisas que a IA da Meta faz por você · Bruno Perobelli</title>
-<meta name="description" content="O Muse, agente de IA da Meta, faz compra, reserva e e-mail no seu lugar. Veja os 14 usos detalhados, 14 prompts prontos e um checklist de segurança antes de liberar o acesso.">
+<title>Guia do Muse: 49 pedidos prontos pra copiar · Bruno Perobelli</title>
+<meta name="description" content="49 pedidos prontos pra copiar e colar no Muse, o agente de IA da Meta, separados por categoria: conteúdo, métricas, direct, negócio, compras e dia a dia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <style>
 :root {
   --accent: #06B6D4;
+  --accent-soft: rgba(6,182,212,0.12);
+  --accent-line: rgba(6,182,212,0.35);
+  --violet: #8A45FB;
   --bg: #090023;
   --bg-elevated: #0e0030;
   --surface: #110035;
+  --surface-2: #160042;
+  --line: rgba(255,255,255,0.08);
   --text: #f0eaff;
-  --text-muted: #8b7faa;
+  --text-muted: #a99ec7;
   --text-faint: #3d3560;
+  --ok: #10B981;
   --ease: cubic-bezier(0.22,1,0.36,1);
+  --nav-h: 60px;
 }
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Figtree', sans-serif;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 64px); }
+body { background: var(--bg); color: var(--text); font-family: 'Figtree', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
-
-.skip-link {
-  position: absolute; top: -40px; left: 1rem;
-  background: var(--accent); color: #090023;
-  padding: 0.5rem 1rem; border-radius: 0 0 6px 6px;
-  font-weight: 700; z-index: 200; transition: top 0.2s;
-}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; top: -48px; left: 1rem; background: var(--accent); color: var(--bg); padding: 0.6rem 1rem; border-radius: 0 0 6px 6px; font-weight: 700; z-index: 200; transition: top 0.2s; }
 .skip-link:focus { top: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* NAV */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px clamp(1rem,5vw,2rem);
-  background: rgba(9,0,35,0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-}
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1rem,5vw,2rem); background: rgba(9,0,35,0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .nav-brand { display: flex; align-items: center; gap: 10px; }
-.nav-mark {
-  width: 30px; height: 30px; border-radius: 8px;
-  background: var(--accent); color: #090023;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 0.7rem; letter-spacing: -0.02em; flex-shrink: 0;
-}
+.nav-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.7rem; flex-shrink: 0; }
 .nav-name { font-size: 0.88rem; font-weight: 600; }
 .nav-name small { color: var(--text-muted); font-weight: 400; }
-.nav-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(6,182,212,0.12);
-  border: 1px solid rgba(6,182,212,0.35);
-  color: var(--accent);
-  font-size: 0.78rem; font-weight: 700;
-  padding: 7px 14px; border-radius: 999px; min-height: 44px;
-  transition: border-color 0.2s, background 0.2s;
-}
+.nav-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent); font-size: 0.8rem; font-weight: 700; padding: 0 14px; border-radius: 999px; min-height: 40px; transition: background 0.2s, border-color 0.2s; }
 .nav-badge:hover { background: rgba(6,182,212,0.2); border-color: var(--accent); }
 
-/* WRAP */
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1rem,5vw,2rem); }
 
 /* HERO */
-.hero {
-  padding: clamp(5rem,12vw,8rem) 0 clamp(3rem,7vw,5rem);
-  position: relative; overflow: hidden;
-}
-.hero-blob {
-  position: absolute; border-radius: 50%;
-  filter: blur(120px); pointer-events: none;
-}
-.hero-blob.b1 {
-  width: 600px; height: 600px;
-  background: var(--accent);
-  top: -260px; right: -180px; opacity: 0.15;
-}
-.hero-blob.b2 {
-  width: 440px; height: 440px;
-  background: #8A45FB;
-  bottom: -200px; left: -120px; opacity: 0.12;
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: clamp(2rem,5vw,3.5rem);
-  align-items: start;
-  position: relative; z-index: 2;
-}
-.eyebrow {
-  font-size: 0.75rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--accent);
-  font-weight: 700; margin-bottom: 1rem;
-}
-.hero h1 {
-  font-size: clamp(1.9rem,4vw,3rem);
-  font-weight: 800; letter-spacing: -0.04em;
-  line-height: 1.1; margin-bottom: 1rem;
-}
+.hero { padding: calc(var(--nav-h) + clamp(2.5rem,7vw,4.5rem)) 0 clamp(2.5rem,6vw,4rem); position: relative; overflow: hidden; }
+.hero-blob { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; }
+.hero-blob.b1 { width: 600px; height: 600px; background: var(--accent); top: -260px; right: -180px; opacity: 0.15; }
+.hero-blob.b2 { width: 440px; height: 440px; background: var(--violet); bottom: -200px; left: -120px; opacity: 0.12; }
+.hero-grid { display: grid; grid-template-columns: 1fr 340px; gap: clamp(2rem,5vw,3.5rem); align-items: start; position: relative; z-index: 2; }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(2rem,4.4vw,3.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 1.1rem; }
 .accent { color: var(--accent); font-style: italic; }
-.hero .sub {
-  font-size: 1.05rem; color: var(--text-muted);
-  max-width: 520px; line-height: 1.6;
-}
-
-/* HERO ACTIONS */
-.hero-actions {
-  display: flex; align-items: center;
-  gap: 1rem; flex-wrap: wrap;
-  margin-top: 1.75rem;
-}
-.cta-primary {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: var(--accent); color: #090023;
-  font-family: 'Figtree', sans-serif;
-  font-weight: 700; font-size: 0.95rem;
-  padding: 0.875rem 1.5rem; min-height: 44px;
-  border-radius: 8px; text-decoration: none;
-  cursor: pointer; border: none;
-  transition: opacity 0.2s;
-}
+.hero .sub { font-size: 1.06rem; color: var(--text-muted); max-width: 540px; }
+.hero .sub strong { color: var(--text); }
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+.cta-primary, .download-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: inherit; font-weight: 700; font-size: 0.95rem; padding: 0 1.4rem; min-height: 48px; border-radius: 10px; cursor: pointer; transition: opacity 0.2s, background 0.2s, color 0.2s; }
+.cta-primary { background: var(--accent); color: var(--bg); border: none; }
 .cta-primary:hover { opacity: 0.88; }
-.cta-primary:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.download-btn { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+.download-btn:hover { background: var(--accent); color: var(--bg); }
+.download-btn svg { width: 16px; height: 16px; }
+.hero-meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.hero-meta div { display: flex; flex-direction: column; gap: 4px; }
+.meta-valor { font-size: 1.75rem; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.meta-label { font-size: 0.82rem; color: var(--text-muted); }
 
-/* DOWNLOAD BTN */
-.download-btn {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: transparent;
-  border: 1.5px solid var(--accent); border-radius: 8px;
-  color: var(--accent); cursor: pointer;
-  font-family: 'Figtree', sans-serif;
-  font-size: 0.875rem; font-weight: 700;
-  padding: 0 1.25rem; min-height: 44px;
-  transition: background 0.2s, color 0.2s;
-  text-decoration: none;
-}
-.download-btn:hover { background: var(--accent); color: #090023; }
-.download-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.download-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+/* INDICE (card lateral) */
+.side-card { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 14px; padding: 1.25rem; }
+.side-card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0.25rem 0.5rem 0.75rem; }
+.side-card ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.side-card a { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0 0.6rem; border-radius: 8px; font-size: 0.92rem; color: var(--text-muted); transition: background 0.2s, color 0.2s; }
+.side-card a:hover { background: var(--accent-soft); color: var(--text); }
+.side-card .ic { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; }
+.side-card a span { flex: 1; }
+.side-card b { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); background: rgba(255,255,255,0.06); border-radius: 999px; padding: 1px 9px; font-variant-numeric: tabular-nums; }
 
-/* HERO META */
-.hero-meta {
-  display: flex; gap: 2rem; flex-wrap: wrap;
-  margin-top: 2rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid rgba(255,255,255,0.07);
-}
-.hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
-.meta-valor {
-  font-size: 1.75rem; font-weight: 800;
-  color: var(--accent); letter-spacing: -0.03em; line-height: 1;
-}
-.meta-label { font-size: 0.8rem; color: var(--text-muted); }
+/* COMO USAR */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0 0 clamp(2.5rem,6vw,3.5rem); }
+.passo { display: flex; gap: 0.9rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; }
+.passo-n { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.passo h2 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.2rem; }
+.passo p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+.passo mark, .prompt mark { background: rgba(6,182,212,0.16); color: var(--accent); border-radius: 4px; padding: 0 3px; font-style: normal; font-weight: 600; }
 
-/* SIDE CARD */
-.side-card {
-  background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-top: 2px solid var(--accent);
-  border-radius: 14px;
-  padding: 1.5rem;
-  position: sticky; top: 80px;
-}
-.side-card-title {
-  font-size: 0.78rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--accent); margin-bottom: 1rem;
-}
-.side-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-.side-card li a {
-  display: flex; align-items: flex-start; gap: 0.6rem;
-  font-size: 0.86rem; color: var(--text-muted); line-height: 1.4;
-  min-height: 28px; transition: color 0.2s;
-}
-.side-card li a:hover { color: var(--text); }
-.side-num {
-  flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px;
-  background: rgba(6,182,212,0.12); color: var(--accent);
-  font-size: 0.7rem; font-weight: 800;
-  display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
-}
+/* BARRA DE CATEGORIAS */
+.catbar { position: sticky; top: var(--nav-h); z-index: 90; background: rgba(9,0,35,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.catbar-inner { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem clamp(1rem,5vw,2rem); max-width: 1120px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.catbar-inner::-webkit-scrollbar { display: none; }
+.chip, .filtro { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.95rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-muted); font-family: inherit; font-size: 0.84rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.chip b { font-weight: 700; color: var(--text-faint); color: rgba(240,234,255,0.45); font-variant-numeric: tabular-nums; }
+.chip:hover, .chip.ativo { color: var(--text); border-color: var(--accent-line); background: var(--accent-soft); }
+.filtro { position: sticky; left: 0; z-index: 2; border-color: var(--accent-line); color: var(--accent); background: #0d0a2e; box-shadow: -40px 0 0 #090023, 10px 0 14px rgba(9,0,35,0.95); }
+.filtro[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.filtro svg { width: 15px; height: 15px; }
+.sep { display: none; flex-shrink: 0; width: 1px; height: 22px; background: var(--line); }
 
-/* SECTIONS */
-section { padding: clamp(3rem,7vw,5rem) 0; }
+/* CATEGORIAS */
+.lista { padding: clamp(2rem,5vw,3rem) 0 clamp(3rem,7vw,5rem); }
+.cat + .cat { margin-top: clamp(2.75rem,6vw,4rem); }
+.cat-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.cat-icon { flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+.cat-icon svg { width: 24px; height: 24px; }
+.cat-head h2 { font-size: clamp(1.3rem,2.6vw,1.7rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; display: flex; align-items: center; gap: 0.6rem; }
+.cat-count { font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.cat-head p { color: var(--text-muted); font-size: 0.93rem; margin-top: 0.15rem; }
+.pedidos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.pedido { display: flex; flex-direction: column; gap: 0.85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem 1.15rem 1.1rem; transition: border-color 0.2s; }
+.pedido:hover { border-color: var(--accent-line); }
+.pedido.car { border-color: rgba(138,69,251,0.4); }
+.pedido-top { display: grid; grid-template-columns: 34px 1fr; gap: 0.35rem 0.8rem; align-items: center; }
+.pedido-num { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.pedido h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.tag-car { grid-column: 2; justify-self: start; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #c4a5ff; background: rgba(138,69,251,0.14); border: 1px solid rgba(138,69,251,0.4); padding: 2px 9px; border-radius: 999px; }
+.prompt { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.92rem; color: #d8cff0; line-height: 1.6; }
+.copy-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 1rem; border-radius: 8px; border: 1px solid var(--accent-line); background: transparent; color: var(--accent); font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; touch-action: manipulation; }
+.copy-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.copy-btn.copied { background: var(--ok); color: #fff; border-color: var(--ok); }
+.lista.so-carrossel .pedido:not(.car), .lista.so-carrossel .cat:not(:has(.car)) { display: none; }
+.lista.so-carrossel .cat + .cat { margin-top: 2rem; }
+
+/* SECOES DE APOIO */
+section.bloco { padding: clamp(3rem,7vw,5rem) 0; }
 section.alt { background: var(--bg-elevated); }
-.section-header { margin-bottom: 2.5rem; }
-.section-header h2 {
-  font-size: clamp(1.4rem,2.8vw,2rem);
-  font-weight: 800; letter-spacing: -0.03em; margin-top: 0.5rem;
-}
-.section-header .lead {
-  color: var(--text-muted); font-size: 0.95rem;
-  margin-top: 0.6rem; max-width: 600px; line-height: 1.6;
-}
-
-/* STATUS LEGEND */
-.legend {
-  display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem;
-  margin-bottom: 1.5rem; font-size: 0.8rem; color: var(--text-muted);
-}
-.legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
-
-/* USOS (accordion) */
-.usos-list { display: flex; flex-direction: column; gap: 0.85rem; }
-.uso {
-  background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-left: 3px solid var(--accent);
-  border-radius: 12px;
-  transition: border-color 0.2s;
-}
-.uso:hover, .uso[open] { border-color: var(--accent); }
-.uso summary {
-  list-style: none; cursor: pointer;
-  display: grid; grid-template-columns: 40px 1fr auto 20px;
-  gap: 0 1rem; align-items: center;
-  padding: 1.1rem 1.25rem; min-height: 44px;
-}
-.uso summary::-webkit-details-marker { display: none; }
-.uso summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
-.uso-badge {
-  width: 40px; height: 40px;
-  background: rgba(6,182,212,0.12);
-  border: 1px solid rgba(6,182,212,0.3);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; font-weight: 800; color: var(--accent);
-}
-.uso h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; }
-.uso summary .tag { max-width: 210px; }
-.legend .tag { max-width: none; }
-.uso-chevron { width: 18px; height: 18px; color: var(--text-muted); transition: transform 0.25s var(--ease); }
-.uso[open] .uso-chevron { transform: rotate(180deg); }
-.uso-body { padding: 0 1.25rem 1.4rem 5.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
-.uso-body h4 {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem;
-}
-.uso-body p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-.uso-ex {
-  background: rgba(0,0,0,0.35);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 8px; padding: 0.85rem 1rem;
-  font-size: 0.88rem; color: var(--text-muted); font-style: italic; line-height: 1.6;
-}
-.uso-note { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
-
-/* STATUS TAGS */
-.tag {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
-  padding: 3px 10px; border-radius: 999px; line-height: 1.3; text-align: left;
-  border: 1px solid transparent;
-}
-.tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.tag.ok { color: #10B981; background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.35); }
-.tag.part { color: #F59E0B; background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.35); }
-
-/* CHECKLIST / EXTRAS */
-.extras-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 1rem;
-}
-.extra-card {
-  background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-top: 2px solid var(--accent);
-  border-radius: 12px;
-  padding: 1.25rem;
-}
-.extra-card-icon {
-  width: 36px; height: 36px;
-  background: rgba(6,182,212,0.1);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 0.75rem;
-  color: var(--accent);
-}
+.section-header { margin-bottom: 2rem; }
+.section-header h2 { font-size: clamp(1.4rem,2.8vw,2rem); font-weight: 800; letter-spacing: -0.03em; margin-top: 0.5rem; }
+.section-header .lead { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.6rem; max-width: 640px; }
+.info-grid, .extras-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.info-card, .extra-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+.extra-card { border-top: 2px solid var(--accent); }
+.info-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+.info-card p, .extra-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+.info-card strong { color: var(--text); }
+.extra-card-icon { width: 36px; height: 36px; background: var(--accent-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; color: var(--accent); }
 .extra-card-icon svg { width: 18px; height: 18px; }
-.extra-card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.4rem; }
-.extra-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-
-/* INFO CARDS (disponibilidade) */
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 1rem;
-}
-.info-card {
-  background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 12px;
-  padding: 1.25rem;
-}
-.info-card:hover { border-color: var(--accent); }
-.info-label {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem;
-}
-.info-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
-.info-card strong { color: var(--text); font-weight: 700; }
-.fontes { margin-top: 2rem; font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+.extra-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+.fontes { margin-top: 1.75rem; font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
 .fontes a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-/* PROMPTS */
-.prompts-list { display: flex; flex-direction: column; gap: 1.25rem; }
-.prompt-card {
-  background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-top: 2px solid var(--accent);
-  border-radius: 12px;
-  padding: 1.5rem;
-}
-.prompt-num {
-  font-size: 0.72rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--accent); margin-bottom: 0.4rem;
-}
-.prompt-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.9rem; }
-.prompt-box {
-  background: rgba(0,0,0,0.35);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 8px;
-  padding: 1rem;
-  font-size: 0.88rem; color: var(--text-muted);
-  line-height: 1.65; font-style: italic;
-  position: relative;
-}
-.aviso {
-  margin-top: 1.5rem; font-size: 0.82rem; color: var(--text-muted);
-  border-left: 2px solid var(--text-faint); padding-left: 1rem; line-height: 1.6;
-}
-
-/* COPY BTN */
-.copy-btn {
-  position: absolute; top: 0.5rem; right: 0.5rem;
-  background: var(--text-faint);
-  border: none; border-radius: 6px;
-  color: var(--text-muted); cursor: pointer;
-  font-family: 'Figtree', sans-serif;
-  font-size: 0.68rem; font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0 0.6rem; min-height: 44px;
-  display: inline-flex; align-items: center;
-  transition: background 0.15s, color 0.15s;
-  white-space: nowrap;
-}
-.copy-btn:hover { background: var(--accent); color: #090023; }
-.copy-btn:focus-visible { outline: 2px solid var(--accent); border-radius: 4px; }
-.copy-btn.copied { background: #10B981; color: #fff; }
-
-/* FOOTER */
-footer {
-  padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem);
-  border-top: 1px solid rgba(255,255,255,0.07);
-  text-align: center;
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-}
+footer { padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem); border-top: 1px solid var(--line); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; min-height: 44px; }
-.footer-note { color: var(--text-faint); font-size: 0.78rem; }
+.footer-note { color: var(--text-muted); font-size: 0.8rem; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-@media (max-width: 900px) {
+@media (min-width: 1024px) {
+  .catbar-inner { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .filtro { position: static; box-shadow: none; }
+}
+@media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .side-card { position: static; }
+  .passos { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .pedidos { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .uso summary { grid-template-columns: 40px 1fr 20px; }
-  .uso summary .tag { grid-column: 2 / 4; grid-row: 2; justify-self: start; margin-top: 0.35rem; max-width: none; }
-  .uso-body { padding-left: 1.25rem; }
+  .nav-name small { display: none; }
+  .hero-actions { flex-direction: column; }
+  .cta-primary, .download-btn { width: 100%; }
   .hero-meta { gap: 1.25rem; }
   .meta-valor { font-size: 1.4rem; }
-  .hero-actions { flex-direction: column; align-items: stretch; }
-  .cta-primary, .download-btn { width: 100%; justify-content: center; }
+  .copy-btn { align-self: stretch; justify-content: center; }
+  .side-card { display: none; }
 }
 </style>
 </head>
 <body>
 
-<a href="#main" class="skip-link">Pular para o conteúdo</a>
+<a href="#pedidos" class="skip-link">Pular para os pedidos</a>
 
 <nav class="nav" aria-label="Navegação principal">
   <div class="nav-brand">
     <span class="nav-mark" aria-hidden="true">BP</span>
     <span class="nav-name">Bruno Perobelli <small>· IA aplicada</small></span>
   </div>
-  <a href="https://instagram.com/bperobelli" target="_blank" rel="noopener" class="nav-badge">
-    @bperobelli
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="14" height="14" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-  </a>
+  <a href="https://instagram.com/bperobelli" target="_blank" rel="noopener" class="nav-badge">@bperobelli</a>
 </nav>
 
 <main id="main">
-
   <header class="hero">
     <div class="hero-blob b1" aria-hidden="true"></div>
     <div class="hero-blob b2" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">IA APLICADA · AGENTES</p>
-          <h1>O agente da Meta que trabalha <span class="accent">por você</span></h1>
-          <p class="sub">O Muse faz compra, reserva e e-mail no seu lugar, e continua trabalhando com o app fechado. Veja o que ele faz, como liberar o acesso com segurança e o que pedir pra ele primeiro.</p>
+        <div>
+          <p class="eyebrow">Muse da Meta · pedidos prontos</p>
+          <h1>49 coisas pra pedir pro Muse, <span class="accent">prontas pra copiar</span></h1>
+          <p class="sub">Eu sou o Bruno, e todo dia eu mostro um jeito fácil de usar IA. Aqui estão todos os pedidos que eu separei pro Muse, organizados por categoria. <strong>É só copiar, colar no Muse e trocar o que está entre colchetes.</strong></p>
           <div class="hero-actions">
-            <a href="#usos" class="cta-primary">Ver os 14 usos ↓</a>
-            <button class="download-btn" onclick="gerarPDF()">
+            <a href="#pedidos" class="cta-primary">Ver os 49 pedidos ↓</a>
+            <button type="button" class="download-btn" onclick="gerarPDF()">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-              Baixar PDF
+              Baixar PDF com os 49
             </button>
           </div>
           <div class="hero-meta">
-            <div class="hero-meta-item">
-              <span class="meta-valor">8 set</span>
-              <span class="meta-label">lançamento do Muse (2026)</span>
-            </div>
-            <div class="hero-meta-item">
-              <span class="meta-valor">14</span>
-              <span class="meta-label">usos detalhados</span>
-            </div>
-            <div class="hero-meta-item">
-              <span class="meta-valor">US$ 0</span>
-              <span class="meta-label">plano gratuito, com limites</span>
-            </div>
+            <div><span class="meta-valor">49</span><span class="meta-label">pedidos prontos</span></div>
+            <div><span class="meta-valor">8</span><span class="meta-label">categorias</span></div>
+            <div><span class="meta-valor">1 toque</span><span class="meta-label">pra copiar cada um</span></div>
           </div>
         </div>
-        <aside class="side-card fade-in" aria-label="Os 14 usos do Muse">
-          <p class="side-card-title">Os 14 usos</p>
+        <aside class="side-card" aria-label="Categorias">
+          <p class="side-card-title">As 8 categorias</p>
           <ul>
-            <li><a href="#uso-1"><span class="side-num" aria-hidden="true">1</span>Navegar em sites e fazer tarefas</a></li>
-            <li><a href="#uso-2"><span class="side-num" aria-hidden="true">2</span>Agendamentos e reservas</a></li>
-            <li><a href="#uso-3"><span class="side-num" aria-hidden="true">3</span>Pesquisar e acompanhar preços</a></li>
-            <li><a href="#uso-4"><span class="side-num" aria-hidden="true">4</span>Comprar pela internet</a></li>
-            <li><a href="#uso-5"><span class="side-num" aria-hidden="true">5</span>Devolução e reembolso</a></li>
-            <li><a href="#uso-6"><span class="side-num" aria-hidden="true">6</span>E-mail e calendário</a></li>
-            <li><a href="#uso-7"><span class="side-num" aria-hidden="true">7</span>Criar planos e ferramentas</a></li>
-            <li><a href="#uso-8"><span class="side-num" aria-hidden="true">8</span>Organizar arquivos</a></li>
-            <li><a href="#uso-9"><span class="side-num" aria-hidden="true">9</span>Monitorar algo sem parar</a></li>
-            <li><a href="#uso-10"><span class="side-num" aria-hidden="true">10</span>Conectar com o Instagram</a></li>
-            <li><a href="#uso-11"><span class="side-num" aria-hidden="true">11</span>Briefing em áudio e podcasts</a></li>
-            <li><a href="#uso-12"><span class="side-num" aria-hidden="true">12</span>Ferramentas de negócio</a></li>
-            <li><a href="#uso-13"><span class="side-num" aria-hidden="true">13</span>Ferramentas interativas ao vivo</a></li>
-            <li><a href="#uso-14"><span class="side-num" aria-hidden="true">14</span>A aba Ideas</a></li>
+            <li><a href="#ideias"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg><span>Ideias do que postar</span><b>5</b></a></li>
+            <li><a href="#criar"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg><span>Criar e publicar</span><b>10</b></a></li>
+            <li><a href="#metricas"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg><span>Métricas e crescimento</span><b>9</b></a></li>
+            <li><a href="#mensagens"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg><span>E-mail e direct</span><b>4</b></a></li>
+            <li><a href="#negocio"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg><span>Negócio e marcas</span><b>7</b></a></li>
+            <li><a href="#compras"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg><span>Compras e viagens</span><b>4</b></a></li>
+            <li><a href="#diaadia"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg><span>Dia a dia</span><b>9</b></a></li>
+            <li><a href="#privacidade"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg><span>Privacidade</span><b>1</b></a></li>
           </ul>
         </aside>
       </div>
     </div>
   </header>
 
-  <!-- 10 USOS -->
-  <section id="usos">
-    <div class="wrap">
-      <div class="section-header fade-in">
-        <p class="eyebrow">OS 14 USOS</p>
-        <h2>O que o Muse consegue fazer por você</h2>
-        <p class="lead">Agente é uma IA que faz tarefas, não só responde perguntas. Cada uso tem um exemplo de pedido e um selo mostrando o que já está confirmado e o que a gente ainda precisa testar. Os usos 11 a 14 vêm de relatos da criadora @itsmariahbrunner, que testou e mostrou cada um.</p>
-      </div>
-
-      <div class="legend fade-in" aria-label="Legenda dos selos">
-        <span><span class="tag ok">Confirmado</span> achei em fontes oficiais e na imprensa</span>
-        <span><span class="tag part">Confirmado em partes, teremos que testar!</span> uma parte está confirmada e a outra a gente testa quando liberar</span>
-      </div>
-
-      <div class="usos-list">
-
-        <details class="uso fade-in" id="uso-1" open>
-          <summary>
-            <span class="uso-badge" aria-hidden="true">1</span>
-            <h3>Navegar em sites e fazer tarefas por você</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>O Muse roda num computador virtual privado, com um navegador que você consegue ver. Ele abre sites, preenche formulários e clica por você. Se um serviço não tem integração oficial, ele usa pelo navegador, como uma pessoa usaria.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Entra no site da minha operadora, acha a fatura deste mês e me diz o valor e a data de vencimento."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-2">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">2</span>
-            <h3>Fazer agendamentos e reservas</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>Reserva viagens e mesa em restaurante. Com a sua autorização, ele se conecta a serviços como o OpenTable (restaurantes) e o Ticketmaster (ingressos de shows).</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Acha uma mesa pra 4 pessoas no sábado à noite, comida italiana, perto de casa. Me mostra as opções antes de reservar."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-3">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">3</span>
-            <h3>Pesquisar e acompanhar preços</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>O Muse pesquisa e compara preços de produtos na internet, e você pode pedir pra ele acompanhar um produto e te avisar quando o preço chegar no valor que você quer.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Compara o preço desse tênis em 3 lojas e me avisa quando algum estiver abaixo de US$ 80."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-4">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">4</span>
-            <h3>Comprar pela internet</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>Ele pesquisa, compara e pode fechar a compra em seu nome. Você informa o orçamento e o que procura, e ele navega e escolhe. Conectando o Link (da Stripe) ou o Shop Pay, ele finaliza a compra sozinho. A Meta diz que o Muse pede a sua confirmação antes de ações sensíveis, como comprar ou enviar e-mail, e que ele não tem acesso direto às suas senhas nem aos meios de pagamento guardados.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Escolhe um presente de aniversário até US$ 50 pra minha mãe. Só finaliza a compra depois que eu aprovar."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-5">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">5</span>
-            <h3>Resolver devolução e reembolso</h3>
-            <span class="tag part">Confirmado em partes, teremos que testar!</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>A Meta diz que o Muse é o primeiro agente coberto pelas proteções de compra do Link, que incluem itens danificados ou perdidos e devolução sem custo em compras elegíveis. Que ele abre e acompanha o pedido no suporte da loja aparece no vídeo de origem, e a gente precisa testar.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"O produto chegou com defeito. Abre o pedido de devolução e me avisa quando o reembolso cair."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-6">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">6</span>
-            <h3>Trabalhar com e-mail e calendário</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>Com a sua autorização, ele se conecta ao Gmail e ao calendário, envia e-mails e usa essas informações nas tarefas. No Mac, a Meta fala em trabalhar também com Mensagens, Calendário e Notas, com a sua permissão.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Lê meus e-mails de hoje, me diz quais precisam de resposta e escreve um rascunho de cada um. Não envia nada sem eu aprovar."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-7">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">7</span>
-            <h3>Criar planos e ferramentas interativas</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>O Muse monta planos a partir das suas metas (a imprensa cita um plano de exercícios para o ano e a estrutura de um novo negócio) e cria ferramentas interativas ao vivo, como um rastreador de hábitos de 30 dias ou um painel de vendas.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Cria um rastreador de hábitos de 30 dias pra eu marcar todo dia se bebi água e se treinei."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-8">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">8</span>
-            <h3>Organizar arquivos</h3>
-            <span class="tag part">Confirmado em partes, teremos que testar!</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>A Meta anunciou que o Muse vai rodar apps no Mac "em breve". O vídeo de origem diz que, no Mac, ele mexe nos arquivos do computador e nos que estão na nuvem conectada. A parte do Mac está anunciada, e a gente precisa testar quando chegar.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Separa a minha pasta de downloads por tipo de arquivo e coloca todas as faturas numa pasta chamada Contas."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-9">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">9</span>
-            <h3>Monitorar alguma coisa continuamente</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>Você dá uma meta ou uma preferência e o Muse continua trabalhando nela mesmo depois que você fecha o app. Ele volta a falar com você quando algo muda ou quando precisa da sua autorização.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Todo dia olha o preço dessa passagem pra Orlando e me avisa se cair mais de 10%."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-10">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">10</span>
-            <h3>Conectar com o Instagram</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>Conectando a sua conta do Instagram, o Muse organiza seus posts salvos em coleções, roda os insights da conta e até publica posts por você. Ele também usa os dados do Instagram e do Facebook para conhecer você melhor e personalizar o que faz.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Organiza os meus posts salvos em coleções por assunto e me diz quais posts da minha conta tiveram mais resultado esta semana."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-11">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">11</span>
-            <h3>Briefing em áudio e podcasts personalizados</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>Todo dia de manhã o Muse manda um áudio com os compromissos da sua agenda e as notícias de IA que você precisa saber. Ele também faz podcasts personalizados, mais longos, sobre assuntos que você quer aprofundar, bons pra ouvir numa caminhada.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Todo dia às 7h, me manda um áudio de até 3 minutos com a minha agenda de hoje e as 3 notícias de IA mais importantes."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-12">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">12</span>
-            <h3>Ferramentas de negócio: Shopify, Notion, Asana, Klaviyo e Canva</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>A Meta liberou conexões com essas ferramentas. Depois de conectar, o Muse trabalha dentro delas. Pra quem está começando com IA, é uma porta de entrada pro negócio.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Conecta no meu Notion e monta uma lista de tarefas da semana com base nos meus e-mails de hoje. Me mostra antes de salvar."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-13">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">13</span>
-            <h3>Ferramentas interativas ao vivo</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>O Muse cria "artefatos vivos", ferramentas que você usa na hora, como um rastreador de hábitos de 30 dias ou um painel de vendas.</p></div>
-            <div><h4>Exemplo de pedido</h4><p class="uso-ex">"Cria um painel de vendas simples com os números que eu te mandar, com um gráfico por semana."</p></div>
-          </div>
-        </details>
-
-        <details class="uso fade-in" id="uso-14">
-          <summary>
-            <span class="uso-badge" aria-hidden="true">14</span>
-            <h3>A aba Ideas</h3>
-            <span class="tag ok">Confirmado</span>
-            <svg class="uso-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-          </summary>
-          <div class="uso-body">
-            <div><h4>O que faz</h4><p>Se você não sabe o que pedir, abra a aba Ideas. O Muse sugere como pode te ajudar, com base nas suas conversas e no seu jeito de trabalhar.</p></div>
-            <div><h4>Exemplo de uso</h4><p class="uso-ex">Abra a aba Ideas, escolha uma sugestão e peça pro Muse começar por ela.</p></div>
-          </div>
-        </details>
-
-      </div>
+  <div class="wrap">
+    <div class="passos">
+      <div class="passo fade-in"><span class="passo-n" aria-hidden="true">1</span><div><h2>Escolha o pedido</h2><p>Navegue pelas categorias ou veja só os 10 do carrossel.</p></div></div>
+      <div class="passo fade-in"><span class="passo-n" aria-hidden="true">2</span><div><h2>Toque em copiar</h2><p>Cole no Muse, pelo app, pelo site ou pelo WhatsApp.</p></div></div>
+      <div class="passo fade-in"><span class="passo-n" aria-hidden="true">3</span><div><h2>Troque os colchetes</h2><p>O que está em <mark>[colchetes]</mark> é com você: seu tema, seu link, seu objetivo.</p></div></div>
     </div>
-  </section>
+  </div>
 
-  <!-- DISPONIBILIDADE -->
-  <section class="alt" id="disponibilidade">
+  <div class="catbar" id="pedidos">
+    <div class="catbar-inner" role="navigation" aria-label="Categorias de pedidos">
+      <button type="button" class="filtro" aria-pressed="false" id="filtro-carrossel">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+        Só os 10 do carrossel
+      </button>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="chip" href="#ideias">Ideias do que postar <b>5</b></a>
+      <a class="chip" href="#criar">Criar e publicar <b>10</b></a>
+      <a class="chip" href="#metricas">Métricas e crescimento <b>9</b></a>
+      <a class="chip" href="#mensagens">E-mail e direct <b>4</b></a>
+      <a class="chip" href="#negocio">Negócio e marcas <b>7</b></a>
+      <a class="chip" href="#compras">Compras e viagens <b>4</b></a>
+      <a class="chip" href="#diaadia">Dia a dia <b>9</b></a>
+      <a class="chip" href="#privacidade">Privacidade <b>1</b></a>
+    </div>
+  </div>
+
+  <div class="wrap lista" id="lista">
+    <section class="cat" id="ideias" aria-labelledby="t-ideias">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg></span>
+        <div>
+          <h2 id="t-ideias">Ideias do que postar <span class="cat-count">5</span></h2>
+          <p>Pauta, roteiro e o que copiar dos virais.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido car" id="pedido-1">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">1</span>
+            <h3><span class="sr-only">Pedido 1: </span>Me dá 30 ideias do que postar</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Me dê 30 ideias do que postar a partir deste objetivo: <mark>[seu objetivo]</mark>. E me mostre as tendências do meu público pra eu escolher as melhores.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 1">Copiar pedido</button>
+        </article>
+        <article class="pedido car" id="pedido-2">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">2</span>
+            <h3><span class="sr-only">Pedido 2: </span>Transforma meus salvos em resultado</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Olhe meus Reels salvos, selecione os 10 mais relevantes pro meu nicho e monte um roteiro em PDF com o que eu posso recriar de cada um.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 2">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-3">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">3</span>
+            <h3><span class="sr-only">Pedido 3: </span>Pesquisa os virais do meu nicho</h3>
+            
+          </div>
+          <p class="prompt">Pesquise os posts mais virais do meu nicho nesta semana e me diga o que eu posso recriar.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 3">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-4">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">4</span>
+            <h3><span class="sr-only">Pedido 4: </span>Recria o formato de um post</h3>
+            
+          </div>
+          <p class="prompt">Recrie o formato deste post pro meu nicho: <mark>[link ou print do post]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 4">Copiar pedido</button>
+        </article>
+        <article class="pedido car" id="pedido-5">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">5</span>
+            <h3><span class="sr-only">Pedido 5: </span>Me diz por que um Reel bombou e o outro não</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Compare estes dois Reels e me diga por que um bombou e o outro não: <mark>[link do Reel que bombou]</mark> e <mark>[link do Reel que flopou]</mark>. Me diga o que repetir e o que abandonar.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 5">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+    <section class="cat" id="criar" aria-labelledby="t-criar">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg></span>
+        <div>
+          <h2 id="t-criar">Criar e publicar <span class="cat-count">10</span></h2>
+          <p>Carrossel, legenda, imagem e post agendado, sem abrir o Canva.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido car" id="pedido-6">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">6</span>
+            <h3><span class="sr-only">Pedido 6: </span>Avalia meu conteúdo antes de eu postar</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Avalie este post antes de eu publicar: <mark>[cole o texto ou a imagem do post]</mark>. Aponte o que está fraco, me diga o que mudar, escreva uma legenda pra ele e me indique o melhor dia e horário pra postar.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 6">Copiar pedido</button>
+        </article>
+        <article class="pedido car" id="pedido-7">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">7</span>
+            <h3><span class="sr-only">Pedido 7: </span>Cria o design do carrossel sem abrir o Canva</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Crie o design deste carrossel sobre <mark>[tema]</mark>, no meu estilo, com 1 item por slide. Eu só quero pedir o tema e receber pronto, sem abrir o Canva.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 7">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-8">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">8</span>
+            <h3><span class="sr-only">Pedido 8: </span>Transforma um texto em carrossel</h3>
+            
+          </div>
+          <p class="prompt">Transforme este texto em um carrossel de <mark>[número]</mark> slides, com 1 ideia por slide: <mark>[cole o texto]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 8">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-9">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">9</span>
+            <h3><span class="sr-only">Pedido 9: </span>Escreve 3 opções de legenda</h3>
+            
+          </div>
+          <p class="prompt">Escreva 3 opções de legenda pra este post, uma curta, uma com pergunta e uma com história: <mark>[cole o texto ou a imagem do post]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 9">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-10">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">10</span>
+            <h3><span class="sr-only">Pedido 10: </span>Cria na minha identidade visual</h3>
+            
+          </div>
+          <p class="prompt">Crie este carrossel na minha identidade visual: <mark>[cores, fontes, estilo]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 10">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-11">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">11</span>
+            <h3><span class="sr-only">Pedido 11: </span>Cria legenda, carrossel e Reel de um post</h3>
+            
+          </div>
+          <p class="prompt">Crie uma legenda, um carrossel e um Reel sobre <mark>[tema]</mark> a partir deste post: <mark>[link]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 11">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-12">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">12</span>
+            <h3><span class="sr-only">Pedido 12: </span>Gera uma imagem pro meu post</h3>
+            
+          </div>
+          <p class="prompt">Gere uma imagem pra este post: <mark>[descrição da imagem]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 12">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-13">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">13</span>
+            <h3><span class="sr-only">Pedido 13: </span>Cria um avatar de pelúcia de mim</h3>
+            
+          </div>
+          <p class="prompt">Crie um avatar de pelúcia de mim com <mark>[detalhe, ex. minha camisa favorita]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 13">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-14">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">14</span>
+            <h3><span class="sr-only">Pedido 14: </span>Monta meu antes e depois pro LinkedIn</h3>
+            
+          </div>
+          <p class="prompt">Edite estas duas fotos minhas, monte o antes e depois e escreva um post pro LinkedIn sobre minha jornada.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 14">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-15">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">15</span>
+            <h3><span class="sr-only">Pedido 15: </span>Agenda meu post no LinkedIn</h3>
+            
+          </div>
+          <p class="prompt">Agende este post pro LinkedIn pra quinta-feira às 17h.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 15">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+    <section class="cat" id="metricas" aria-labelledby="t-metricas">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg></span>
+        <div>
+          <h2 id="t-metricas">Métricas e crescimento <span class="cat-count">9</span></h2>
+          <p>O que funciona no seu perfil e o que mudar.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido" id="pedido-16">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">16</span>
+            <h3><span class="sr-only">Pedido 16: </span>Lê meus Insights e diz o que mudar</h3>
+            
+          </div>
+          <p class="prompt">Leia meus Insights do Instagram e me diga o que está funcionando e o que eu devo mudar esta semana.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 16">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-17">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">17</span>
+            <h3><span class="sr-only">Pedido 17: </span>Audita meus últimos posts</h3>
+            
+          </div>
+          <p class="prompt">Audite meus últimos 10 posts e me diga quais formatos e temas performaram melhor.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 17">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-18">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">18</span>
+            <h3><span class="sr-only">Pedido 18: </span>Analisa meu perfil</h3>
+            
+          </div>
+          <p class="prompt">Analise meu perfil do Instagram e me diga os 3 pontos fortes e os 3 pontos fracos.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 18">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-19">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">19</span>
+            <h3><span class="sr-only">Pedido 19: </span>Mostra minhas métricas e o que melhorar</h3>
+            
+          </div>
+          <p class="prompt">Me mostre minhas métricas do Instagram e do WhatsApp desta semana e me diga o que melhorar.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 19">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-20">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">20</span>
+            <h3><span class="sr-only">Pedido 20: </span>Compara meu perfil com um concorrente</h3>
+            
+          </div>
+          <p class="prompt">Compare meu perfil com <mark>[concorrente]</mark> e me diga onde eu ganho e onde eu perco.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 20">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-21">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">21</span>
+            <h3><span class="sr-only">Pedido 21: </span>Mapeia meus concorrentes</h3>
+            
+          </div>
+          <p class="prompt">Mapeie meus 5 maiores concorrentes no Instagram e me diga o que eles estão postando que funciona.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 21">Copiar pedido</button>
+        </article>
+        <article class="pedido car" id="pedido-22">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">22</span>
+            <h3><span class="sr-only">Pedido 22: </span>Lista quem não me segue de volta</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Faça uma lista de quem eu sigo e não me segue de volta, em arquivo, pra eu decidir quem tirar.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 22">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-23">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">23</span>
+            <h3><span class="sr-only">Pedido 23: </span>Limpa meus seguidores</h3>
+            
+          </div>
+          <p class="prompt">Liste meus seguidores inativos e fantasmas pra eu limpar meu perfil.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 23">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-24">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">24</span>
+            <h3><span class="sr-only">Pedido 24: </span>Me diz como crescer no Pinterest</h3>
+            
+          </div>
+          <p class="prompt">Analise meu Pinterest e me diga o que fazer pra crescer de <mark>[número atual]</mark> pra <mark>[meta]</mark> visualizações por mês.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 24">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+    <section class="cat" id="mensagens" aria-labelledby="t-mensagens">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></span>
+        <div>
+          <h2 id="t-mensagens">E-mail e direct <span class="cat-count">4</span></h2>
+          <p>Caixa de entrada limpa e DMs respondidas com a sua aprovação.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido car" id="pedido-25">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">25</span>
+            <h3><span class="sr-only">Pedido 25: </span>Limpa minha caixa de e-mail</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Limpe minha caixa de e-mail. Separe só os e-mails que precisam de resposta, resuma cada um em uma linha e deixe o rascunho da resposta pronto, na minha voz.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 25">Copiar pedido</button>
+        </article>
+        <article class="pedido car" id="pedido-26">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">26</span>
+            <h3><span class="sr-only">Pedido 26: </span>Faz a triagem do meu direct</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Resuma minhas DMs não lidas e sugira a resposta pra cada uma. Eu só aprovo e envio.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 26">Copiar pedido</button>
+        </article>
+        <article class="pedido car" id="pedido-27">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">27</span>
+            <h3><span class="sr-only">Pedido 27: </span>Organiza minha DM</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Organize minha DM. Mapeie as dores, os problemas e os comentários mais comuns de quem me escreve e me ajude a responder cada um.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 27">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-28">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">28</span>
+            <h3><span class="sr-only">Pedido 28: </span>Responde minhas DMs na minha voz</h3>
+            
+          </div>
+          <p class="prompt">Responda minhas DMs com a minha voz e me mostre o rascunho antes de enviar. Nada vai sem a minha aprovação.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 28">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+    <section class="cat" id="negocio" aria-labelledby="t-negocio">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg></span>
+        <div>
+          <h2 id="t-negocio">Negócio e marcas <span class="cat-count">7</span></h2>
+          <p>Tarefas, notícias, media kit e marcas pra fechar parceria.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido" id="pedido-29">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">29</span>
+            <h3><span class="sr-only">Pedido 29: </span>Atua como meu time de operações</h3>
+            
+          </div>
+          <p class="prompt">Atue como meu time de operações: organize minhas tarefas da semana, priorize por impacto e me diga o que delegar.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 29">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-30">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">30</span>
+            <h3><span class="sr-only">Pedido 30: </span>Organiza minhas tarefas administrativas</h3>
+            
+          </div>
+          <p class="prompt">Organize minhas tarefas administrativas de hoje: <mark>[liste as tarefas]</mark>. Monte a ordem e me lembre dos prazos.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 30">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-31">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">31</span>
+            <h3><span class="sr-only">Pedido 31: </span>Me dá as notícias do meu mercado</h3>
+            
+          </div>
+          <p class="prompt">Me dê as notícias do meu mercado de hoje, resumidas em 5 tópicos.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 31">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-32">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">32</span>
+            <h3><span class="sr-only">Pedido 32: </span>Monta meu media kit</h3>
+            
+          </div>
+          <p class="prompt">Monte meu media kit com meus números, meu público e os formatos que eu vendo.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 32">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-33">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">33</span>
+            <h3><span class="sr-only">Pedido 33: </span>Acha marcas pra me contratar</h3>
+            
+          </div>
+          <p class="prompt">Liste marcas do meu nicho que contratam criadores e me diga como abordar cada uma.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 33">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-34">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">34</span>
+            <h3><span class="sr-only">Pedido 34: </span>Configura o Muse pro meu negócio</h3>
+            
+          </div>
+          <p class="prompt">Configure o Muse pra minha empresa: <mark>[ramo]</mark>. Me diga o que conectar primeiro e o que pedir pra ele hoje.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 34">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-35">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">35</span>
+            <h3><span class="sr-only">Pedido 35: </span>Sugere um nome pra minha marca</h3>
+            
+          </div>
+          <p class="prompt">Sugira um nome pra <mark>[meu projeto ou minha marca]</mark> com base em astrologia e numerologia.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 35">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+    <section class="cat" id="compras" aria-labelledby="t-compras">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg></span>
+        <div>
+          <h2 id="t-compras">Compras e viagens <span class="cat-count">4</span></h2>
+          <p>Preço, voo e viagem planejada.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido" id="pedido-36">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">36</span>
+            <h3><span class="sr-only">Pedido 36: </span>Acha o melhor preço</h3>
+            
+          </div>
+          <p class="prompt">Ache o melhor preço de <mark>[produto]</mark> na Magalu, na Amazon e na Shopee.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 36">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-37">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">37</span>
+            <h3><span class="sr-only">Pedido 37: </span>Acha um produto por faixa de preço</h3>
+            
+          </div>
+          <p class="prompt">Ache <mark>[produto]</mark> parecido com este por R$ 55, R$ 89 e R$ 200 e me mostre as opções.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 37">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-38">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">38</span>
+            <h3><span class="sr-only">Pedido 38: </span>Acha voos com o melhor custo-benefício</h3>
+            
+          </div>
+          <p class="prompt">Ache voos de <mark>[origem]</mark> pra <mark>[destino]</mark> em <mark>[datas]</mark> e me diga o melhor custo-benefício.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 38">Copiar pedido</button>
+        </article>
+        <article class="pedido car" id="pedido-39">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">39</span>
+            <h3><span class="sr-only">Pedido 39: </span>Planeja minha viagem pra Fernando de Noronha</h3>
+            <span class="tag-car">Do carrossel</span>
+          </div>
+          <p class="prompt">Planeje minha viagem pra Fernando de Noronha: destino, datas e orçamento. Monte o plano completo e, se der, resolva as reservas.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 39">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+    <section class="cat" id="diaadia" aria-labelledby="t-diaadia">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg></span>
+        <div>
+          <h2 id="t-diaadia">Dia a dia <span class="cat-count">9</span></h2>
+          <p>Treino, cardápio, looks, casa, dinheiro e família.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido" id="pedido-40">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">40</span>
+            <h3><span class="sr-only">Pedido 40: </span>Organiza minha semana de mãe</h3>
+            
+          </div>
+          <p class="prompt">Organize minha semana com os compromissos da família e do trabalho: <mark>[lista]</mark>. Agende o que der e me avise dos conflitos.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 40">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-41">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">41</span>
+            <h3><span class="sr-only">Pedido 41: </span>Lembra os aniversários da semana</h3>
+            
+          </div>
+          <p class="prompt">Me lembre dos aniversários desta semana e sugira o que escrever pra cada pessoa.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 41">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-42">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">42</span>
+            <h3><span class="sr-only">Pedido 42: </span>Monta meu plano de treino e alimentação</h3>
+            
+          </div>
+          <p class="prompt">Monte um plano de treino e alimentação pra minha rotina e meu objetivo: <mark>[objetivo]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 42">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-43">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">43</span>
+            <h3><span class="sr-only">Pedido 43: </span>Monta o cardápio da semana</h3>
+            
+          </div>
+          <p class="prompt">Monte um cardápio da semana com o que eu tenho na geladeira: <mark>[ingredientes]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 43">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-44">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">44</span>
+            <h3><span class="sr-only">Pedido 44: </span>Monta minha rotina de skincare</h3>
+            
+          </div>
+          <p class="prompt">Monte uma rotina de skincare pro meu tipo de pele: <mark>[tipo de pele]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 44">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-45">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">45</span>
+            <h3><span class="sr-only">Pedido 45: </span>Monta looks com o que eu já tenho</h3>
+            
+          </div>
+          <p class="prompt">Monte 3 looks com o que eu já tenho no guarda-roupa pra <mark>[ocasião]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 45">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-46">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">46</span>
+            <h3><span class="sr-only">Pedido 46: </span>Organiza um cômodo gastando pouco</h3>
+            
+          </div>
+          <p class="prompt">Me dê ideias pra organizar <mark>[cômodo]</mark> gastando até <mark>[orçamento]</mark>.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 46">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-47">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">47</span>
+            <h3><span class="sr-only">Pedido 47: </span>Monta um plano pra eu juntar dinheiro</h3>
+            
+          </div>
+          <p class="prompt">Monte um plano pra eu juntar <mark>[valor]</mark> em <mark>[prazo]</mark> com a minha renda atual.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 47">Copiar pedido</button>
+        </article>
+        <article class="pedido" id="pedido-48">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">48</span>
+            <h3><span class="sr-only">Pedido 48: </span>Explica uma tecnologia de forma simples</h3>
+            
+          </div>
+          <p class="prompt">Me explique <mark>[tecnologia ou ferramenta]</mark> como se eu tivesse 10 anos e me diga pra que ela serve no meu trabalho.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 48">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+    <section class="cat" id="privacidade" aria-labelledby="t-privacidade">
+      <div class="cat-head fade-in">
+        <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></span>
+        <div>
+          <h2 id="t-privacidade">Privacidade <span class="cat-count">1</span></h2>
+          <p>Antes de tudo, veja o que o Muse pode acessar.</p>
+        </div>
+      </div>
+      <div class="pedidos">
+        <article class="pedido" id="pedido-49">
+          <div class="pedido-top">
+            <span class="pedido-num" aria-hidden="true">49</span>
+            <h3><span class="sr-only">Pedido 49: </span>Revisa o que o Muse pode acessar</h3>
+            
+          </div>
+          <p class="prompt">Revise o que o Muse pode acessar nos meus apps e me mostre como desativar o que eu não quiser.</p>
+          <button type="button" class="copy-btn" aria-label="Copiar o pedido 49">Copiar pedido</button>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <section class="alt bloco" id="disponibilidade">
     <div class="wrap">
       <div class="section-header fade-in">
-        <p class="eyebrow">ANTES DE TENTAR</p>
-        <h2>Onde o Muse está disponível hoje</h2>
-        <p class="lead">Informações atualizadas em 07/10/2026. O Muse ainda está sendo liberado aos poucos e pode não aparecer pra todo mundo.</p>
+        <p class="eyebrow">Antes de tentar</p>
+        <h2>Onde o Muse está disponível</h2>
+        <p class="lead">Informações atualizadas em 07/12/2026. O Muse chegou ao Brasil em 3 de dezembro, em português.</p>
       </div>
       <div class="info-grid">
-        <div class="info-card fade-in">
-          <p class="info-label">Onde</p>
-          <p><strong>Só nos EUA</strong>, para maiores de 18 anos, no lançamento. O TechTudo informa que ainda não há previsão para o Brasil.</p>
-        </div>
-        <div class="info-card fade-in">
-          <p class="info-label">Como acessar</p>
-          <p>Pelo app (iPhone e Android), pelo site e pelo WhatsApp. Óculos inteligentes da Meta estão nos planos.</p>
-        </div>
-        <div class="info-card fade-in">
-          <p class="info-label">Preço</p>
-          <p><strong>Grátis</strong>, com limites de uso. Os planos pagos custam US$ 20 ou US$ 100 por mês e dão mais capacidade.</p>
-        </div>
-        <div class="info-card fade-in">
-          <p class="info-label">Cuidado</p>
-          <p>A Meta admite que o Muse "às vezes cometerá erros". Por isso, comece por tarefas simples e de baixo risco.</p>
-        </div>
+        <div class="info-card fade-in"><p class="info-label">Onde</p><p><strong>No Brasil desde 3/12/2026</strong>, para maiores de 18 anos com conta da Meta.</p></div>
+        <div class="info-card fade-in"><p class="info-label">Como acessar</p><p>Pelo app (iPhone e Android), pelo site e pelo <strong>WhatsApp</strong>, com a mesma memória e as mesmas preferências.</p></div>
+        <div class="info-card fade-in"><p class="info-label">Preço</p><p><strong>Grátis</strong> pra maior parte do uso do dia a dia. Os planos pagos são opcionais.</p></div>
+        <div class="info-card fade-in"><p class="info-label">Cuidado</p><p>Compras e envio de e-mail pedem a sua aprovação. Mesmo assim, comece por tarefas simples e confira o resultado.</p></div>
       </div>
       <p class="fontes fade-in">Fontes:
-        <a href="https://exame.com/inteligencia-artificial/o-que-faz-o-muse-novo-agente-de-ia-lancado-pela-meta/" target="_blank" rel="noopener">Exame</a> ·
-        <a href="https://olhardigital.com.br/2026/09/08/inteligencia-artificial/meta-lanca-muse-agente-de-ia-que-envia-e-mails-compra-produtos-e-reserva-viagens/" target="_blank" rel="noopener">Olhar Digital</a> ·
-        <a href="https://www.techtudo.com.br/noticias/2026/09/muse-nova-ia-da-meta-faz-tarefas-pelo-usuario-e-ate-envia-e-mails-entenda-edapps.ghtml" target="_blank" rel="noopener">TechTudo</a> ·
+        <a href="https://exame.com/inteligencia-artificial/agente-pessoal-de-ia-da-meta-muse-chega-ao-brasil/" target="_blank" rel="noopener">Exame</a> ·
         <a href="https://ai.meta.com/muse/" target="_blank" rel="noopener">Meta</a>
       </p>
     </div>
   </section>
 
-  <!-- CHECKLIST DE SEGURANÇA -->
-  <section id="checklist">
+  <section class="bloco" id="checklist">
     <div class="wrap">
       <div class="section-header fade-in">
         <p class="eyebrow">CHECKLIST DE SEGURANÇA</p>
@@ -763,114 +865,6 @@ footer {
     </div>
   </section>
 
-  <!-- PROMPTS -->
-  <section class="alt" id="prompts">
-    <div class="wrap">
-      <div class="section-header fade-in">
-        <p class="eyebrow">14 PROMPTS PRONTOS</p>
-        <h2>Um pedido pronto pra cada uso</h2>
-        <p class="lead">Copie, troque os campos entre [colchetes] e mande pro Muse. Cada prompt segue a ordem dos 14 usos acima.</p>
-      </div>
-      <div class="prompts-list">
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 1</p>
-          <h3>Navegar em sites e fazer tarefas</h3>
-          <div class="prompt-box">"Entra no site de [serviço] com o meu acesso, encontra [informação ou documento] e me resume em 3 linhas. Não clique em nada que envie ou altere dados sem me perguntar."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 2</p>
-          <h3>Agendamentos e reservas</h3>
-          <div class="prompt-box">"Procura 3 opções de [restaurante, hotel ou serviço] em [cidade] para [data e horário], para [número] pessoas. Me mostra preço, avaliação e localização. Só reserva depois que eu escolher uma."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 3</p>
-          <h3>Pesquisar e acompanhar preços</h3>
-          <div class="prompt-box">"Compara o preço de [produto] em pelo menos 3 lojas confiáveis e me diz qual vale mais a pena. Depois acompanha esse produto e me avisa se o preço ficar abaixo de [valor]."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 4</p>
-          <h3>Comprar pela internet</h3>
-          <div class="prompt-box">"Escolhe [tipo de produto] até [valor máximo], com boa avaliação e entrega até [data]. Me mostra a escolha, o preço final e o prazo. Não finalize a compra sem a minha aprovação."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 5</p>
-          <h3>Devolução e reembolso</h3>
-          <div class="prompt-box">"Meu pedido [número ou loja] chegou [com defeito, errado ou atrasado]. Me explica o passo a passo da política de devolução dessa loja, escreve a mensagem de pedido e me diz quanto tempo o reembolso costuma levar."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 6</p>
-          <h3>E-mail e calendário</h3>
-          <div class="prompt-box">"Lê os meus e-mails de hoje e me diz quais precisam de resposta. Para cada um, escreve um rascunho curto e educado. Depois olha a minha agenda e sugere 2 horários livres para [reunião ou tarefa]. Não envie nada sem eu aprovar."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 7</p>
-          <h3>Criar planos e ferramentas</h3>
-          <div class="prompt-box">"Cria um documento de [tipo: plano, resumo, checklist] sobre [assunto], para [público], com no máximo uma página. Use títulos curtos e linguagem simples."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 8</p>
-          <h3>Organizar arquivos</h3>
-          <div class="prompt-box">"Olha a minha pasta [nome da pasta] e me propõe uma organização por tipo ou por assunto. Me mostra a lista de mudanças antes de mover qualquer arquivo e nunca apague nada."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 9</p>
-          <h3>Monitorar algo sem parar</h3>
-          <div class="prompt-box">"Todo dia, às [horário], verifica [preço, vaga, estoque ou notícia sobre algo] e me avisa só se [condição, por exemplo: o valor cair mais de 10%]. Se não mudar nada, não precisa me mandar mensagem."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 10</p>
-          <h3>Conectar com o Instagram</h3>
-          <div class="prompt-box">"Organiza os meus posts salvos do Instagram em coleções por assunto e me diz quais posts da minha conta tiveram mais resultado em [período]. Se for publicar algo, me mostra o post antes."</div>
-        </div>
-
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 11</p>
-          <h3>Briefing em áudio</h3>
-          <div class="prompt-box">"Todo dia às [horário], me manda um áudio de até 3 minutos com os compromissos da minha agenda de hoje e as 3 notícias sobre [assunto] que eu mais preciso saber."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 12</p>
-          <h3>Ferramentas de negócio</h3>
-          <div class="prompt-box">"Conecta com [Shopify, Notion, Asana, Klaviyo ou Canva] e me ajuda a [tarefa, por exemplo: organizar os pedidos da semana ou montar a lista de tarefas do projeto]. Me mostra o que vai fazer antes de mexer em qualquer coisa."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 13</p>
-          <h3>Ferramentas interativas</h3>
-          <div class="prompt-box">"Cria um [rastreador de hábitos de 30 dias para (hábito) ou painel de vendas com (dados que você tem)] que eu possa usar direto aqui."</div>
-        </div>
-
-        <div class="prompt-card fade-in">
-          <p class="prompt-num">Prompt 14</p>
-          <h3>Aba Ideas</h3>
-          <div class="prompt-box">"Com base nas nossas conversas e no meu trabalho, me sugere 5 coisas que você pode fazer por mim esta semana, da mais simples à mais trabalhosa."</div>
-        </div>
-
-      </div>
-      <p class="aviso fade-in">Estes prompts são exemplos de pedido, e a disponibilidade dos recursos varia. Eu não testei todos no Muse, então ajuste conforme o que o app liberar pra você.</p>
-    </div>
-  </section>
-
-  <!-- DOWNLOAD RODAPÉ -->
-  <div style="text-align:center; padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem);">
-    <button class="download-btn" onclick="gerarPDF()" style="margin-top:0;">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-      Baixar todos os prompts
-    </button>
-  </div>
-
 </main>
 
 <footer>
@@ -883,178 +877,139 @@ footer {
 
 <script>
 function semAcento(s) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/·/g, '-');
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/·/g, '-');
 }
 
+// Copiar pedido
+document.querySelectorAll('.pedido').forEach(function(card) {
+  var btn = card.querySelector('.copy-btn');
+  var texto = card.querySelector('.prompt').textContent.trim();
+  btn.addEventListener('click', function() {
+    var ok = function() {
+      btn.textContent = 'Copiado!'; btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copiar pedido'; btn.classList.remove('copied'); }, 2000);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(ok);
+    } else {
+      var ta = document.createElement('textarea'); ta.value = texto; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove(); ok();
+    }
+  });
+});
+
+// Filtro: só os 10 do carrossel
+var filtro = document.getElementById('filtro-carrossel');
+var lista = document.getElementById('lista');
+filtro.addEventListener('click', function() {
+  var ligado = filtro.getAttribute('aria-pressed') !== 'true';
+  filtro.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+  lista.classList.toggle('so-carrossel', ligado);
+  if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+  document.getElementById('pedidos').scrollIntoView({ behavior: 'smooth' });
+});
+document.querySelectorAll('.chip').forEach(function(c) {
+  c.addEventListener('click', function() {
+    if (filtro.getAttribute('aria-pressed') === 'true') filtro.click();
+  });
+});
+
+// Destaca a categoria visível na barra
+var chips = {};
+document.querySelectorAll('.chip').forEach(function(c) { chips[c.getAttribute('href').slice(1)] = c; });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (!e.isIntersecting) return;
+      Object.keys(chips).forEach(function(k) { chips[k].classList.remove('ativo'); chips[k].removeAttribute('aria-current'); });
+      var c = chips[e.target.id];
+      if (c) {
+        c.classList.add('ativo'); c.setAttribute('aria-current', 'true');
+        var bar = c.parentElement; if (bar.scrollWidth <= bar.clientWidth) return;
+        bar.scrollTo({ left: c.offsetLeft - filtro.offsetWidth - 40, behavior: 'smooth' });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.cat').forEach(function(s) { obs.observe(s); });
+}
+
+// PDF com os 49 pedidos por categoria
 function gerarPDF() {
   var jsPDF = window.jspdf.jsPDF;
   var doc = new jsPDF({ unit: 'mm', format: 'a4' });
   var W = doc.internal.pageSize.getWidth();
-  var margin = 20;
-  var maxW = W - margin * 2;
-  var y = 0;
+  var margin = 18, maxW = W - margin * 2, y = 0;
+  function checkPage(h) { if (y + h > 272) { doc.addPage(); y = 20; } }
 
-  function checkPage(needed) {
-    if (y + needed > 270) { doc.addPage(); y = 20; }
-  }
-
-  doc.setFillColor(9, 0, 35);
-  doc.rect(0, 0, W, 28, 'F');
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(18);
-  doc.setTextColor(6, 182, 212);
+  doc.setFillColor(9, 0, 35); doc.rect(0, 0, W, 28, 'F');
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.setTextColor(6, 182, 212);
   doc.text('@bperobelli', margin, 17);
-  doc.setFontSize(9);
-  doc.setTextColor(139, 127, 170);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(139, 127, 170);
   doc.text('IA aplicada ao dia a dia', margin + 48, 17);
-  y = 40;
+  y = 42;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(9, 0, 35);
+  doc.text(semAcento('49 coisas pra pedir pro Muse'), margin, y); y += 7;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(80, 70, 100);
+  var sub = doc.splitTextToSize(semAcento('Copie, cole no Muse e troque o que esta entre colchetes.'), maxW);
+  doc.text(sub, margin, y); y += sub.length * 5 + 4;
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(16);
-  doc.setTextColor(9, 0, 35);
-  var titulo = 'Guia do Muse: 14 prompts e checklist de seguranca';
-  var tituloLines = doc.splitTextToSize(titulo, maxW);
-  doc.text(tituloLines, margin, y);
-  y += tituloLines.length * 7 + 4;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10);
-  doc.setTextColor(80, 70, 100);
-  var sub = 'Copie cada prompt, troque os campos entre [colchetes] e mande pro Muse. Informacoes atualizadas em 07/10/2026.';
-  var subLines = doc.splitTextToSize(sub, maxW);
-  doc.text(subLines, margin, y);
-  y += subLines.length * 5 + 10;
-
-  doc.setDrawColor(200, 195, 220);
-  doc.line(margin, y, W - margin, y);
-  y += 8;
-
-  var prompts = [
-    { num: 'Prompt 1', titulo: 'Navegar em sites e fazer tarefas' },
-    { num: 'Prompt 2', titulo: 'Agendamentos e reservas' },
-    { num: 'Prompt 3', titulo: 'Pesquisar e acompanhar precos' },
-    { num: 'Prompt 4', titulo: 'Comprar pela internet' },
-    { num: 'Prompt 5', titulo: 'Devolucao e reembolso' },
-    { num: 'Prompt 6', titulo: 'E-mail e calendario' },
-    { num: 'Prompt 7', titulo: 'Criar planos e ferramentas' },
-    { num: 'Prompt 8', titulo: 'Organizar arquivos' },
-    { num: 'Prompt 9', titulo: 'Monitorar algo sem parar' },
-    { num: 'Prompt 10', titulo: 'Conectar com o Instagram' },
-    { num: 'Prompt 11', titulo: 'Briefing em audio' },
-    { num: 'Prompt 12', titulo: 'Ferramentas de negocio' },
-    { num: 'Prompt 13', titulo: 'Ferramentas interativas' },
-    { num: 'Prompt 14', titulo: 'Aba Ideas' }
-  ];
-
-  document.querySelectorAll('.prompt-box').forEach(function(box, i) {
-    var texto = semAcento(box.textContent.replace(/^"|"$/g, '').replace('Copiar', '').replace('Copiado!', '').trim());
-    var p = prompts[i] || { num: 'Prompt ' + (i + 1), titulo: '' };
-    checkPage(30);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
-    doc.setTextColor(6, 182, 212);
-    doc.text(p.num.toUpperCase(), margin, y);
-    y += 5;
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(9, 0, 35);
-    doc.text(p.titulo, margin, y);
-    y += 6;
-    var textoLines = doc.splitTextToSize('"' + texto + '"', maxW - 8);
-    var boxH = textoLines.length * 5.2 + 8;
-    checkPage(boxH + 4);
-    doc.setFillColor(245, 243, 252);
-    doc.roundedRect(margin, y, maxW, boxH, 2, 2, 'F');
-    doc.setFont('helvetica', 'italic');
-    doc.setFontSize(9.5);
-    doc.setTextColor(60, 50, 90);
-    doc.text(textoLines, margin + 4, y + 6);
-    y += boxH + 10;
+  document.querySelectorAll('.cat').forEach(function(cat) {
+    checkPage(24);
+    y += 4;
+    doc.setFillColor(6, 182, 212); doc.rect(margin, y - 4.5, 2, 6, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(9, 0, 35);
+    var nome = cat.querySelector('h2').childNodes[0].textContent.trim();
+    doc.text(semAcento(nome), margin + 5, y); y += 7;
+    cat.querySelectorAll('.pedido').forEach(function(p) {
+      var n = p.querySelector('.pedido-num').textContent.trim();
+      var t = p.querySelector('h3').textContent.replace(/^Pedido \d+: /, '').trim();
+      var linhas = doc.splitTextToSize(semAcento(p.querySelector('.prompt').textContent.trim()), maxW - 8);
+      var boxH = linhas.length * 4.6 + 5;
+      checkPage(boxH + 10);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(9, 0, 35);
+      doc.text(n + '. ' + semAcento(t), margin, y); y += 3;
+      doc.setFillColor(245, 243, 252); doc.roundedRect(margin, y, maxW, boxH, 2, 2, 'F');
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(60, 50, 90);
+      doc.text(linhas, margin + 4, y + 5.5);
+      y += boxH + 6;
+    });
   });
 
-  // Checklist de seguranca
-  checkPage(30);
-  doc.setDrawColor(200, 195, 220);
-  doc.line(margin, y, W - margin, y);
-  y += 10;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
-  doc.setTextColor(9, 0, 35);
-  doc.text('Checklist: antes de dar acesso ao Muse', margin, y);
-  y += 9;
-
+  checkPage(30); y += 4;
+  doc.setDrawColor(200, 195, 220); doc.line(margin, y, W - margin, y); y += 9;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(9, 0, 35);
+  doc.text('Checklist: antes de dar acesso ao Muse', margin, y); y += 8;
   document.querySelectorAll('#checklist .extra-card').forEach(function(card) {
-    var t = semAcento(card.querySelector('.check-title').textContent.trim());
-    var d = semAcento(card.querySelector('.check-desc').textContent.trim());
-    var dLines = doc.splitTextToSize(d, maxW - 10);
-    checkPage(dLines.length * 5 + 14);
-    doc.setDrawColor(6, 182, 212);
-    doc.rect(margin, y - 3.5, 4, 4);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.5);
-    doc.setTextColor(9, 0, 35);
-    doc.text(t, margin + 8, y);
-    y += 5.5;
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
-    doc.setTextColor(80, 70, 100);
-    doc.text(dLines, margin + 8, y);
-    y += dLines.length * 5 + 5;
+    var t = semAcento(card.querySelector('h3').textContent.trim());
+    var d = doc.splitTextToSize(semAcento(card.querySelector('p').textContent.trim()), maxW - 10);
+    checkPage(d.length * 4.6 + 10);
+    doc.setDrawColor(6, 182, 212); doc.rect(margin, y - 3.5, 4, 4);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(9, 0, 35);
+    doc.text(t, margin + 8, y); y += 5;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(80, 70, 100);
+    doc.text(d, margin + 8, y); y += d.length * 4.6 + 4;
   });
 
   var pages = doc.internal.getNumberOfPages();
   for (var pg = 1; pg <= pages; pg++) {
     doc.setPage(pg);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(180, 170, 200);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(180, 170, 200);
     doc.text('@bperobelli  -  bperobelli.com.br', margin, 287);
     doc.text(pg + ' / ' + pages, W - margin, 287, { align: 'right' });
   }
-
   doc.save('guia-muse-meta-bperobelli.pdf');
 }
 
-document.querySelectorAll('.prompt-box').forEach(function(box) {
-  var text = box.textContent.replace(/^"|"$/g, '').trim();
-  var btn = document.createElement('button');
-  btn.className = 'copy-btn';
-  btn.textContent = 'Copiar';
-  btn.addEventListener('click', function() {
-    navigator.clipboard.writeText(text).then(function() {
-      btn.textContent = 'Copiado!';
-      btn.classList.add('copied');
-      setTimeout(function() { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
-    });
-  });
-  box.style.position = 'relative';
-  box.style.paddingRight = '5rem';
-  box.appendChild(btn);
-});
-
-// Abre o uso certo quando clicam na lista lateral
-document.querySelectorAll('.side-card a').forEach(function(a) {
-  a.addEventListener('click', function() {
-    var alvo = document.querySelector(a.getAttribute('href'));
-    if (alvo && alvo.tagName === 'DETAILS') { alvo.open = true; }
-  });
-});
-
-var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (typeof gsap !== 'undefined' && !reducedMotion) {
+window.addEventListener('load', function() {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof gsap === 'undefined' || reduced) return;
   gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.hero h1',      { opacity:0, y:30, duration:0.8, ease:'power3.out', delay:0.1 });
-  gsap.from('.hero .sub',    { opacity:0, y:20, duration:0.7, ease:'power3.out', delay:0.25 });
-  gsap.from('.hero-actions', { opacity:0, y:15, duration:0.6, ease:'power3.out', delay:0.4 });
-  gsap.from('.hero-meta',    { opacity:0, duration:0.6, delay:0.55 });
-  gsap.from('.side-card',    { opacity:0, x:30, duration:0.8, ease:'power3.out', delay:0.3 });
+  gsap.from('.hero h1', { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out' });
+  gsap.from('.hero .sub, .hero-actions', { opacity: 0, y: 16, duration: 0.5, ease: 'power3.out', delay: 0.12, stagger: 0.08 });
   gsap.utils.toArray('.fade-in').forEach(function(el) {
-    gsap.from(el, { opacity:0, y:20, duration:0.7, ease:'power3.out',
-      scrollTrigger: { trigger:el, start:'top 88%', once:true }
-    });
+    gsap.from(el, { opacity: 0, y: 16, duration: 0.45, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
-}
+});
 </script>
 </body>
 </html>
