@@ -126,6 +126,26 @@ a { color: inherit; text-decoration: none; }
 .lista.so-carrossel .pedido:not(.car), .lista.so-carrossel .cat:not(:has(.car)) { display: none; }
 .lista.so-carrossel .cat + .cat { margin-top: 2rem; }
 
+/* MUSE (boneco) */
+.hero-side { display: flex; flex-direction: column; gap: 1rem; }
+.muse-card { margin: 0; }
+.muse-tela { position: relative; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #fbf8f8 0%, #f6f7fa 55%, #dfebf9 100%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 60px -20px rgba(6,182,212,0.35); aspect-ratio: 480 / 446; }
+.muse-tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.muse-fala { position: relative; z-index: 2; margin: -34px 14px 0; display: flex; align-items: flex-end; gap: 8px; }
+.muse-fala .av { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 2px 8px rgba(9,0,35,0.18); background: #fff; }
+.balao { background: #fff; color: #1d1640; font-size: 0.86rem; font-weight: 600; line-height: 1.4; padding: 0.6rem 0.85rem; border-radius: 16px 16px 16px 4px; box-shadow: 0 4px 16px rgba(9,0,35,0.14); max-width: 250px; }
+.balao small { display: block; font-size: 0.7rem; font-weight: 700; color: #6b6290; margin-bottom: 2px; letter-spacing: 0.02em; }
+.muse-card .balao { animation: entra-balao 0.5s var(--ease) 0.9s both; }
+@keyframes entra-balao { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+.muse-diz { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 1.5rem; }
+.muse-diz .av { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; background: #fff; }
+.muse-diz .balao { max-width: 520px; font-size: 0.92rem; }
+.toast { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translate(-50%, 140%); z-index: 150; display: flex; align-items: center; gap: 10px; background: #fff; color: #1d1640; padding: 8px 16px 8px 8px; border-radius: 999px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); font-size: 0.9rem; font-weight: 700; transition: transform 0.3s var(--ease); max-width: calc(100vw - 32px); pointer-events: none; }
+.toast.mostra { transform: translate(-50%, 0); }
+.toast img { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+.toast span small { display: block; font-size: 0.72rem; font-weight: 600; color: #6b6290; }
+.footer-muse { width: 56px; height: 56px; border-radius: 50%; background: #fff; }
+
 /* SECOES DE APOIO */
 section.bloco { padding: clamp(3rem,7vw,5rem) 0; }
 section.alt { background: var(--bg-elevated); }
@@ -158,6 +178,7 @@ footer { padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem); border-top: 1px
 }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
+  .hero-side { max-width: 420px; width: 100%; margin: 0 auto; }
   .passos { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
@@ -209,6 +230,19 @@ footer { padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem); border-top: 1px
             <div><span class="meta-valor">1 toque</span><span class="meta-label">pra copiar cada um</span></div>
           </div>
         </div>
+        <div class="hero-side">
+        <figure class="muse-card">
+          <div class="muse-tela">
+          <video autoplay muted loop playsinline preload="metadata" poster="img/muse-esteira.jpg" aria-label="O boneco do Muse andando numa esteira">
+            <source src="img/muse-esteira.webm" type="video/webm">
+            <source src="img/muse-esteira.mp4" type="video/mp4">
+          </video>
+          </div>
+          <figcaption class="muse-fala">
+            <img class="av" src="img/muse-tchau.webp" alt="" width="40" height="40">
+            <span class="balao"><small>Muse</small>Oi! Me manda um desses pedidos que eu faço por você.</span>
+          </figcaption>
+        </figure>
         <aside class="side-card" aria-label="Categorias">
           <p class="side-card-title">As 8 categorias</p>
           <ul>
@@ -222,6 +256,7 @@ footer { padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem); border-top: 1px
             <li><a href="#privacidade"><svg class="ic" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg><span>Privacidade</span><b>1</b></a></li>
           </ul>
         </aside>
+        </div>
       </div>
     </div>
   </header>
@@ -253,6 +288,10 @@ footer { padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem); border-top: 1px
   </div>
 
   <div class="wrap lista" id="lista">
+    <div class="muse-diz fade-in">
+      <img class="av" src="img/muse-oi.webp" alt="" width="48" height="48" loading="lazy">
+      <p class="balao"><small>Muse</small>Escolhe uma categoria, copia o pedido e me manda. O que estiver entre colchetes, você troca pelo seu.</p>
+    </div>
     <section class="cat" id="ideias" aria-labelledby="t-ideias">
       <div class="cat-head fade-in">
         <span class="cat-icon"><svg class="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg></span>
@@ -811,6 +850,7 @@ footer { padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem); border-top: 1px
         <h2>Antes de dar acesso ao Muse</h2>
         <p class="lead">O Muse pede mais dados pessoais do que qualquer produto anterior da Meta (e-mail, calendário, pagamento, saúde). Esses 8 cuidados ajudam a liberar o acesso aos poucos.</p>
       </div>
+      <div class="muse-diz fade-in"><img class="av" src="img/muse-trabalhando.webp" alt="" width="48" height="48" loading="lazy"><p class="balao"><small>Muse</small>Antes de me dar acesso aos seus apps, confere esses 8 cuidados. Eu sempre peço a sua aprovação antes de comprar ou mandar e-mail.</p></div>
       <div class="extras-grid">
 
         <div class="extra-card fade-in">
@@ -867,7 +907,13 @@ footer { padding: clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem); border-top: 1px
 
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <img src="img/muse-trabalhando.webp" alt="" width="40" height="40">
+  <span>Copiado!<small>Agora é só colar no Muse.</small></span>
+</div>
+
 <footer>
+  <img class="footer-muse" src="img/muse-tchau.webp" alt="O boneco do Muse acenando" width="56" height="56" loading="lazy">
   <a href="https://bperobelli.com.br" class="footer-brand">
     <span class="nav-mark" style="width:24px;height:24px;font-size:0.6rem;" aria-hidden="true">BP</span>
     Bruno Perobelli
@@ -880,13 +926,21 @@ function semAcento(s) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/·/g, '-');
 }
 
+var toast = document.getElementById('toast'), toastTimer;
+function mostraToast() {
+  toast.classList.add('mostra'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { toast.classList.remove('mostra'); }, 2400);
+}
+var video = document.querySelector('.muse-card video');
+if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+
 // Copiar pedido
 document.querySelectorAll('.pedido').forEach(function(card) {
   var btn = card.querySelector('.copy-btn');
   var texto = card.querySelector('.prompt').textContent.trim();
   btn.addEventListener('click', function() {
     var ok = function() {
-      btn.textContent = 'Copiado!'; btn.classList.add('copied');
+      btn.textContent = 'Copiado!'; btn.classList.add('copied'); mostraToast();
       setTimeout(function() { btn.textContent = 'Copiar pedido'; btn.classList.remove('copied'); }, 2000);
     };
     if (navigator.clipboard && window.isSecureContext) {
