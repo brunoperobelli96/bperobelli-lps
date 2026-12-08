@@ -175,13 +175,14 @@
     .escolha { padding: 0 0 3rem; }
     .escolha-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     @media (min-width: 640px) { .escolha-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .escolha-grid { grid-template-columns: 1fr 1fr 1fr; } }
     .escolha-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; text-align: left; width: 100%; min-height: 44px; background: var(--surface); border: 1px solid var(--text-faint); border-top: 2px solid var(--accent); border-radius: 14px; padding: 1.4rem; color: inherit; font: inherit; cursor: pointer; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.3s, box-shadow 0.3s; }
     .escolha-btn:hover, .escolha-btn:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 40px -18px var(--accent); outline: none; }
     .escolha-btn .tag-etapa { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
     .escolha-btn .titulo { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
     .escolha-btn .desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
     .escolha-btn .ir { margin-top: 0.5rem; color: var(--accent); font-weight: 700; font-size: 0.9rem; }
-    #fotos, #prompts { scroll-margin-top: 72px; }
+    #fotos, #prompts, #spam { scroll-margin-top: 72px; }
     footer { background: #06001e; border-top: 1px solid var(--text-faint); padding: 2rem 0; text-align: center; }
     .footer-logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-muted); font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
     footer p { font-size: 0.75rem; color: var(--text-faint); }
@@ -216,7 +217,7 @@
             Copiar os Prompts
           </a>
           <div class="hero-meta">
-            <div class="hero-meta-item"><span class="valor">7</span><span class="label">Prompts prontos</span></div>
+            <div class="hero-meta-item"><span class="valor">9</span><span class="label">Prompts prontos</span></div>
             <div class="hero-meta-item"><span class="valor">Auto</span><span class="label">Execução</span></div>
             <div class="hero-meta-item"><span class="valor">R$&nbsp;0</span><span class="label">Custo</span></div>
           </div>
@@ -235,6 +236,7 @@
             <li>Acessar cada site e enviar os pedidos por você</li>
             <li>Pedir sua aprovação antes de cada envio</li>
             <li>Monitorar e reportar semanalmente o que falta remover</li>
+            <li>Tirar o seu número das listas de quem faz ligação de spam</li>
           </ul>
         </aside>
       </div>
@@ -255,6 +257,12 @@
           <span class="titulo">Apagar seus dados expostos</span>
           <span class="desc">Descubra os sites que mostram seus dados pessoais e tire tudo do ar, com monitoramento semanal.</span>
           <span class="ir">Ver os prompts dos dados <span aria-hidden="true">↓</span></span>
+        </button>
+        <button class="escolha-btn" onclick="scrollToSection('spam')">
+          <span class="tag-etapa">2 prompts + iPhone</span>
+          <span class="titulo">Acabar com as ligações de spam</span>
+          <span class="desc">Descubra quem está espalhando o seu número, peça a remoção e faça o iPhone filtrar quem você não conhece.</span>
+          <span class="ir">Ver os prompts do spam <span aria-hidden="true">↓</span></span>
         </button>
       </div>
     </div>
@@ -365,6 +373,52 @@
     </div>
   </section>
 
+  <section id="spam">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <p class="eyebrow">ETAPA 3 · LIGAÇÕES DE SPAM</p>
+        <h2>Acabe com as ligações de <span class="accent">spam</span></h2>
+        <p class="lead">Quem te liga oferecendo coisa que você nunca pediu conseguiu o seu número em algum site. Os dois prompts abaixo acham esses sites e pedem a remoção. Use na mesma conversa, com a navegação ligada: no ChatGPT, o modo Work; no Claude, a extensão Claude in Chrome.</p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step-card fade-in">
+          <div class="step-num"><span class="badge">1</span> Prompt 1 · Quem tem o seu número</div>
+          <h3>Todos os sites que mostram o seu número</h3>
+          <p class="step-desc">A IA passa site por site, nos sites de consulta de pessoas e nas empresas que vendem cadastro, e volta com a lista de todo lugar onde o seu número aparece.</p>
+          <div class="instrucao">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+            Antes de colar: no ChatGPT, troque de Chat para Work no topo da tela. No Claude, use a extensão Claude in Chrome. Troque (seu número) pelo seu telefone com DDD
+          </div>
+          <div class="prompt-box">Esse é o meu número de telefone: (seu número). Encontre todos os sites que mostram o meu número, o meu nome ou o meu endereço, e me diga quem tem mais chance de estar vendendo esses dados para quem faz ligação de spam.</div>
+        </div>
+
+        <div class="step-card fade-in">
+          <div class="step-num"><span class="badge">2</span> Prompt 2 · Remoção</div>
+          <h3>A IA pede a remoção por você</h3>
+          <p class="step-desc">A IA entra em cada site e preenche os formulários de descadastro. Quando precisar de você, ela pede pra você confirmar.</p>
+          <div class="instrucao">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+            Cole na mesma conversa, logo após a resposta do Prompt 1
+          </div>
+          <div class="prompt-box">Agora entre em cada um desses sites e envie o pedido de remoção por mim.</div>
+        </div>
+
+        <div class="step-card fade-in">
+          <div class="step-num"><span class="badge">+</span> No iPhone</div>
+          <h3>O iPhone atende o desconhecido por você</h3>
+          <p class="step-desc">Com essa opção ligada, o iPhone atende todo número que não está nos seus contatos e pede pra pessoa dizer quem é e o motivo da ligação, antes de o telefone tocar. Funciona a partir do iOS 26.</p>
+          <div class="instrucao">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+            Ajustes › Apps › Telefone › Filtrar Números Desconhecidos › Perguntar Motivo da Ligação
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <section id="como-funciona">
     <div class="wrap">
       <div class="section-header fade-in">
@@ -443,7 +497,9 @@ function gerarPDF() {
     { num: 'Prompt 1', titulo: 'Descoberta — onde seus dados estão expostos' },
     { num: 'Prompt 2', titulo: 'Preparação — pedidos de remoção redigidos' },
     { num: 'Prompt 3', titulo: 'Execução: a IA envia os pedidos por você' },
-    { num: 'Prompt 4', titulo: 'Monitoramento — verificação semanal automática' }
+    { num: 'Prompt 4', titulo: 'Monitoramento — verificação semanal automática' },
+    { num: 'Spam · Prompt 1', titulo: 'Todos os sites que mostram o seu número (com navegação)' },
+    { num: 'Spam · Prompt 2', titulo: 'A IA pede a remoção por você' }
   ];
   document.querySelectorAll('.prompt-box').forEach(function(box,i) {
     var clone = box.cloneNode(true); var btn = clone.querySelector('.copy-btn');
