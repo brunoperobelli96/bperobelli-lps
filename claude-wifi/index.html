@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090023">
+  <title>O Claude Deixa o Seu Wi-Fi Mais Rápido · Bruno Perobelli</title>
+  <meta name="description" content="O passo a passo e os prompts exatos pra o Claude Code se conectar no seu roteador, achar o que deixa o Wi-Fi lento, arrumar e mostrar quem está usando a sua internet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #090023;
+      --bg-elevated: #0e0030;
+      --surface: #130040;
+      --text: #f0eaff;
+      --text-muted: #8b7faa;
+      --text-faint: #3d3560;
+      --brand: #8A45FB;
+      --hairline: rgba(255,255,255,0.07);
+      --ease: cubic-bezier(0.22,1,0.36,1);
+      --accent: #5B8CFF;
+      --accent-dim: rgba(91,140,255,0.10);
+      --accent-border: rgba(91,140,255,0.35);
+      --on-accent: #07102a;
+      --warn: #FBBF24;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: 'Figtree', system-ui, sans-serif; font-size: 1rem; line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    [id] { scroll-margin-top: 80px; }
+
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--on-accent); padding: 0.5rem 1rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(9,0,35,0.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hairline); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+    .nav-logo small { color: var(--text-muted); font-weight: 400; }
+    .nav-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem; }
+    .nav-badge { background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); font: inherit; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; min-height: 36px; }
+    @media (max-width: 639px) { .nav-logo small { display: none; } }
+
+    .hero { position: relative; padding: 8.5rem 0 4.5rem; overflow: hidden; }
+    .hero-blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.3; pointer-events: none; }
+    .hero-blob.b1 { width: 520px; height: 520px; background: var(--accent); top: -200px; left: -180px; }
+    .hero-blob.b2 { width: 420px; height: 420px; background: var(--brand); bottom: -160px; right: -120px; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 330px; } }
+    .eyebrow { display: inline-block; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.68rem; font-weight: 700; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1.25rem; }
+    .hero h1 .accent { color: var(--accent); font-style: italic; }
+    .hero .sub { color: var(--text-muted); font-size: 1.1rem; max-width: 560px; margin-bottom: 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0.7rem 1.3rem; border-radius: 10px; font: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; border: 1px solid transparent; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px var(--accent); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--hairline); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+    .btn:focus-visible, .nav-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; color: var(--text-muted); font-size: 0.85rem; }
+    .hero-meta strong { color: var(--text); font-weight: 800; }
+    .hero-meta .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--text-faint); }
+    @media (max-width: 639px) { .hero-meta .sep { display: none; } }
+
+    .side-card { position: relative; background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem; overflow: hidden; }
+    .side-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--brand)); }
+    .side-card h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 1rem; font-weight: 700; }
+    .side-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .side-card li { display: flex; gap: 0.625rem; font-size: 0.9rem; line-height: 1.45; }
+    .side-card li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 0.45rem; }
+
+    section { padding: 5rem 0; }
+    section.elevated { background: var(--bg-elevated); }
+    .section-header { max-width: 700px; margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.75rem; }
+    .section-header h2 .accent { color: var(--accent); font-style: italic; }
+    .section-header p { color: var(--text-muted); }
+
+    .steps-path { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .steps-path { grid-template-columns: repeat(3, 1fr); } }
+    .path-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 1.25rem; }
+    .path-card .n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 0.85rem; margin-bottom: 0.6rem; }
+    .path-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .path-card p { color: var(--text-muted); font-size: 0.9rem; }
+    .path-card a { color: var(--accent); font-weight: 700; }
+
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+    .step { background: var(--surface); border: 1px solid var(--hairline); border-top: 2px solid var(--accent); border-radius: 14px; padding: 1.5rem; }
+    .step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+    .step-num { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+    .step h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+    .step p { color: var(--text-muted); max-width: 760px; }
+    .step p + p { margin-top: 0.5rem; }
+    .step strong { color: var(--text); }
+    .tag { font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid var(--accent-border); background: var(--accent-dim); color: var(--accent); }
+    .prompt-label { display: block; margin-top: 1rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+    .prompt { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-left: 2px solid var(--accent); border-radius: 8px; padding: 0.9rem 5.5rem 0.9rem 1rem; margin-top: 0.5rem; font-size: 0.98rem; color: var(--text); font-style: italic; }
+    .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; min-height: 32px; background: var(--text-faint); color: var(--text); border: none; border-radius: 6px; padding: 0.3rem 0.75rem; font: inherit; font-size: 0.75rem; font-weight: 700; font-style: normal; cursor: pointer; }
+    .copy-btn:hover { background: var(--accent); color: var(--on-accent); }
+    .copy-btn.copied { background: #10B981; color: #fff; }
+
+    .note { display: flex; gap: 0.75rem; align-items: flex-start; margin-top: 1.5rem; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1rem 1.15rem; }
+    .note.warn { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.35); }
+    .note svg { flex-shrink: 0; margin-top: 0.2rem; }
+    .note p { font-size: 0.9rem; }
+
+    footer { border-top: 1px solid var(--hairline); padding: 2rem 0 2.5rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; }
+    .footer-note { color: var(--text-muted); font-size: 0.82rem; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); }
+    @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="nav-logo">
+      <span class="nav-mark">BP</span>
+      Bruno Perobelli <small>· IA aplicada</small>
+    </a>
+    <button class="nav-badge" type="button" onclick="scrollToSection('passos')">Passo a passo</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <div class="hero-blob b1" aria-hidden="true"></div>
+    <div class="hero-blob b2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Claude · Internet de casa</span>
+          <h1>Deixe o seu Wi-Fi <span class="accent">duas vezes mais rápido</span></h1>
+          <p class="sub">O Claude se conecta no seu roteador, mede a velocidade, acha o que está deixando a internet lenta e arruma pra você. Depois ainda mostra quem está usando o seu Wi-Fi sem você saber.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" onclick="scrollToSection('passos')">Ver o passo a passo <span aria-hidden="true">↓</span></button>
+            <button class="btn btn-ghost" type="button" onclick="scrollToSection('privacidade')">Ver quem usa o seu Wi-Fi</button>
+          </div>
+          <div class="hero-meta">
+            <span><strong>4</strong> prompts prontos</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span><strong>10</strong> minutos</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span>Claude no computador</span>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>O que o Claude vai fazer</h2>
+          <ul>
+            <li>Achar o seu roteador sozinho</li>
+            <li>Medir a velocidade antes e depois</li>
+            <li>Achar os aplicativos que usam a internet escondido</li>
+            <li>Ver se o Wi-Fi do vizinho atrapalha o seu</li>
+            <li>Arrumar o que você aprovar</li>
+            <li>Mostrar e bloquear aparelhos que não são seus</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section id="antes" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Antes de começar</span>
+        <h2>O que você <span class="accent">precisa ter</span></h2>
+        <p>São três coisas. Se você já tem as três, pode ir direto pro passo a passo.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>O Claude no computador</h3>
+          <p>O truque usa o Code, que só existe no aplicativo do Claude pro computador. Baixe em <a href="https://claude.ai/download" target="_blank" rel="noopener">claude.ai/download</a>.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Um plano pago do Claude</h3>
+          <p>O Code, que é o Claude trabalhando direto no seu computador, funciona nos planos pagos do Claude, como o Pro.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>A senha do roteador</h3>
+          <p>Fica numa etiqueta atrás ou embaixo do roteador. É a senha de acesso ao aparelho, que nem sempre é a mesma do Wi-Fi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="passos">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Passo a passo · Os prompts</span>
+        <h2>Do Wi-Fi lento ao <span class="accent">Wi-Fi rápido</span></h2>
+        <p>Faça tudo na mesma conversa, na ordem abaixo. Cada prompt tem um botão pra copiar.</p>
+      </div>
+
+      <ol class="step-list">
+        <li class="step fade-in">
+          <div class="step-top"><span class="step-num">Passo 1</span><h3>Abra o Code</h3></div>
+          <p>Abra o Claude no computador e clique em <strong>Code</strong>. Se ele pedir pra escolher uma pasta, pode ser qualquer uma, como a de Documentos.</p>
+        </li>
+
+        <li class="step fade-in">
+          <div class="step-top"><span class="step-num">Passo 2</span><h3>Peça pra ele achar o problema</h3></div>
+          <p>Cole o prompt abaixo. O Claude acha o seu roteador sozinho e pede a senha da etiqueta.</p>
+          <span class="prompt-label">Prompt 1</span>
+          <div class="prompt">Se conecta no meu roteador e encontra tudo que está deixando o meu Wi-Fi lento.</div>
+        </li>
+
+        <li class="step fade-in">
+          <div class="step-top"><span class="step-num">Passo 3</span><h3>Aprove as correções</h3></div>
+          <p>Ele faz um teste de velocidade, vê quais aplicativos estão usando a sua internet escondido e confere se o Wi-Fi do vizinho está brigando com o seu. Depois mostra a lista do que dá pra arrumar.</p>
+          <p>Leia a lista e diga <strong>sim</strong> pras correções. Quando ele terminar, peça o teste de novo pra ver a diferença.</p>
+          <span class="prompt-label">Prompt 2</span>
+          <div class="prompt">Roda o teste de velocidade de novo e me mostra o antes e o depois.</div>
+        </li>
+
+        <li class="step fade-in" id="privacidade">
+          <div class="step-top"><span class="step-num">Passo 4</span><h3>Veja quem está usando o seu Wi-Fi</h3><span class="tag">Privacidade</span></div>
+          <p>Esse é o truque pra proteger a sua privacidade. O Claude lista todos os aparelhos ligados na sua rede e marca os que ele não reconhece.</p>
+          <span class="prompt-label">Prompt 3</span>
+          <div class="prompt">Me mostra todos os aparelhos conectados no meu Wi-Fi e marca os que você não reconhece.</div>
+          <p style="margin-top:1rem">Achou algum que não é seu? Diga quais são os seus e peça pra ele bloquear o resto.</p>
+          <span class="prompt-label">Prompt 4</span>
+          <div class="prompt">Esses aparelhos são meus: [cole aqui os nomes]. Bloqueia todos os outros.</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cuidados" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Antes de aprovar</span>
+        <h2>3 cuidados que <span class="accent">evitam dor de cabeça</span></h2>
+        <p>O Claude pede a sua permissão antes de mudar qualquer coisa. Mesmo assim, vale saber isso aqui.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>Pergunte antes de aprovar</h3>
+          <p>Não entendeu uma correção? Pergunte pro Claude o que ela faz e o que pode dar errado. Ele explica em português simples.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Se a internet cair</h3>
+          <p>Compartilhe a internet do celular com o computador e peça pro Claude desfazer a última mudança.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>Confira antes de bloquear</h3>
+          <p>TV, câmera, lâmpada inteligente e aspirador robô às vezes aparecem com nomes estranhos. Confira a lista com calma antes de bloquear.</p>
+        </div>
+      </div>
+      <div class="note fade-in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p><strong>Cada roteador é de um jeito.</strong> O que dá pra mudar depende do modelo, e alguns aparelhos de operadora deixam mexer em menos coisas. Se a senha da etiqueta não funcionar, a operadora passa a senha certa.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="footer-logo">
+      <span class="nav-mark" style="width:24px;height:24px;font-size:0.6rem;">BP</span>
+      Bruno Perobelli
+    </a>
+    <div class="footer-note">Guia gratuito · Bruno Perobelli</div>
+  </div>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.prompt').forEach(function (box) {
+    const text = box.textContent.trim();
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.type = 'button';
+    btn.textContent = 'Copiar';
+    btn.setAttribute('aria-label', 'Copiar prompt');
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+      });
+    });
+    box.appendChild(btn);
+  });
+
+  window.addEventListener('load', function () {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero .eyebrow', { opacity:0, x:-16, duration:0.7, ease:'power3.out', delay:0.05 });
+      gsap.from('.hero h1',       { opacity:0, y:30,  duration:1,   ease:'power3.out', delay:0.15 });
+      gsap.from('.hero .sub',     { opacity:0, y:20,  duration:0.9, ease:'power3.out', delay:0.35 });
+      gsap.from('.hero-cta',      { opacity:0, y:16,  duration:0.8, ease:'power3.out', delay:0.5 });
+      gsap.from('.hero-meta',     { opacity:0, y:14,  duration:0.8, ease:'power3.out', delay:0.65 });
+      gsap.utils.toArray('.fade-in').forEach(function (el) {
+        gsap.to(el, { opacity:1, y:0, duration:0.75, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
+      });
+    } else {
+      document.querySelectorAll('.fade-in').forEach(function (el) { el.style.opacity = 1; el.style.transform = 'none'; });
+    }
+  });
+</script>
+
+</body>
+</html>
