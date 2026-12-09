@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090023">
+  <title>Transforme uma Planta Baixa numa Casa 3D com o Claude · Bruno Perobelli</title>
+  <meta name="description" content="O passo a passo e os prompts exatos pra o Claude transformar a foto de uma planta baixa numa casa 3D que dá pra andar por dentro, num arquivo do SketchUp e num vídeo realista.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #090023;
+      --bg-elevated: #0e0030;
+      --surface: #130040;
+      --text: #f0eaff;
+      --text-muted: #8b7faa;
+      --text-faint: #3d3560;
+      --brand: #8A45FB;
+      --hairline: rgba(255,255,255,0.07);
+      --ease: cubic-bezier(0.22,1,0.36,1);
+      --accent: #E2725B;
+      --accent-dim: rgba(226,114,91,0.10);
+      --accent-border: rgba(226,114,91,0.38);
+      --on-accent: #1f0800;
+      --warn: #FBBF24;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: 'Figtree', system-ui, sans-serif; font-size: 1rem; line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    [id] { scroll-margin-top: 80px; }
+
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--on-accent); padding: 0.5rem 1rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(9,0,35,0.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hairline); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+    .nav-logo small { color: var(--text-muted); font-weight: 400; }
+    .nav-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem; }
+    .nav-badge { background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); font: inherit; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; min-height: 36px; }
+    @media (max-width: 639px) { .nav-logo small { display: none; } }
+
+    .hero { position: relative; padding: 8.5rem 0 4.5rem; overflow: hidden; }
+    .hero-blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.3; pointer-events: none; }
+    .hero-blob.b1 { width: 520px; height: 520px; background: var(--accent); top: -200px; left: -180px; }
+    .hero-blob.b2 { width: 420px; height: 420px; background: var(--brand); bottom: -160px; right: -120px; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 330px; } }
+    .eyebrow { display: inline-block; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.68rem; font-weight: 700; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1.25rem; }
+    .hero h1 .accent { color: var(--accent); font-style: italic; }
+    .hero .sub { color: var(--text-muted); font-size: 1.1rem; max-width: 560px; margin-bottom: 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0.7rem 1.3rem; border-radius: 10px; font: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; border: 1px solid transparent; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px var(--accent); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--hairline); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+    .btn:focus-visible, .nav-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; color: var(--text-muted); font-size: 0.85rem; }
+    .hero-meta strong { color: var(--text); font-weight: 800; }
+    .hero-meta .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--text-faint); }
+    @media (max-width: 639px) { .hero-meta .sep { display: none; } }
+
+    .side-card { position: relative; background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem; overflow: hidden; }
+    .side-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--brand)); }
+    .side-card h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 1rem; font-weight: 700; }
+    .side-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .side-card li { display: flex; gap: 0.625rem; font-size: 0.9rem; line-height: 1.45; }
+    .side-card li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 0.45rem; }
+
+    section { padding: 5rem 0; }
+    section.elevated { background: var(--bg-elevated); }
+    .section-header { max-width: 700px; margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.75rem; }
+    .section-header h2 .accent { color: var(--accent); font-style: italic; }
+    .section-header p { color: var(--text-muted); }
+
+    .steps-path { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .steps-path { grid-template-columns: repeat(3, 1fr); } }
+    .path-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 1.25rem; }
+    .path-card .n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 0.85rem; margin-bottom: 0.6rem; }
+    .path-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .path-card p { color: var(--text-muted); font-size: 0.9rem; }
+    .path-card a { color: var(--accent); font-weight: 700; }
+
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+    .step { background: var(--surface); border: 1px solid var(--hairline); border-top: 2px solid var(--accent); border-radius: 14px; padding: 1.5rem; }
+    .step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+    .step-num { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+    .step ol.how { margin: 0.75rem 0 0 1.2rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.3rem; }
+    .step ol.how strong { color: var(--text); }
+    .code { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-left: 2px solid var(--accent); border-radius: 6px; padding: 0.8rem 5.5rem 0.8rem 0.9rem; margin-top: 0.6rem; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8rem; color: #f7c9bd; word-break: break-all; }
+    .step h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+    .step p { color: var(--text-muted); max-width: 760px; }
+    .step p + p { margin-top: 0.5rem; }
+    .step strong { color: var(--text); }
+    .tag { font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid var(--accent-border); background: var(--accent-dim); color: var(--accent); }
+    .prompt-label { display: block; margin-top: 1rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+    .prompt { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-left: 2px solid var(--accent); border-radius: 8px; padding: 0.9rem 5.5rem 0.9rem 1rem; margin-top: 0.5rem; font-size: 0.98rem; color: var(--text); font-style: italic; }
+    .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; min-height: 32px; background: var(--text-faint); color: var(--text); border: none; border-radius: 6px; padding: 0.3rem 0.75rem; font: inherit; font-size: 0.75rem; font-weight: 700; font-style: normal; cursor: pointer; }
+    .copy-btn:hover { background: var(--accent); color: var(--on-accent); }
+    .copy-btn.copied { background: #10B981; color: #fff; }
+
+    .note { display: flex; gap: 0.75rem; align-items: flex-start; margin-top: 1.5rem; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1rem 1.15rem; }
+    .note.warn { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.35); }
+    .note svg { flex-shrink: 0; margin-top: 0.2rem; }
+    .note p { font-size: 0.9rem; }
+
+    footer { border-top: 1px solid var(--hairline); padding: 2rem 0 2.5rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; }
+    .footer-note { color: var(--text-muted); font-size: 0.82rem; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); }
+    @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="nav-logo">
+      <span class="nav-mark">BP</span>
+      Bruno Perobelli <small>· IA aplicada</small>
+    </a>
+    <button class="nav-badge" type="button" onclick="scrollToSection('passos')">Passo a passo</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <div class="hero-blob b1" aria-hidden="true"></div>
+    <div class="hero-blob b2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Claude · Arquitetura</span>
+          <h1>Transforme qualquer planta numa <span class="accent">casa 3D</span></h1>
+          <p class="sub">Você manda a foto de uma planta baixa, até um rabisco no papel, e o Claude monta a casa inteira em 3D pra você andar por dentro. Depois ainda gera o arquivo do SketchUp e um vídeo realista passeando pela casa.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" onclick="scrollToSection('passos')">Ver o passo a passo <span aria-hidden="true">↓</span></button>
+            <button class="btn btn-ghost" type="button" onclick="scrollToSection('etapa-3')">Ver o vídeo da casa</button>
+          </div>
+          <div class="hero-meta">
+            <span><strong>3</strong> etapas</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span><strong>3</strong> prompts prontos</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span>Qualquer planta</span>
+          </div>
+        </div>
+
+        <aside class="side-card">
+          <h2>O que você vai ter no final</h2>
+          <ul>
+            <li>A casa em 3D dentro da conversa, com móveis em todos os cômodos</li>
+            <li>Um arquivo do SketchUp pra abrir e editar</li>
+            <li>Uma imagem realista da sala</li>
+            <li>Um vídeo andando pela casa inteira</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section id="antes" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Antes de começar</span>
+        <h2>O que você <span class="accent">precisa ter</span></h2>
+        <p>A primeira etapa só precisa do Claude e de uma foto. As outras duas usam conectores, que é o que liga o Claude a outra ferramenta pra ele trabalhar lá dentro por você.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>A foto da planta</h3>
+          <p>Pode ser a planta do seu apartamento, uma de anúncio de imóvel ou um desenho feito à mão. Tire a foto de cima, reta e com boa luz.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Uma conta da Trimble</h3>
+          <p>A Trimble é a empresa do SketchUp. Você entra com ela na hora de conectar o SketchUp ao Claude, na Etapa 2.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>Um plano do Higgsfield</h3>
+          <p>Só pra Etapa 3, a da imagem e do vídeo. O Higgsfield pede um plano pago, e cada imagem ou vídeo gasta créditos dele.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="passos">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Passo a passo · Os prompts</span>
+        <h2>Da planta no papel à <span class="accent">casa pronta</span></h2>
+        <p>Faça tudo na mesma conversa, na ordem abaixo. Cada prompt tem um botão pra copiar.</p>
+      </div>
+
+      <ol class="step-list">
+        <li class="step fade-in" id="etapa-1">
+          <div class="step-top"><span class="step-num">Etapa 1</span><h3>A casa em 3D dentro da conversa</h3></div>
+          <p>Abra o Claude, anexe a foto da planta e cole o prompt abaixo. Ele monta a casa inteira em 3D ali mesmo, e você vai andando de cômodo em cômodo.</p>
+          <span class="prompt-label">Prompt 1</span>
+          <div class="prompt">Transforma essa planta num modelo 3D interativo da casa, que eu consiga andar por dentro, com móveis em todos os cômodos.</div>
+        </li>
+
+        <li class="step fade-in" id="etapa-2">
+          <div class="step-top"><span class="step-num">Etapa 2</span><h3>O arquivo do SketchUp</h3><span class="tag">Conector oficial</span></div>
+          <p>SketchUp, pra quem nunca ouviu, é o programa que arquiteto usa pra desenhar casa em 3D. Com ele conectado, o Claude te entrega um arquivo de verdade, que você abre e edita.</p>
+          <ol class="how">
+            <li>No Claude, clique em <strong>Personalizar</strong> (Customize) na barra lateral e depois em <strong>Conectores</strong> (Connectors).</li>
+            <li>Procure <strong>SketchUp</strong> no catálogo e clique em <strong>Conectar</strong>.</li>
+            <li>Entre com a sua conta da Trimble e volte pra mesma conversa.</li>
+          </ol>
+          <span class="prompt-label">Prompt 2</span>
+          <div class="prompt">Agora transforma essa planta num modelo do SketchUp que eu consiga abrir e editar.</div>
+          <p style="margin-top:1rem">O Claude te passa o arquivo pra baixar. Pra abrir, use o SketchUp no computador ou a versão que roda no navegador.</p>
+        </li>
+
+        <li class="step fade-in" id="etapa-3">
+          <div class="step-top"><span class="step-num">Etapa 3</span><h3>A imagem e o vídeo realistas</h3><span class="tag">Bônus</span></div>
+          <p>O Higgsfield é uma ferramenta de criar imagem e vídeo com IA. Conectado ao Claude, ele transforma a casa numa foto com cara de revista e num vídeo passeando pelos cômodos.</p>
+          <ol class="how">
+            <li>Em <strong>Personalizar</strong> › <strong>Conectores</strong>, clique no <strong>+</strong> e em <strong>Adicionar conector personalizado</strong> (Add custom connector).</li>
+            <li>Dê o nome <strong>Higgsfield</strong> e cole o link abaixo.</li>
+            <li>Clique em <strong>Conectar</strong>, entre com a sua conta do Higgsfield e volte pra mesma conversa.</li>
+          </ol>
+          <div class="code">https://mcp.higgsfield.ai/mcp</div>
+          <span class="prompt-label">Prompt 3</span>
+          <div class="prompt">Agora faz uma imagem realista da sala e um vídeo andando pela casa inteira.</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="dicas" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Pra ficar ainda melhor</span>
+        <h2>3 dicas pro resultado <span class="accent">sair caprichado</span></h2>
+        <p>Dá pra ir ajustando a casa na conversa, como se você estivesse falando com um arquiteto.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>Conte as medidas</h3>
+          <p>Se a planta não mostra as medidas, escreva junto: "a sala tem 4 por 5 metros". O Claude acerta melhor o tamanho de cada cômodo.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Escolha o estilo</h3>
+          <p>Peça "deixa a casa com estilo moderno" ou "troca o piso da cozinha por madeira". Ele refaz só o que você pediu.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>Teste antes da obra</h3>
+          <p>Pergunte "onde fica melhor o sofá?" ou "e se eu derrubar essa parede?" e veja a mudança antes de gastar com reforma.</p>
+        </div>
+      </div>
+      <div class="note fade-in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p><strong>Conectores personalizados</strong>, como o do Higgsfield, funcionam nos planos pagos do Claude. No plano gratuito dá pra ter só um por vez.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="footer-logo">
+      <span class="nav-mark" style="width:24px;height:24px;font-size:0.6rem;">BP</span>
+      Bruno Perobelli
+    </a>
+    <div class="footer-note">Guia gratuito · Links e instruções das documentações oficiais da Trimble e do Higgsfield</div>
+  </div>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.prompt, .code').forEach(function (box) {
+    const text = box.textContent.trim();
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.type = 'button';
+    btn.textContent = 'Copiar';
+    btn.setAttribute('aria-label', 'Copiar prompt');
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+      });
+    });
+    box.appendChild(btn);
+  });
+
+  window.addEventListener('load', function () {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero .eyebrow', { opacity:0, x:-16, duration:0.7, ease:'power3.out', delay:0.05 });
+      gsap.from('.hero h1',       { opacity:0, y:30,  duration:1,   ease:'power3.out', delay:0.15 });
+      gsap.from('.hero .sub',     { opacity:0, y:20,  duration:0.9, ease:'power3.out', delay:0.35 });
+      gsap.from('.hero-cta',      { opacity:0, y:16,  duration:0.8, ease:'power3.out', delay:0.5 });
+      gsap.from('.hero-meta',     { opacity:0, y:14,  duration:0.8, ease:'power3.out', delay:0.65 });
+      gsap.utils.toArray('.fade-in').forEach(function (el) {
+        gsap.to(el, { opacity:1, y:0, duration:0.75, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
+      });
+    } else {
+      document.querySelectorAll('.fade-in').forEach(function (el) { el.style.opacity = 1; el.style.transform = 'none'; });
+    }
+  });
+</script>
+
+</body>
+</html>
