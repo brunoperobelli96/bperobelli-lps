@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>+100 Slash Commands Secretos do ChatGPT — Bruno Perobelli</title>
-<meta name="description" content="Mais de 100 slash commands que mudam como o ChatGPT responde. Cole no final do seu pedido e veja a diferença. Sem plugin, sem ferramenta extra.">
+<title>+100 Slash Commands Secretos do ChatGPT e do Claude — Bruno Perobelli</title>
+<meta name="description" content="Mais de 100 slash commands que mudam como o ChatGPT e o Claude respondem. Cole no final do seu pedido e veja a diferença. Sem plugin, sem ferramenta extra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -130,6 +130,7 @@ img{max-width:100%;display:block;}
 }
 .hero-meta .sep{width:4px;height:4px;border-radius:50%;background:var(--text-faint);}
 .hero-meta strong{color:var(--text);font-weight:700;}
+.tool-note{max-width:540px;margin:20px auto 0;font-size:.85rem;line-height:1.55;color:var(--text-muted);}
 @media(max-width:480px){
   .hero-meta{flex-direction:column;gap:6px;}
   .hero-meta .sep{display:none;}
@@ -340,9 +341,9 @@ footer{
   <div class="blob blob-1" aria-hidden="true"></div>
   <div class="blob blob-2" aria-hidden="true"></div>
   <div class="hero-inner">
-    <span class="eyebrow">ChatGPT · Slash Commands</span>
+    <span class="eyebrow">ChatGPT e Claude · Slash Commands</span>
     <h1>+100 comandos <span class="accent">secretos</span><br>que transformam qualquer ideia</h1>
-    <p class="sub">Cole o comando no final do seu pedido e o ChatGPT muda completamente o formato de resposta. Sem plugin, sem ferramenta extra.</p>
+    <p class="sub">Cole o comando no final do seu pedido e o ChatGPT ou o Claude muda completamente o formato de resposta. Sem plugin, sem ferramenta extra.</p>
     <div class="search-wrap">
       <input
         type="search"
@@ -351,7 +352,7 @@ footer{
         placeholder="Buscar comando..."
         autocomplete="off"
         spellcheck="false"
-        aria-label="Buscar entre os 214 comandos"
+        aria-label="Buscar entre os 224 comandos"
       >
       <button class="search-clear" id="searchClear" aria-label="Limpar busca">✕</button>
       <svg class="search-icon" id="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -359,22 +360,23 @@ footer{
       </svg>
     </div>
     <div class="hero-meta">
-      <span><strong>+214</strong> comandos</span>
+      <span><strong>+224</strong> comandos</span>
       <span class="sep" aria-hidden="true"></span>
       <span><strong>4</strong> categorias</span>
       <span class="sep" aria-hidden="true"></span>
       <span>Clique para copiar</span>
     </div>
+    <p class="tool-note">Os comandos de texto funcionam igual no ChatGPT e no Claude. Os de foto e imagem (como /pixar, /avatar e os de edição de retrato) são do ChatGPT, que cria e edita imagem. No Claude, os outros comandos visuais viram um desenho montado na própria conversa.</p>
   </div>
 </header>
 
 <div class="tabs-wrap" id="comandos">
   <div class="tabs" role="tablist" aria-label="Filtrar por categoria">
-    <button class="tab active" data-cat="all"      role="tab" aria-selected="true" >Todos           <span class="tab-count">214</span></button>
+    <button class="tab active" data-cat="all"      role="tab" aria-selected="true" >Todos           <span class="tab-count">224</span></button>
     <button class="tab"        data-cat="visuais"  role="tab" aria-selected="false">Visuais          <span class="tab-count">142</span></button>
     <button class="tab"        data-cat="estudo"   role="tab" aria-selected="false">Explicações & Estudo <span class="tab-count">22</span></button>
-    <button class="tab"        data-cat="negocios" role="tab" aria-selected="false">Análise & Negócios   <span class="tab-count">30</span></button>
-    <button class="tab"        data-cat="pesquisa" role="tab" aria-selected="false">Pesquisa & Produtividade <span class="tab-count">20</span></button>
+    <button class="tab"        data-cat="negocios" role="tab" aria-selected="false">Análise & Negócios   <span class="tab-count">35</span></button>
+    <button class="tab"        data-cat="pesquisa" role="tab" aria-selected="false">Pesquisa & Produtividade <span class="tab-count">25</span></button>
   </div>
 </div>
 
@@ -648,7 +650,7 @@ const DATA = [
   { num:190, cmd:"L99", pt:"Para de enrolar e entrega uma resposta firme, em vez do eterno \"depende\"", en:"Stops hedging and gives a committed answer instead of \"it depends\"", cat:"pesquisa" },
   { num:191, cmd:"UDA", pt:"Analisa a sua situação com um método militar de decisão: o que observar, onde focar, o que decidir e que ação tomar", en:"Analyzes your situation with a military decision framework: what to observe, focus on, decide and do", cat:"negocios" },
   { num:192, cmd:"scaffold", pt:"Quebra qualquer projeto em um plano de ação com todos os passos mapeados", en:"Breaks any project into a full action plan with every step mapped out", cat:"pesquisa" },
-  { num:193, cmd:"ultrathink", pt:"Liga o raciocínio máximo: o ChatGPT pensa muito mais fundo antes de responder", en:"Maximum reasoning mode: thinks much deeper before answering", cat:"pesquisa" },
+  { num:193, cmd:"ultrathink", pt:"Liga o raciocínio máximo: a IA pensa muito mais fundo antes de responder", en:"Maximum reasoning mode: thinks much deeper before answering", cat:"pesquisa" },
   { num:194, cmd:"/IDENTITYLOCK", pt:"Escreva junto com o pedido de edição: o ChatGPT preserva o seu rosto e os seus traços", en:"Preserves your face and features when editing", cat:"visuais" },
   { num:195, cmd:"/POSEONLY", pt:"Muda a pose sem mexer em roupa, rosto e cabelo", en:"Change the pose, keep outfit, face and hair", cat:"visuais" },
   { num:196, cmd:"/PORTRAIT-GLOWUP", pt:"Melhora luz, nitidez e qualidade do retrato mantendo quem você é", en:"Improve light, sharpness and quality, keeping identity", cat:"visuais" },
@@ -670,6 +672,16 @@ const DATA = [
   { num:212, cmd:"/genius", pt:"Pensa com muito mais calma antes de entregar a resposta", en:"Think much longer before answering", cat:"pesquisa" },
   { num:213, cmd:"/shrink", pt:"Funciona como terapeuta e explica por que você faz o que faz", en:"Explain why you do what you do", cat:"pesquisa" },
   { num:214, cmd:"/rewire", pt:"Usa o que sabe sobre você pra montar a sua rotina ideal", en:"Build your ideal routine", cat:"pesquisa" },
+  { num:215, cmd:"/HUMANIZE", pt:"Reescreve qualquer texto feito por IA sem deixar rastro de robô", en:"Rewrite AI text so it sounds human", cat:"pesquisa" },
+  { num:216, cmd:"/MY-VOICE", pt:"Cole 3 textos seus e peça pra aprender seu jeito: daí pra frente ele escreve igual a você", en:"Learn and copy your writing style", cat:"pesquisa" },
+  { num:217, cmd:"/NO-TELLS", pt:"Tira as palavras que a IA repete demais, aquelas que entregam o texto", en:"Remove AI giveaway words", cat:"pesquisa" },
+  { num:218, cmd:"/SPOKEN", pt:"Reescreve pra soar bem falado: roteiro, discurso e brinde", en:"Rewrite to sound natural out loud", cat:"pesquisa" },
+  { num:219, cmd:"/TAKE", pt:"Escolhe um lado e dá uma opinião de verdade, sem ficar em cima do muro", en:"Pick a side and give a real opinion", cat:"pesquisa" },
+  { num:220, cmd:"/5WHY", pt:"Pergunta “por quê” cinco vezes até chegar na raiz do problema", en:"Find the root cause with 5 whys", cat:"negocios" },
+  { num:221, cmd:"/ISHIKAWA", pt:"Organiza as possíveis causas do problema num diagrama espinha de peixe", en:"Fishbone diagram of causes", cat:"negocios" },
+  { num:222, cmd:"/PARETO", pt:"Ordena as causas pelo impacto e mostra as poucas que pesam mais (mande os números junto)", en:"Rank causes by impact (80/20)", cat:"negocios" },
+  { num:223, cmd:"/5W2H", pt:"Monta um plano de ação completo: o quê, por quê, onde, quando, quem, como e quanto", en:"Full 5W2H action plan", cat:"negocios" },
+  { num:224, cmd:"/GO", pt:"Prioriza as ações por impacto e esforço e diz qual fazer primeiro", en:"Prioritize by impact and effort", cat:"negocios" },
 ];
 
 /* ── State ── */
