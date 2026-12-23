@@ -2,885 +2,323 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>+100 Slash Commands Secretos do ChatGPT e do Claude — Bruno Perobelli</title>
-<meta name="description" content="Mais de 100 slash commands que mudam como o ChatGPT e o Claude respondem. Cole no final do seu pedido e veja a diferença. Sem plugin, sem ferramenta extra.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mais de 240 comandos secretos do ChatGPT e do Claude | Bruno Perobelli</title>
+<meta name="description" content="Mais de 240 comandos que mudam o jeito que o ChatGPT e o Claude respondem. Veja o resultado real de cada um, copie e cole no fim do seu pedido.">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="canonical" href="https://bperobelli.com.br/100-comandos-slash-gpt/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bperobelli.com.br/100-comandos-slash-gpt/">
+<meta property="og:title" content="Mais de 240 comandos secretos do ChatGPT e do Claude">
+<meta property="og:description" content="Veja o resultado real de cada comando, copie e cole no fim do seu pedido.">
+<meta property="og:image" content="https://bperobelli.com.br/100-comandos-slash-gpt/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#090023;
-  --bg-elevated:#0e0030;
-  --surface:#130040;
-  --text:#f0eaff;
-  --text-muted:#8b7faa;
-  --text-faint:#3d3560;
-  --brand:#8A45FB;
-  --hairline:rgba(255,255,255,0.07);
-  --ease:cubic-bezier(0.22,1,0.36,1);
-  --accent:#4D9EFF;
-  --accent-dim:rgba(77,158,255,0.12);
-  --accent-border:rgba(77,158,255,0.35);
-  --accent-code:#8AC4FF;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none;}
-img{max-width:100%;display:block;}
+/* Padrão "Vitrine" das páginas isca. Regras em conteudo/docs/padrao-paginas-isca.md */
+:root{--bg:#f6f1e8;--sup:#fffdf8;--sup2:#ece5d8;--tx:#1b1530;--tx2:#584f6e;--tx3:#7d7590;--linha:rgba(27,21,48,.16);--ac:#5b2be0;--ac-tx:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:'Figtree',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+img{display:block;max-width:100%}
+.pagina{max-width:560px;margin:0 auto}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
-/* ── NAV ── */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px clamp(20px,5vw,64px);
-  background:rgba(9,0,35,0.85);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--hairline);
-}
-.nav-left{display:flex;align-items:center;gap:10px;}
-.nav-mark{
-  width:30px;height:30px;border-radius:8px;
-  background:var(--brand);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:0.72rem;letter-spacing:-0.02em;flex-shrink:0;
-}
-.nav-name{font-size:0.85rem;font-weight:600;color:var(--text);}
-.nav-name span{color:var(--text-muted);font-weight:400;}
-.nav-cta{
-  display:flex;align-items:center;gap:6px;
-  background:var(--accent-dim);border:1px solid var(--accent-border);
-  color:var(--accent);font-size:0.78rem;font-weight:700;
-  padding:8px 14px;border-radius:999px;
-  font-family:inherit;
-  transition:transform 0.25s var(--ease),border-color 0.25s var(--ease);
-}
-.nav-cta:hover{transform:translateY(-1px);border-color:var(--accent);}
-@media(max-width:480px){.nav-cta .cta-label{display:none;}}
+.bt{min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s;text-decoration:none}
+.bt:active{transform:scale(.97)}
+.bt-1{background:var(--ac);color:var(--ac-tx)}
+.bt-2{border:1.5px solid var(--linha);color:var(--tx)}
+.bt-2.on{border-color:var(--ac);color:var(--ac)}
 
-/* ── HERO ── */
-.hero{
-  padding:140px clamp(20px,5vw,64px) 80px;
-  text-align:center;
-  position:relative;overflow:hidden;
-}
-.blob{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;opacity:0.45;}
-.blob-1{width:500px;height:500px;background:var(--accent);top:-220px;right:-140px;}
-.blob-2{width:400px;height:400px;background:var(--brand);bottom:-160px;left:-120px;opacity:0.3;}
-.hero-inner{max-width:680px;margin:0 auto;position:relative;z-index:2;}
-.eyebrow{
-  display:inline-block;
-  color:var(--accent);text-transform:uppercase;letter-spacing:0.15em;
-  font-size:0.68rem;font-weight:700;margin-bottom:18px;
-}
-.hero h1{
-  font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;letter-spacing:-0.04em;
-  line-height:1.1;margin-bottom:20px;
-}
-.hero h1 .accent{color:var(--accent);font-style:italic;}
-.hero .sub{
-  font-size:1.05rem;color:var(--text-muted);
-  max-width:540px;margin:0 auto 36px;
-}
+.barra{position:sticky;top:0;z-index:50;background:rgba(246,241,232,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:1px solid var(--linha)}
+.barra a{font-size:.9rem;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.barra button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.barra .volta{display:none;font-weight:700;font-size:.92rem;width:auto;padding:0 12px 0 4px;gap:4px;grid-auto-flow:column}
+body.dentro .barra .volta{display:grid} body.dentro .barra a{display:none}
 
-/* Search */
-.search-wrap{
-  position:relative;max-width:520px;margin:0 auto 28px;
-}
-.search-input{
-  width:100%;padding:16px 52px 16px 20px;
-  background:var(--surface);border:1px solid var(--hairline);
-  border-radius:12px;color:var(--text);
-  font-family:'Figtree',sans-serif;font-size:1rem;
-  outline:none;-webkit-appearance:none;appearance:none;
-  transition:border-color 0.25s var(--ease),box-shadow 0.25s var(--ease);
-}
-.search-input::placeholder{color:var(--text-muted);}
-.search-input:focus{border-color:var(--accent-border);box-shadow:0 0 0 3px var(--accent-dim);}
-.search-icon{
-  position:absolute;right:16px;top:50%;transform:translateY(-50%);
-  width:18px;height:18px;color:var(--text-muted);pointer-events:none;
-  transition:opacity 0.2s;
-}
-.search-clear{
-  position:absolute;right:12px;top:50%;transform:translateY(-50%);
-  background:var(--text-faint);border:none;cursor:pointer;
-  color:var(--text-muted);width:24px;height:24px;border-radius:5px;
-  display:none;align-items:center;justify-content:center;
-  font-size:0.75rem;line-height:1;font-family:inherit;
-  transition:background 0.2s,color 0.2s;
-}
-.search-clear:hover{background:rgba(255,255,255,0.12);color:var(--text);}
-.search-clear.visible{display:flex;}
-.search-clear.visible ~ .search-icon{opacity:0;}
+.hero{padding:26px 16px 6px}
+.hero small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+.hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:2.7rem;line-height:1;letter-spacing:-.02em}
+.hero h1 i{color:var(--ac)}
+.hero p{color:var(--tx2);margin-top:12px;font-size:1.02rem;max-width:34ch}
+.achar{margin:20px 16px 0;width:calc(100% - 32px);min-height:62px;border-radius:16px;border:1.5px solid var(--linha);background:var(--sup);display:flex;align-items:center;gap:12px;padding:10px 16px;text-align:left;color:var(--tx3)}
+.achar span{font-size:.86rem;color:var(--tx2);line-height:1.3}
+.achar b{display:block;color:var(--tx);font-size:.98rem}
+.tit{display:flex;align-items:baseline;justify-content:space-between;padding:30px 16px 12px}
+.tit h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.7rem;letter-spacing:-.01em}
+.tit span{font-size:.8rem;color:var(--tx3);font-weight:600}
+.trilho{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.cartaz{flex:none;width:58vw;max-width:240px;scroll-snap-align:start;text-align:left}
+.cartaz img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:18px;background:var(--sup2);box-shadow:0 10px 24px -14px rgba(27,21,48,.5)}
+.cartaz b{display:block;font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:600;margin-top:10px}
+.cartaz p{font-size:.82rem;color:var(--tx2);line-height:1.35}
+.colecoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.col{background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;min-height:190px;overflow:hidden}
+.col .capas{display:flex;margin-bottom:auto}
+.col .capas img{width:46px;height:60px;border-radius:9px;object-fit:cover;object-position:top;border:2px solid var(--sup);margin-right:-14px;background:var(--cor);box-shadow:0 4px 10px -6px rgba(0,0,0,.5)}
+.col h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.45rem;line-height:1.05;margin-top:16px}
+.col p{font-size:.8rem;color:var(--tx2);margin-top:4px;line-height:1.3}
+.col small{font-size:.74rem;font-weight:700;color:var(--ac);margin-top:10px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.cd{background:var(--sup);border:1px solid var(--linha);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.cd img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;background:var(--sup2)}
+.cd img.tela{object-fit:none;object-position:-10px -96px;background:#fff;border-bottom:1px solid var(--linha)}
+.cd .sem{aspect-ratio:2/1;background:color-mix(in srgb,var(--cor) 28%,var(--sup));display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:1.6rem;color:rgba(27,21,48,.35)}
+.cd div{padding:12px}
+.cd b{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:-.02em;font-weight:600;word-break:break-word;display:block}
+.cd p{font-size:.8rem;color:var(--tx2);line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pesq{padding:14px 16px 0}
+.pesq input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--linha);background:var(--sup);font:inherit;font-size:1rem;padding:0 16px;color:var(--tx);outline:none;-webkit-appearance:none}
+.pesq input:focus{border-color:var(--ac)}
+.vz{padding:40px 16px;text-align:center;color:var(--tx2);grid-column:1/-1}
+.rodape{padding:48px 16px 56px;text-align:center}
+.rodape p{color:var(--tx2);margin-bottom:14px}
+.rodape small{display:block;margin-top:28px;font-size:.78rem;color:var(--tx3)}
 
-.hero-meta{
-  display:flex;align-items:center;justify-content:center;
-  gap:14px;color:var(--text-muted);font-size:0.85rem;flex-wrap:wrap;
-}
-.hero-meta .sep{width:4px;height:4px;border-radius:50%;background:var(--text-faint);}
-.hero-meta strong{color:var(--text);font-weight:700;}
-.tool-note{max-width:540px;margin:20px auto 0;font-size:.85rem;line-height:1.55;color:var(--text-muted);}
-@media(max-width:480px){
-  .hero-meta{flex-direction:column;gap:6px;}
-  .hero-meta .sep{display:none;}
-}
+#aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:900;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+#aviso.on{opacity:1;transform:translate(-50%,0)}
 
-/* ── TABS ── */
-.tabs-wrap{
-  position:sticky;top:61px;z-index:90;
-  background:rgba(9,0,35,0.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--hairline);
-  padding:0 clamp(20px,5vw,64px);
-  overflow-x:auto;scrollbar-width:none;
-}
-.tabs-wrap::-webkit-scrollbar{display:none;}
-.tabs{
-  display:flex;gap:4px;max-width:980px;margin:0 auto;
-  padding:10px 0;
-}
-.tab{
-  flex-shrink:0;
-  display:flex;align-items:center;gap:6px;
-  background:none;border:1px solid transparent;border-radius:8px;
-  color:var(--text-muted);font-family:'Figtree',sans-serif;
-  font-size:0.82rem;font-weight:600;
-  padding:7px 14px;cursor:pointer;white-space:nowrap;
-  transition:color 0.2s,border-color 0.2s,background 0.2s;
-}
-.tab:hover{color:var(--text);border-color:var(--hairline);}
-.tab.active{
-  background:var(--accent-dim);
-  border-color:var(--accent-border);
-  color:var(--accent);
-}
-.tab-count{
-  font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:500;
-  background:rgba(255,255,255,0.07);padding:1px 7px;border-radius:4px;
-}
-.tab.active .tab-count{background:rgba(77,158,255,0.15);}
+#ficha{position:fixed;inset:0;z-index:800;visibility:hidden}
+#ficha.on{visibility:visible}
+.ficha-fundo{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
+#ficha.on .ficha-fundo{opacity:1}
+.ficha-caixa{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--sup);border-radius:24px 24px 0 0;padding:28px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#ficha.on .ficha-caixa{transform:none}
+.ficha-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--sup2);font-size:.9rem}
+.ficha-obj{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--tx2)}
+.ficha-obj::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cor)}
+.ficha-cmd{font-family:'JetBrains Mono',monospace;font-size:1.7rem;font-weight:600;letter-spacing:-.03em;margin:6px 44px 6px 0;word-break:break-word;line-height:1.15}
+.ficha-desc{font-size:1.02rem;color:var(--tx2)}
+.ficha-rot{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin:22px 0 8px}
+.ficha-img{width:100%;height:auto;border-radius:14px;background:var(--sup2)}
+.ficha-img.tela{border:1px solid var(--linha);background:#fff}
+.ficha-ad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ficha-ad figure{position:relative}
+.ficha-ad img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.ficha-ad figcaption{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.ficha-balao{background:var(--sup2);border-radius:18px 18px 4px 18px;padding:14px 16px;font-size:.98rem}
+.ficha-balao b{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--ac)}
+.ficha-nota{font-size:.82rem;color:var(--tx3);margin-top:8px}
+.ficha-acoes{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:20px}
+.ficha-link{display:block;text-align:center;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--tx2);padding:12px}
 
-/* ── LIST SECTION ── */
-.list-section{padding:36px clamp(20px,5vw,64px) 80px;}
-.list-inner{max-width:980px;margin:0 auto;}
-.list-header{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:16px;min-height:24px;
+@media (min-width:820px){
+  .pagina{max-width:1040px}
+  .hero{padding-top:48px}
+  .hero h1{font-size:4.2rem}
+  .hero p{font-size:1.12rem;max-width:44ch}
+  .achar{max-width:520px}
+  .cartaz{width:220px}
+  .colecoes{grid-template-columns:repeat(3,1fr)}
+  .grade{grid-template-columns:repeat(4,1fr)}
+  .pesq input{max-width:520px}
+  .ficha-caixa{bottom:auto;top:5vh;border-radius:24px;transform:translateY(40px);opacity:0;transition:transform .25s,opacity .25s}
+  #ficha.on .ficha-caixa{opacity:1}
+  .col:hover,.cd:hover{border-color:var(--ac)}
 }
-.list-count{font-size:0.8rem;color:var(--text-muted);}
-.list-count strong{color:var(--text);font-weight:700;}
-
-/* Command list container */
-.cmd-list{
-  background:var(--surface);
-  border:1px solid var(--hairline);
-  border-radius:14px;
-  overflow:hidden;
-}
-
-/* Command row */
-.cmd-row{
-  display:grid;
-  grid-template-columns:52px 170px 1fr 72px;
-  align-items:center;
-  gap:0 16px;
-  padding:13px 20px;
-  border-bottom:1px solid var(--hairline);
-  cursor:pointer;
-  transition:background 0.18s var(--ease);
-}
-.cmd-row:last-child{border-bottom:none;}
-.cmd-row:hover{background:rgba(77,158,255,0.05);}
-.cmd-row:focus-visible{
-  outline:2px solid var(--accent);outline-offset:-2px;
-  background:rgba(77,158,255,0.05);
-}
-.cmd-row:hover .cmd-copy{opacity:1;}
-
-.cmd-num{
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.72rem;color:var(--text-faint);
-  font-weight:500;text-align:right;
-}
-.cmd-name{
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.81rem;font-weight:600;
-  color:var(--accent-code);
-  background:rgba(0,0,20,0.55);
-  border:1px solid var(--hairline);
-  border-left:2px solid var(--accent);
-  border-radius:6px;padding:5px 10px;
-  display:inline-block;white-space:nowrap;
-  max-width:100%;overflow:hidden;text-overflow:ellipsis;
-}
-.cmd-desc{display:flex;flex-direction:column;gap:2px;min-width:0;}
-.cmd-pt{font-size:0.88rem;color:var(--text);line-height:1.4;}
-.cmd-en{font-size:0.78rem;color:var(--text-muted);line-height:1.3;}
-.cmd-copy{
-  font-size:0.74rem;color:var(--text-muted);
-  opacity:0;transition:opacity 0.2s;
-  display:flex;align-items:center;justify-content:flex-end;gap:4px;
-  white-space:nowrap;flex-shrink:0;
-}
-
-/* Search highlight */
-mark{
-  background:rgba(77,158,255,0.18);
-  color:var(--accent);
-  border-radius:2px;padding:0 1px;
-}
-
-/* No results */
-.no-results{
-  display:none;text-align:center;padding:64px 20px;
-  color:var(--text-muted);font-size:0.95rem;
-  background:var(--surface);border:1px solid var(--hairline);
-  border-radius:14px;
-}
-.no-results strong{color:var(--text);}
-.no-results .emoji{font-size:2rem;display:block;margin-bottom:12px;}
-
-/* ── CTA ── */
-.cta-section{padding:0 clamp(20px,5vw,64px) 80px;}
-.cta-inner{max-width:980px;margin:0 auto;}
-.cta-card{
-  background:var(--surface);border:1px solid var(--accent-border);
-  border-radius:18px;padding:48px clamp(24px,5vw,56px);
-  text-align:center;position:relative;overflow:hidden;
-}
-.cta-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--brand));
-}
-.cta-card h2{
-  font-size:clamp(1.4rem,3vw,2rem);font-weight:800;
-  letter-spacing:-0.03em;margin-bottom:12px;
-}
-.cta-card p{color:var(--text-muted);max-width:420px;margin:0 auto 28px;}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:'Figtree',sans-serif;font-size:0.92rem;font-weight:700;
-  padding:14px 28px;border-radius:10px;border:none;cursor:pointer;
-  transition:transform 0.25s var(--ease),box-shadow 0.25s var(--ease);
-  min-height:44px;
-}
-.btn-primary{background:var(--accent);color:#04101f;}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--accent);}
-.arr{width:16px;height:16px;flex-shrink:0;}
-
-/* ── FOOTER ── */
-footer{
-  padding:32px clamp(20px,5vw,64px) 48px;
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-  text-align:center;border-top:1px solid var(--hairline);
-}
-.footer-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;}
-.footer-note{color:var(--text-faint);font-size:0.78rem;}
-
-/* ── TOAST ── */
-.toast{
-  position:fixed;bottom:28px;left:50%;
-  transform:translateX(-50%) translateY(16px);
-  background:var(--surface);border:1px solid var(--accent-border);
-  color:var(--text);font-size:0.875rem;font-weight:600;
-  padding:11px 22px;border-radius:10px;z-index:500;
-  opacity:0;pointer-events:none;white-space:nowrap;
-  transition:opacity 0.2s var(--ease),transform 0.2s var(--ease);
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-/* ── ANIMATIONS ── */
-.fade-up{opacity:0;transform:translateY(24px);}
-
-/* ── RESPONSIVE ── */
-@media(max-width:768px){
-  .cmd-row{
-    grid-template-columns:36px 140px 1fr;
-    gap:0 12px;
-  }
-  .cmd-copy{display:none;}
-}
-@media(max-width:560px){
-  .cmd-row{
-    grid-template-columns:30px 1fr;
-    grid-template-rows:auto auto;
-    gap:6px 10px;
-    padding:12px 16px;
-  }
-  .cmd-num{grid-column:1;grid-row:1;align-self:center;text-align:right;}
-  .cmd-name{grid-column:2;grid-row:1;}
-  .cmd-desc{grid-column:1/-1;grid-row:2;padding-left:40px;}
-  .cmd-copy{display:none;}
-}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<nav class="nav" aria-label="Navegação principal">
-  <div class="nav-left">
-    <span class="nav-mark" aria-hidden="true">BP</span>
-    <span class="nav-name">Bruno Perobelli <span>· IA aplicada</span></span>
-  </div>
-  <a href="#comandos" class="nav-cta">
-    <span class="cta-label">+100 slash commands</span>
-    <span aria-hidden="true">↓</span>
-  </a>
-</nav>
-
-<header class="hero">
-  <div class="blob blob-1" aria-hidden="true"></div>
-  <div class="blob blob-2" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <span class="eyebrow">ChatGPT e Claude · Slash Commands</span>
-    <h1>+100 comandos <span class="accent">secretos</span><br>que transformam qualquer ideia</h1>
-    <p class="sub">Cole o comando no final do seu pedido e o ChatGPT ou o Claude muda completamente o formato de resposta. Sem plugin, sem ferramenta extra.</p>
-    <div class="search-wrap">
-      <input
-        type="search"
-        class="search-input"
-        id="searchInput"
-        placeholder="Buscar comando..."
-        autocomplete="off"
-        spellcheck="false"
-        aria-label="Buscar entre os 246 comandos"
-      >
-      <button class="search-clear" id="searchClear" aria-label="Limpar busca">✕</button>
-      <svg class="search-icon" id="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-      </svg>
-    </div>
-    <div class="hero-meta">
-      <span><strong>+246</strong> comandos</span>
-      <span class="sep" aria-hidden="true"></span>
-      <span><strong>4</strong> categorias</span>
-      <span class="sep" aria-hidden="true"></span>
-      <span>Clique para copiar</span>
-    </div>
-    <p class="tool-note">Os comandos de texto funcionam igual no ChatGPT e no Claude. Os de foto e imagem (como /pixar, /avatar e os de edição de retrato) são do ChatGPT, que cria e edita imagem. No Claude, os outros comandos visuais viram um desenho montado na própria conversa.</p>
-  </div>
-</header>
-
-<div class="tabs-wrap" id="comandos">
-  <div class="tabs" role="tablist" aria-label="Filtrar por categoria">
-    <button class="tab active" data-cat="all"      role="tab" aria-selected="true" >Todos           <span class="tab-count">246</span></button>
-    <button class="tab"        data-cat="visuais"  role="tab" aria-selected="false">Visuais          <span class="tab-count">157</span></button>
-    <button class="tab"        data-cat="estudo"   role="tab" aria-selected="false">Explicações & Estudo <span class="tab-count">29</span></button>
-    <button class="tab"        data-cat="negocios" role="tab" aria-selected="false">Análise & Negócios   <span class="tab-count">35</span></button>
-    <button class="tab"        data-cat="pesquisa" role="tab" aria-selected="false">Pesquisa & Produtividade <span class="tab-count">25</span></button>
-  </div>
+<div class="pagina">
+  <header class="barra">
+    <button class="volta" id="volta" aria-label="Voltar para as coleções">‹ Coleções</button>
+    <a href="https://bperobelli.com.br">Bruno Perobelli</a>
+    <button id="lupa" aria-label="Buscar comando"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg></button>
+  </header>
+  <main id="tela"></main>
+  <footer class="rodape">
+    <p>Os comandos novos saem primeiro no Instagram.</p>
+    <a class="bt bt-1" href="https://instagram.com/bperobelli" target="_blank" rel="noopener">Seguir @bperobelli</a>
+    <small>Guia gratuito · Bruno Perobelli · IA aplicada</small>
+  </footer>
 </div>
-
-<section class="list-section">
-  <div class="list-inner">
-    <div class="list-header">
-      <p class="list-count" id="listCount"><strong>150</strong> comandos</p>
-    </div>
-    <div class="cmd-list" id="cmdList" role="list"></div>
-    <div class="no-results" id="noResults">
-      <span class="emoji">🔍</span>
-      Nenhum resultado para "<strong id="searchTerm"></strong>"
-    </div>
-  </div>
-</section>
-
-<section class="cta-section">
-  <div class="cta-inner">
-    <div class="cta-card fade-up">
-      <h2>Mais conteúdo assim todo dia no Instagram</h2>
-      <p>Posto sobre IA aplicada a negócios, produtividade e ferramentas práticas todos os dias.</p>
-      <a href="https://instagram.com/bperobelli" target="_blank" rel="noopener" class="btn btn-primary">
-        Seguir @bperobelli
-        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M5 12h14M13 5l7 7-7 7"/>
-        </svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <a href="https://bperobelli.com.br" class="footer-logo">
-    <span class="nav-mark" style="width:24px;height:24px;font-size:0.6rem;" aria-hidden="true">BP</span>
-    Bruno Perobelli
-  </a>
-  <p class="footer-note">Guia gratuito · Bruno Perobelli · IA aplicada</p>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<noscript><p style="padding:24px">Ative o JavaScript do navegador para ver os comandos.</p></noscript>
+<script src="dados.js?v=2"></script>
 <script>
-const DATA = [
-  { num:1,   cmd:"/handwritten",     pt:"Anotações estilo caderno manuscrito",              en:"Notebook-style handwritten notes",         cat:"visuais"  },
-  { num:2,   cmd:"/visualize",       pt:"Transforma ideias em explicações visuais",         en:"Turn ideas into visual explanations",      cat:"visuais"  },
-  { num:3,   cmd:"/stickynotes",     pt:"Uma ideia por post-it",                            en:"One idea per sticky note",                 cat:"visuais"  },
-  { num:4,   cmd:"/infographic",     pt:"Layout de infográfico",                            en:"Infographic layout",                       cat:"visuais"  },
-  { num:5,   cmd:"/diagram",         pt:"Desenha um diagrama de conceito",                  en:"Draw a concept diagram",                   cat:"visuais"  },
-  { num:6,   cmd:"/flowchart",       pt:"Fluxograma passo a passo",                        en:"Step-by-step flowchart",                   cat:"visuais"  },
-  { num:7,   cmd:"/mindmap",         pt:"Cria um mapa mental",                              en:"Create a mind map",                        cat:"visuais"  },
-  { num:8,   cmd:"/xray",            pt:"Mostra a estrutura interna",                       en:"Show internal structure",                  cat:"visuais"  },
-  { num:9,   cmd:"/blueprint",       pt:"Planta técnica (blueprint)",                       en:"Technical blueprint",                      cat:"visuais"  },
-  { num:10,  cmd:"/explodedview",    pt:"Divide o objeto em componentes",                   en:"Break object into components",             cat:"visuais"  },
-  { num:11,  cmd:"/thenvsnow",       pt:"Compara passado vs presente",                      en:"Compare past vs present",                  cat:"visuais"  },
-  { num:12,  cmd:"/timeline",        pt:"Linha do tempo cronológica",                       en:"Chronological timeline",                   cat:"visuais"  },
-  { num:13,  cmd:"/beforeafter",     pt:"Comparação de transformação (antes/depois)",       en:"Transformation comparison",                cat:"visuais"  },
-  { num:14,  cmd:"/cutaway",         pt:"Ilustração em corte",                              en:"Cutaway illustration",                     cat:"visuais"  },
-  { num:15,  cmd:"/anatomy",         pt:"Explica todas as partes",                          en:"Explain all parts",                        cat:"visuais"  },
-  { num:16,  cmd:"/layers",          pt:"Arquitetura camada por camada",                    en:"Layer-by-layer architecture",              cat:"visuais"  },
-  { num:17,  cmd:"/ecosystem",       pt:"Mostra todos os players conectados",               en:"Show all connected players",               cat:"visuais"  },
-  { num:18,  cmd:"/journey",         pt:"Jornada de ponta a ponta",                        en:"End-to-end journey",                       cat:"visuais"  },
-  { num:19,  cmd:"/process",         pt:"Explica um processo completo",                     en:"Explain a complete process",               cat:"visuais"  },
-  { num:20,  cmd:"/cycle",           pt:"Visualiza ciclos recorrentes",                     en:"Visualize recurring cycles",               cat:"visuais"  },
-  { num:21,  cmd:"/roadmap",         pt:"Roadmap de aprendizado ou execução",               en:"Learning or execution roadmap",            cat:"visuais"  },
-  { num:22,  cmd:"/dashboard",       pt:"Dashboard com KPIs",                               en:"Dashboard with KPIs",                      cat:"visuais"  },
-  { num:23,  cmd:"/comparison",      pt:"Comparação lado a lado",                           en:"Side-by-side comparison",                  cat:"visuais"  },
-  { num:24,  cmd:"/versus",          pt:"Formato de batalha frente a frente",               en:"Head-to-head battle format",               cat:"visuais"  },
-  { num:25,  cmd:"/scale",           pt:"Compara tamanhos visualmente",                     en:"Compare sizes visually",                   cat:"visuais"  },
-  { num:26,  cmd:"/evolution",       pt:"Mostra a evolução ao longo do tempo",              en:"Show evolution over time",                 cat:"visuais"  },
-  { num:27,  cmd:"/future",          pt:"Imagina cenários futuros",                         en:"Imagine future scenarios",                 cat:"visuais"  },
-  { num:28,  cmd:"/inside",          pt:"Revela o funcionamento interno",                   en:"Reveal inner workings",                    cat:"visuais"  },
-  { num:29,  cmd:"/microscopic",     pt:"Zoom em visão microscópica",                       en:"Zoom into microscopic view",               cat:"visuais"  },
-  { num:30,  cmd:"/macroscopic",     pt:"Zoom out para o nível do sistema",                 en:"Zoom out to system level",                 cat:"visuais"  },
-  { num:31,  cmd:"/crosssection",    pt:"Ilustração em seção transversal",                  en:"Cross-sectional illustration",             cat:"visuais"  },
-  { num:32,  cmd:"/map",             pt:"Mapa geográfico ou conceitual",                    en:"Geographic or concept map",                cat:"visuais"  },
-  { num:33,  cmd:"/heatmap",         pt:"Visualização de intensidade (mapa de calor)",      en:"Intensity visualization",                  cat:"visuais"  },
-  { num:34,  cmd:"/network",         pt:"Rede de relacionamentos",                          en:"Relationship network",                     cat:"visuais"  },
-  { num:35,  cmd:"/architecture",    pt:"Arquitetura de software/sistema",                  en:"Software/system architecture",             cat:"visuais"  },
-  { num:36,  cmd:"/wireframe",       pt:"Layout de site/app",                               en:"Website/app layout",                       cat:"visuais"  },
-  { num:37,  cmd:"/mockup",          pt:"Prévia realista de produto",                       en:"Realistic product preview",                cat:"visuais"  },
-  { num:38,  cmd:"/prototype",       pt:"Conceito inicial de produto",                      en:"Early product concept",                    cat:"visuais"  },
-  { num:39,  cmd:"/schematic",       pt:"Esquema técnico simples",                          en:"Simple technical schematic",               cat:"visuais"  },
-  { num:40,  cmd:"/isometric",       pt:"Ilustração isométrica 3D",                        en:"3D isometric illustration",                cat:"visuais"  },
-  { num:41,  cmd:"/birdseye",        pt:"Visão de cima (aérea)",                            en:"Top-down view",                            cat:"visuais"  },
-  { num:42,  cmd:"/360view",         pt:"Visualização em todos os ângulos",                 en:"All-angle visualization",                  cat:"visuais"  },
-  { num:43,  cmd:"/storyboard",      pt:"Storyboard cena a cena",                           en:"Scene-by-scene storyboard",                cat:"visuais"  },
-  { num:44,  cmd:"/comic",           pt:"Explica em quadrinhos",                            en:"Explain through comic panels",             cat:"visuais"  },
-  { num:45,  cmd:"/poster",          pt:"Design de pôster",                                 en:"Poster design",                            cat:"visuais"  },
-  { num:46,  cmd:"/cover",           pt:"Capa de livro/relatório",                          en:"Book/report cover",                        cat:"visuais"  },
-  { num:47,  cmd:"/adcreative",      pt:"Conceito de anúncio",                              en:"Advertising concept",                      cat:"visuais"  },
-  { num:48,  cmd:"/thumbnail",       pt:"Conceito de thumbnail para YouTube",               en:"YouTube thumbnail concept",                cat:"visuais"  },
-  { num:49,  cmd:"/carousel",        pt:"Carrossel para Instagram/LinkedIn",                en:"Instagram/LinkedIn carousel",              cat:"visuais"  },
-  { num:50,  cmd:"/socialvisual",    pt:"Arte para redes sociais",                          en:"Social media graphic",                     cat:"visuais"  },
-  { num:51,  cmd:"/quotevisual",     pt:"Citação como visual compartilhável",               en:"Quote as shareable visual",                cat:"visuais"  },
-  { num:52,  cmd:"/eli5",            pt:"Explica de forma simples (como para uma criança)", en:"Explain simply",                           cat:"estudo"   },
-  { num:53,  cmd:"/expert",          pt:"Explicação em nível de especialista",              en:"Expert-level explanation",                 cat:"estudo"   },
-  { num:54,  cmd:"/firstprinciples", pt:"Quebra até os fundamentos (primeiros princípios)", en:"Break to fundamentals",                    cat:"estudo"   },
-  { num:55,  cmd:"/deepdive",        pt:"Explicação completa e aprofundada",                en:"Comprehensive explanation",                cat:"estudo"   },
-  { num:56,  cmd:"/simplify",        pt:"Simplifica conteúdo difícil",                      en:"Simplify difficult content",               cat:"estudo"   },
-  { num:57,  cmd:"/analogy",         pt:"Explica com analogia",                             en:"Explain with analogy",                     cat:"estudo"   },
-  { num:58,  cmd:"/socratic",        pt:"Ensina usando perguntas",                          en:"Teach using questions",                    cat:"estudo"   },
-  { num:59,  cmd:"/teachme",         pt:"Tutoria estruturada",                              en:"Structured tutoring",                      cat:"estudo"   },
-  { num:60,  cmd:"/cheatsheet",      pt:"Notas de referência rápida",                       en:"Quick-reference notes",                    cat:"estudo"   },
-  { num:61,  cmd:"/flashcards",      pt:"Flashcards de estudo",                             en:"Study flashcards",                         cat:"estudo"   },
-  { num:62,  cmd:"/quiz",            pt:"Gera um quiz",                                     en:"Generate quiz",                            cat:"estudo"   },
-  { num:63,  cmd:"/viva",            pt:"Preparação para prova oral",                       en:"Viva preparation",                         cat:"estudo"   },
-  { num:64,  cmd:"/interview",       pt:"Entrevista simulada",                              en:"Mock interview",                           cat:"estudo"   },
-  { num:65,  cmd:"/devilsadvocate",  pt:"Desafia suposições (advogado do diabo)",           en:"Challenge assumptions",                    cat:"negocios" },
-  { num:66,  cmd:"/factcheck",       pt:"Verifica afirmações",                              en:"Verify claims",                            cat:"negocios" },
-  { num:67,  cmd:"/mythvsfact",      pt:"Separa mitos de fatos",                            en:"Separate myths from facts",                cat:"negocios" },
-  { num:68,  cmd:"/proscons",        pt:"Vantagens vs desvantagens",                        en:"Advantages vs disadvantages",              cat:"negocios" },
-  { num:69,  cmd:"/swot",            pt:"Análise SWOT",                                     en:"SWOT analysis",                            cat:"negocios" },
-  { num:70,  cmd:"/pestle",          pt:"Análise PESTLE",                                   en:"PESTLE analysis",                          cat:"negocios" },
-  { num:71,  cmd:"/fiveforces",      pt:"5 Forças de Porter",                               en:"Porter's Five Forces",                     cat:"negocios" },
-  { num:72,  cmd:"/rootcause",       pt:"Encontra a causa raiz",                            en:"Find root cause",                          cat:"negocios" },
-  { num:73,  cmd:"/fivewhys",        pt:"Análise dos 5 Porquês",                            en:"5 Why analysis",                           cat:"negocios" },
-  { num:74,  cmd:"/decisionmatrix",  pt:"Matriz de decisão ponderada",                      en:"Weighted decision matrix",                 cat:"negocios" },
-  { num:75,  cmd:"/scenario",        pt:"Planejamento de cenários",                         en:"Scenario planning",                        cat:"negocios" },
-  { num:76,  cmd:"/simulate",        pt:"Exercício de simulação",                           en:"Simulation exercise",                      cat:"negocios" },
-  { num:77,  cmd:"/roleplay",        pt:"Assume o papel de um especialista",                en:"Assume an expert role",                    cat:"negocios" },
-  { num:78,  cmd:"/consultant",      pt:"Conselho estilo consultoria",                      en:"Consulting-style advice",                  cat:"negocios" },
-  { num:79,  cmd:"/executivebrief",  pt:"Resumo executivo",                                 en:"Executive summary",                        cat:"negocios" },
-  { num:80,  cmd:"/insights",        pt:"Extrai insights",                                  en:"Extract insights",                         cat:"negocios" },
-  { num:81,  cmd:"/recommendations", pt:"Fornece recomendações",                            en:"Provide recommendations",                  cat:"negocios" },
-  { num:82,  cmd:"/prioritize",      pt:"Classifica por prioridade",                        en:"Rank by priority",                         cat:"negocios" },
-  { num:83,  cmd:"/benchmark",       pt:"Comparação de benchmark",                          en:"Benchmark comparison",                     cat:"negocios" },
-  { num:84,  cmd:"/marketmap",       pt:"Panorama do setor",                                en:"Industry landscape",                       cat:"negocios" },
-  { num:85,  cmd:"/strategy",        pt:"Planejamento estratégico",                         en:"Strategic planning",                       cat:"negocios" },
-  { num:86,  cmd:"/businessmodel",   pt:"Explicação de modelo de negócio",                  en:"Business model explanation",               cat:"negocios" },
-  { num:87,  cmd:"/pitch",           pt:"Pitch para investidor/startup",                    en:"Investor/startup pitch",                   cat:"negocios" },
-  { num:88,  cmd:"/investor",        pt:"Perspectiva de investidor",                        en:"Investor perspective",                     cat:"negocios" },
-  { num:89,  cmd:"/redteam",         pt:"Teste de estresse de um plano",                    en:"Stress-test a plan",                       cat:"negocios" },
-  { num:90,  cmd:"/premortem",       pt:"Assume o fracasso e analisa o porquê",             en:"Assume failure and analyze why",           cat:"pesquisa" },
-  { num:91,  cmd:"/reverseengineer", pt:"Faz engenharia reversa do sucesso",                en:"Break down success",                       cat:"pesquisa" },
-  { num:92,  cmd:"/promptengineer",  pt:"Otimiza prompts",                                  en:"Optimize prompts",                         cat:"pesquisa" },
-  { num:93,  cmd:"/research",        pt:"Pesquisa estruturada",                             en:"Structured research",                      cat:"pesquisa" },
-  { num:94,  cmd:"/sources",         pt:"Encontra fontes confiáveis",                       en:"Find reliable sources",                    cat:"pesquisa" },
-  { num:95,  cmd:"/summarize",       pt:"Resume conteúdo",                                  en:"Summarize content",                        cat:"pesquisa" },
-  { num:96,  cmd:"/extract",         pt:"Extrai informações-chave",                         en:"Extract key information",                  cat:"pesquisa" },
-  { num:97,  cmd:"/table",           pt:"Converte em tabela",                               en:"Convert into table",                       cat:"pesquisa" },
-  { num:98,  cmd:"/presentation",    pt:"Estrutura de apresentação",                        en:"Presentation outline",                     cat:"pesquisa" },
-  { num:99,  cmd:"/dashboardanalysis",pt:"Analisa dashboards",                             en:"Analyze dashboards",                        cat:"pesquisa" },
-  { num:100, cmd:"/actionplan",      pt:"Cria plano de ação passo a passo",                 en:"Create step-by-step action plan",          cat:"pesquisa" },
-
-  /* ── VER POR DENTRO ── */
-  { num:101, cmd:"/teardown",        pt:"Peças desmontadas sobre a mesa, vistas de cima, estética de reparo técnico", en:"All parts disassembled on table, top-down repair aesthetic",   cat:"visuais" },
-  { num:102, cmd:"/orthographic",    pt:"Três vistas (frontal, lateral, superior) numa prancha, padrão de ficha de produto", en:"Three-view sheet (front, side, top), product spec standard", cat:"visuais" },
-  { num:103, cmd:"/patentdrawing",   pt:"Linha preta sobre branco com hachura e numeração de referência, estilo patente", en:"Patent-style line drawing with hatching and reference numbers", cat:"visuais" },
-
-  /* ── MÃO E PAPEL ── */
-  { num:104, cmd:"/napkinsketch",    pt:"Rascunho em guardanapo com marcador, o clássico esboço de ideia de negócio", en:"Napkin sketch with marker, classic bar-pitch idea drawing",   cat:"visuais" },
-  { num:105, cmd:"/whiteboard",      pt:"Quadro branco com marcador, diagramas e setas explicativas", en:"Whiteboard with marker diagrams and explanatory arrows",    cat:"visuais" },
-  { num:106, cmd:"/moodboard",       pt:"Painel de referências visuais com recortes, cores e texturas em grid", en:"Visual reference board with swatches and textures in a grid", cat:"visuais" },
-  { num:107, cmd:"/scrapbook",       pt:"Colagem com fita, polaroids e papel rasgado sobrepostos", en:"Collage with tape, polaroids, and layered torn paper",       cat:"visuais" },
-  { num:108, cmd:"/annotated",       pt:"Foto real com anotações, círculos e setas desenhados por cima", en:"Real photo with handwritten annotations and markup arrows",  cat:"visuais" },
-
-  /* ── OBJETO E PRODUTO ── */
-  { num:109, cmd:"/knolling",        pt:"Objetos alinhados em 90 graus, vistos de cima, com simetria obsessiva", en:"Objects at 90° angles in a symmetrical top-down flat lay",   cat:"visuais" },
-  { num:110, cmd:"/productshot",     pt:"Foto de estúdio com fundo infinito, sombra controlada e reflexo limpo", en:"Studio product shot with clean background and controlled shadow", cat:"visuais" },
-  { num:111, cmd:"/actionfigure",    pt:"Transforma o sujeito em figura de ação dentro de blister plástico", en:"Subject as action figure packaged in blister card",          cat:"visuais" },
-  { num:112, cmd:"/packaging",       pt:"Mockup de embalagem com design aplicado (caixa, rótulo ou saco)", en:"Packaging mockup with applied label or box design",         cat:"visuais" },
-  { num:113, cmd:"/flatlay",         pt:"Composição cenital estilizada com objetos de apoio, estilo lifestyle", en:"Styled overhead shot with supporting lifestyle objects",     cat:"visuais" },
-  { num:114, cmd:"/macro",           pt:"Macro extremo com profundidade mínima revelando texturas em detalhe", en:"Extreme macro with shallow depth revealing fine texture",    cat:"visuais" },
-
-  /* ── CÂMERA E LUZ ── */
-  { num:115, cmd:"/cinematic",       pt:"Visual de cinema anamórfico com alto contraste e luz motivada", en:"Cinematic anamorphic look with high contrast and motivated light", cat:"visuais" },
-  { num:116, cmd:"/goldenhour",      pt:"Contraluz de sol baixo com luz dourada quente",              en:"Golden backlight from low sun with warm tones",               cat:"visuais" },
-  { num:117, cmd:"/neonoir",         pt:"Néon, chuva e alto contraste — cidade à noite com reflexos no asfalto", en:"Neon, rain, and high contrast noir cityscape",              cat:"visuais" },
-  { num:118, cmd:"/longexposure",    pt:"Rastros de luz com movimento transformado em linha contínua", en:"Light trails blurring motion into continuous lines",          cat:"visuais" },
-  { num:119, cmd:"/tiltshift",       pt:"Efeito miniatura com foco seletivo que faz cena real parecer maquete", en:"Tilt-shift effect making real scenes look like scale models",  cat:"visuais" },
-  { num:120, cmd:"/35mm",            pt:"Grão analógico, textura de filme e cor desviada",             en:"Analog grain, film texture, and color drift",                 cat:"visuais" },
-
-  /* ── MATÉRIA E ILUSTRAÇÃO ── */
-  { num:121, cmd:"/claymation",      pt:"Estética de massinha stop-motion com marcas de dedo e luz de set físico", en:"Clay stop-motion aesthetic with fingerprints and physical set light", cat:"visuais" },
-  { num:122, cmd:"/papercraft",      pt:"Camadas de papel recortado sobrepostas com sombras próprias", en:"Stacked cut paper layers with cast shadows",                 cat:"visuais" },
-  { num:123, cmd:"/lowpoly",         pt:"Geometria facetada com polígonos visíveis e cores planas",    en:"Faceted low-poly geometry with flat colors",                  cat:"visuais" },
-  { num:124, cmd:"/pixelart",        pt:"Pixel art com paleta limitada e grade visível",               en:"Pixel art with limited color palette and visible grid",       cat:"visuais" },
-  { num:125, cmd:"/linocut",         pt:"Gravura em linóleo com tinta sólida e talhe visível",         en:"Linocut print with solid ink and visible carving marks",      cat:"visuais" },
-  { num:126, cmd:"/watercolor",      pt:"Aquarela com bordas sangradas e pigmento que escorre",        en:"Watercolor with bleeding edges and flowing pigment",          cat:"visuais" },
-
-  /* ── RETRATO E PERSONAGEM ── */
-  { num:127, cmd:"/headshot",        pt:"Retrato corporativo com luz de três pontos e fundo limpo",    en:"Corporate headshot with three-point lighting and clean background", cat:"visuais" },
-  { num:128, cmd:"/charactersheet",  pt:"Folha de personagem com várias vistas e expressões do mesmo sujeito", en:"Character sheet with multiple views and expressions",         cat:"visuais" },
-  { num:129, cmd:"/doubleexposure",  pt:"Dupla exposição com silhueta preenchida por paisagem ou textura", en:"Double exposure silhouette filled with landscape or texture",  cat:"visuais" },
-  { num:130, cmd:"/caricature",      pt:"Caricatura com traços exagerados mantendo a semelhança do rosto", en:"Caricature with exaggerated features preserving likeness",     cat:"visuais" },
-  { num:131, cmd:"/statue",          pt:"Transforma o retrato em escultura de mármore com luz de museu", en:"Portrait as marble sculpture with museum lighting",           cat:"visuais" },
-  { num:132, cmd:"/minime",          pt:"Versão em miniatura 3D do sujeito colocada dentro de uma cena real", en:"3D miniature version of subject placed inside a normal scene", cat:"visuais" },
-
-  /* ── EDITORIAL E REMATE ── */
-  { num:133, cmd:"/bookcover",       pt:"Capa de livro com título, autor e selo editorial",            en:"Book cover with title, author name, and publisher seal",      cat:"visuais" },
-  { num:134, cmd:"/magazinecover",   pt:"Capa de revista com cabeçalho, manchetes laterais e sujeito ao centro", en:"Magazine cover with header, side blurbs, and centered subject", cat:"visuais" },
-  { num:135, cmd:"/movieposter",     pt:"Pôster de cinema com bloco de créditos e frase de gancho",   en:"Movie poster with credit block and tagline",                  cat:"visuais" },
-  { num:136, cmd:"/stickersheet",    pt:"Folha de adesivos com contorno branco, pronta para packs de download", en:"Sticker sheet with white outline, ready for download packs",  cat:"visuais" },
-  { num:137, cmd:"/logogrid",        pt:"Logo sobre grade de construção com guias, estilo sistema de identidade", en:"Logo on construction grid with guides, identity system style", cat:"visuais" },
-  { num:138, cmd:"/uimockup",        pt:"Tela de app dentro de dispositivo com sombra realista",      en:"App screen inside a device frame with realistic shadow",      cat:"visuais" },
-
-  /* ── ESTUDO (adicionais) ── */
-  { num:139, cmd:"/doublekiller",    pt:"Identifica e esclarece as dúvidas mais comuns do assunto antes de qualquer coisa", en:"Surfaces and resolves the most common doubts about a topic upfront", cat:"estudo" },
-  { num:140, cmd:"/exam",            pt:"Cria as perguntas com maior chance de cair na prova, com respostas modelo",        en:"Generates the most likely exam questions with model answers",         cat:"estudo" },
-  { num:141, cmd:"/onepage",         pt:"Resume o capítulo inteiro numa única página com tópicos, exemplos e diagramas",    en:"Summarizes an entire chapter into one revision page with bullets and examples", cat:"estudo" },
-
-  /* ── VISUAIS (adicionais) ── */
-  { num:142, cmd:"/3DBillboard",     pt:"Coloca sua imagem num outdoor gigante e devolve a simulação visual pronta",          en:"Places your image on a giant billboard and returns the full visual simulation",  cat:"visuais" },
-  { num:143, cmd:"/premiumshowcase", pt:"Ensaio fotográfico da sua imagem num cenário premium, estilo catálogo de marca",     en:"Premium product shoot of your image in a high-end brand catalog setting",       cat:"visuais" },
-  { num:144, cmd:"/newspapered",     pt:"Coloca sua imagem numa simulação de capa de jornal, estilo matéria de lançamento",   en:"Places your image on a newspaper front page simulation like a launch story",    cat:"visuais" },
-  { num:145, cmd:"/MetaAds",         pt:"Usa sua imagem para criar uma peça publicitária premium para redes sociais",         en:"Turns your image into a premium social media advertising creative",             cat:"visuais" },
-
-  /* ── NOVOS ── */
-  { num:146, cmd:"/droneview",       pt:"Imagem com perspectiva aérea, como se fosse fotografada por drone",                  en:"Aerial shot as if photographed by a drone",                                    cat:"visuais" },
-  { num:147, cmd:"/globalcampaign",  pt:"Transforma sua ideia ou produto numa campanha publicitária com cara internacional",   en:"Turn your idea or product into an internationally-styled ad campaign",         cat:"visuais" },
-  { num:148, cmd:"/manga",           pt:"Transforma sua ideia ou imagem numa cena estilo mangá japonês",                       en:"Transform your idea or image into Japanese manga style",                       cat:"visuais" },
-  { num:149, cmd:"/exploded",        pt:"Visão explodida do objeto com todas as peças separadas em perspectiva",               en:"Exploded-view diagram with all parts separated in perspective",                cat:"visuais" },
-  { num:150, cmd:"/human",           pt:"Reformula a resposta para soar como se um humano tivesse escrito",                    en:"Rewrite the response to sound like it was written by a human",                cat:"pesquisa" },
-
-  /* ── DELIVERY ── */
-  { num:151, cmd:"/minimalposter-pt",   pt:"Arte limpa e minimalista para produto, sem excesso de elementos",                   en:"Clean minimalist product artwork with no visual clutter",                          cat:"visuais" },
-  { num:152, cmd:"/herooffer-minimal",  pt:"Arte de oferta com produto em destaque e layout minimalista",                       en:"Offer artwork with product as hero element and minimal layout",                    cat:"visuais" },
-  { num:153, cmd:"/cleanflyer",         pt:"Flyer com aparência limpa e profissional, sem cara de imagem gerada por IA",        en:"Clean, professional flyer that doesn't look AI-generated",                         cat:"visuais" },
-
-  /* ── FOTOS ── */
-  { num:154, cmd:"/skinpro",            pt:"Melhora a aparência da pele e a apresentação visual na foto",                       en:"Enhance skin appearance and overall visual presentation in the photo",              cat:"visuais" },
-  { num:155, cmd:"/deblur",             pt:"Remove o desfoque e restaura a nitidez da imagem",                                  en:"Remove blur and restore sharpness to the image",                                   cat:"visuais" },
-  { num:156, cmd:"/removepeoplebg",     pt:"Remove pessoas do fundo, deixando apenas o sujeito principal",                      en:"Erase people from the background, keeping only the main subject",                  cat:"visuais" },
-  { num:157, cmd:"/newbg",              pt:"Troca o fundo da foto por um cenário novo escolhido",                               en:"Replace the photo background with a new chosen scene",                             cat:"visuais" },
-  { num:158, cmd:"/jawline",            pt:"Ajusta e define o contorno da mandíbula e do rosto na foto",                        en:"Adjust and define jawline and facial contour in the photo",                        cat:"visuais" },
-  { num:159, cmd:"/together",           pt:"Combina duas fotos numa única imagem com composição natural",                       en:"Merge two photos into a single naturally composed image",                          cat:"visuais" },
-
-  /* ── CÓDIGOS VISUAIS ── */
-  { num:160, cmd:"/3dposter",           pt:"Pôster com efeito 3D e profundidade visual",                                        en:"Poster with 3D effect and visual depth",                                           cat:"visuais" },
-  { num:161, cmd:"/editorialcover",     pt:"Capa estilo editorial de moda com composição e paleta de revista",                  en:"Fashion editorial-style cover with magazine composition and palette",               cat:"visuais" },
-  { num:162, cmd:"/floating3d",         pt:"Objeto flutuando em espaço tridimensional com sombra projetada",                    en:"Object floating in 3D space with cast shadow below",                               cat:"visuais" },
-  { num:163, cmd:"/pantiesnatcher",     pt:"Visual estilo glamour e pin-up com iluminação e composição icônicas",               en:"Glamour and pin-up style with iconic lighting and composition",                    cat:"visuais" },
-  { num:164, cmd:"/doubleexposureviral",pt:"Dupla exposição com contraste forte para alto potencial de viralização",            en:"Double exposure with high contrast built for viral sharing",                       cat:"visuais" },
-  { num:165, cmd:"/impossibleangle",    pt:"Imagem fotografada de um ângulo fisicamente impossível para câmera real",           en:"Shot from a physically impossible camera angle",                                   cat:"visuais" },
-
-  /* ── COMANDOS SECRETOS ── */
-  { num:166, cmd:"/productexplosion",   pt:"Efeito de explosão artística irradiando a partir do produto",                       en:"Artistic explosion effect radiating out from the product",                         cat:"visuais" },
-  { num:167, cmd:"/floatingdisplay",    pt:"Produto em display flutuante com efeito premium de exposição",                      en:"Product in a floating display with premium showcase effect",                        cat:"visuais" },
-  { num:168, cmd:"/gravitydefying",     pt:"Cena com efeito de gravidade zero, tudo flutuando no ar",                          en:"Scene with zero-gravity effect, everything suspended in mid-air",                  cat:"visuais" },
-
-  /* ── HIGGSFIELD ── */
-  { num:169, cmd:"/scrollstopper",      pt:"Imagem visualmente impactante, projetada para travar o scroll do feed",             en:"Visually striking image designed to stop mid-feed scrolling",                      cat:"visuais" },
-  { num:170, cmd:"/sunbeam",            pt:"Raios de sol penetrando a cena com luz dramática e direcionada",                    en:"Sun rays piercing through the scene with dramatic directional light",               cat:"visuais" },
-  { num:171, cmd:"/landingpage",        pt:"Visual estilo landing page de produto, pronto para conversão",                      en:"Product landing-page-style visual built for conversion",                           cat:"visuais" },
-  { num:172, cmd:"/iridescent",         pt:"Efeito iridescente holográfico com gradientes que mudam de ângulo",                 en:"Holographic iridescent effect with angle-shifting gradients",                      cat:"visuais" },
-  { num:173, cmd:"/tinyplanet",         pt:"Projeção esférica 360° que transforma a cena num planeta minúsculo",               en:"Spherical 360° projection turning a scene into a tiny planet",                     cat:"visuais" },
-  { num:174, cmd:"/richvisual",         pt:"Visual elaborado com múltiplas camadas, texturas e detalhes premium",               en:"Rich layered visual with multiple textures and premium detail",                    cat:"visuais" },
-  { num:175, cmd:"/busstopad",          pt:"Composição de anúncio aplicado em abrigo de ponto de ônibus",                       en:"Ad placed on a bus shelter display, outdoor advertising style",                    cat:"visuais" },
-
-  /* ── EXTRAS ── */
-  { num:176, cmd:"/mirrorworld",        pt:"Mundo espelhado com reflexo simétrico invertido da cena original",                  en:"Mirror world with symmetrical inverted reflection of the original scene",           cat:"visuais" },
-  { num:177, cmd:"/adsplash",           pt:"Peça publicitária com splash visual de alto impacto para campanha",                 en:"Ad creative with high-impact visual splash for campaign use",                      cat:"visuais" },
-  { num:178, cmd:"/giantscale",         pt:"Sujeito ou objeto em escala gigante inserido num cenário real",                     en:"Subject or object at giant scale inserted into a real environment",                cat:"visuais" },
-  { num:179, cmd:"/neonvalley",         pt:"Cenário urbano noturno com neons coloridos e estética de vale futurista",           en:"Nighttime urban scene with colorful neons and futuristic valley aesthetic",         cat:"visuais" },
-
-  /* ── NOVOS VISUAIS ── */
-  { num:180, cmd:"/pixar",             pt:"Transforma seu rosto em personagem animado estilo Pixar",                             en:"Turn your face into a Pixar-style animated character",                             cat:"visuais" },
-  { num:181, cmd:"/avatar",            pt:"Você vira profissional uniformizado da sua escolha (médico, piloto, chef...)",        en:"Dress yourself as any profession of your choice (doctor, pilot, chef...)",         cat:"visuais" },
-  { num:182, cmd:"/neonalley",         pt:"Coloca o produto num beco cinematográfico com néons coloridos e atmosfera noturna",   en:"Place the product in a cinematic neon-lit alley scene",                            cat:"visuais" },
-
-  /* ── NOVOS ESTUDO ── */
-  { num:183, cmd:"/sletchnote",        pt:"Resume ideias em anotações ilustradas com desenhos explicativos",                     en:"Summarize ideas into illustrated sketchnotes with explanatory drawings",           cat:"estudo"  },
-  { num:184, cmd:"/keyideas",          pt:"Destaca as principais ideias de qualquer material ou conteúdo",                       en:"Highlight the key ideas from any material or content",                             cat:"estudo"  },
-
-  /* ── NOVOS (vídeos 61 e 64: estudo e códigos de prompt) ── */
-  { num:185, cmd:"/storymode", pt:"Transforma o assunto mais chato em uma história que você realmente lembra", en:"Turn the most boring topic into a story you will actually remember", cat:"estudo" },
-  { num:186, cmd:"/quizme", pt:"Vira um professor particular: faz uma pergunta por vez até você dominar a matéria", en:"Acts like a private tutor and quizzes you one question at a time until you know the subject", cat:"estudo" },
-  { num:187, cmd:"/questionpredictor", pt:"Prevê as perguntas com mais chance de cair na prova a partir do seu material", en:"Predicts the questions most likely to show up on the test from your material", cat:"estudo" },
-  { num:188, cmd:"/studyguide", pt:"Monta um guia de estudos completo da prova inteira, organizado para imprimir", en:"Builds a complete, organized study guide for the whole exam, ready to print", cat:"estudo" },
-  { num:189, cmd:"/ghost", pt:"Tira o jeito de texto de robô e faz a resposta parecer escrita por uma pessoa", en:"Strips the AI-sounding style so the answer reads like a person wrote it", cat:"pesquisa" },
-  { num:190, cmd:"L99", pt:"Para de enrolar e entrega uma resposta firme, em vez do eterno \"depende\"", en:"Stops hedging and gives a committed answer instead of \"it depends\"", cat:"pesquisa" },
-  { num:191, cmd:"OODA", pt:"Analisa a sua situação com um método militar de decisão: o que observar, onde focar, o que decidir e que ação tomar", en:"Analyzes your situation with a military decision framework: what to observe, focus on, decide and do", cat:"negocios" },
-  { num:192, cmd:"scaffold", pt:"Quebra qualquer projeto em um plano de ação com todos os passos mapeados", en:"Breaks any project into a full action plan with every step mapped out", cat:"pesquisa" },
-  { num:193, cmd:"ultrathink", pt:"Liga o raciocínio máximo: a IA pensa muito mais fundo antes de responder", en:"Maximum reasoning mode: thinks much deeper before answering", cat:"pesquisa" },
-  { num:194, cmd:"/IDENTITYLOCK", pt:"Escreva junto com o pedido de edição: o ChatGPT preserva o seu rosto e os seus traços", en:"Preserves your face and features when editing", cat:"visuais" },
-  { num:195, cmd:"/POSEONLY", pt:"Muda a pose sem mexer em roupa, rosto e cabelo", en:"Change the pose, keep outfit, face and hair", cat:"visuais" },
-  { num:196, cmd:"/PORTRAIT-GLOWUP", pt:"Melhora luz, nitidez e qualidade do retrato mantendo quem você é", en:"Improve light, sharpness and quality, keeping identity", cat:"visuais" },
-  { num:197, cmd:"/CINEMATIC-PORTRAIT", pt:"Retrato com cara de cena de filme: sombra marcada, luz lateral e fundo escuro", en:"Cinematic portrait with side light and dark background", cat:"visuais" },
-  { num:198, cmd:"/HEADSHOT-PRO", pt:"Foto profissional com luz de estúdio, fundo limpo e aparência natural", en:"Studio headshot with clean background", cat:"visuais" },
-  { num:199, cmd:"/SKIN-RETOUCH", pt:"Suaviza a pele sem apagar poros, textura nem marcas naturais", en:"Smooth skin while keeping texture", cat:"visuais" },
-  { num:200, cmd:"/BACKGROUND-BLUR", pt:"Desfoca o fundo de um jeito natural, sem recorte artificial", en:"Natural background blur", cat:"visuais" },
-  { num:201, cmd:"/FACE-LIGHTING", pt:"Melhora a iluminação do rosto", en:"Improve face lighting", cat:"visuais" },
-  { num:202, cmd:"/EYE-ENHANCE", pt:"Realça os olhos de leve, sem mudar cor nem formato", en:"Subtly enhance eyes", cat:"visuais" },
-  { num:203, cmd:"/COLOR-GRADE", pt:"Ajusta cor, contraste e tonalidade da foto", en:"Adjust color, contrast and tone", cat:"visuais" },
-  { num:204, cmd:"/REMOVE-OBJECT", pt:"Apaga da foto o objeto que você indicar depois do comando", en:"Remove a specific object", cat:"visuais" },
-  { num:205, cmd:"/FASHION-EDITORIAL", pt:"Transforma a foto num ensaio de revista de moda", en:"Fashion editorial look", cat:"visuais" },
-  { num:206, cmd:"/SPLIT-FACE", pt:"Divide o rosto ao meio para comparar a edição com o original", en:"Split face to compare versions", cat:"visuais" },
-  { num:207, cmd:"/truth", pt:"Tira a educação e fala o que realmente pensa, sem rodeio", en:"Brutally honest answer", cat:"negocios" },
-  { num:208, cmd:"/nofluff", pt:"Corta a resposta pela metade e tira toda a enrolação", en:"No filler, half the length", cat:"pesquisa" },
-  { num:209, cmd:"/devil", pt:"Para de concordar com tudo e ataca sua ideia por todos os lados", en:"Attack the idea from every angle", cat:"negocios" },
-  { num:210, cmd:"/odds", pt:"Estima a chance, em porcentagem, de algo dar certo", en:"Estimate the odds of success", cat:"negocios" },
-  { num:211, cmd:"/decode", pt:"Lê contrato e letra miúda e mostra o que torcem pra você não ler", en:"Decode the fine print", cat:"negocios" },
-  { num:212, cmd:"/genius", pt:"Pensa com muito mais calma antes de entregar a resposta", en:"Think much longer before answering", cat:"pesquisa" },
-  { num:213, cmd:"/shrink", pt:"Funciona como terapeuta e explica por que você faz o que faz", en:"Explain why you do what you do", cat:"pesquisa" },
-  { num:214, cmd:"/rewire", pt:"Usa o que sabe sobre você pra montar a sua rotina ideal", en:"Build your ideal routine", cat:"pesquisa" },
-  { num:215, cmd:"/HUMANIZE", pt:"Reescreve qualquer texto feito por IA sem deixar rastro de robô", en:"Rewrite AI text so it sounds human", cat:"pesquisa" },
-  { num:216, cmd:"/MY-VOICE", pt:"Cole 3 textos seus e peça pra aprender seu jeito: daí pra frente ele escreve igual a você", en:"Learn and copy your writing style", cat:"pesquisa" },
-  { num:217, cmd:"/NO-TELLS", pt:"Tira as palavras que a IA repete demais, aquelas que entregam o texto", en:"Remove AI giveaway words", cat:"pesquisa" },
-  { num:218, cmd:"/SPOKEN", pt:"Reescreve pra soar bem falado: roteiro, discurso e brinde", en:"Rewrite to sound natural out loud", cat:"pesquisa" },
-  { num:219, cmd:"/TAKE", pt:"Escolhe um lado e dá uma opinião de verdade, sem ficar em cima do muro", en:"Pick a side and give a real opinion", cat:"pesquisa" },
-  { num:220, cmd:"/5WHY", pt:"Pergunta “por quê” cinco vezes até chegar na raiz do problema", en:"Find the root cause with 5 whys", cat:"negocios" },
-  { num:221, cmd:"/ISHIKAWA", pt:"Organiza as possíveis causas do problema num diagrama espinha de peixe", en:"Fishbone diagram of causes", cat:"negocios" },
-  { num:222, cmd:"/PARETO", pt:"Ordena as causas pelo impacto e mostra as poucas que pesam mais (mande os números junto)", en:"Rank causes by impact (80/20)", cat:"negocios" },
-  { num:223, cmd:"/5W2H", pt:"Monta um plano de ação completo: o quê, por quê, onde, quando, quem, como e quanto", en:"Full 5W2H action plan", cat:"negocios" },
-  { num:224, cmd:"/GO", pt:"Prioriza as ações por impacto e esforço e diz qual fazer primeiro", en:"Prioritize by impact and effort", cat:"negocios" },
-  { num:225, cmd:"/linkedinheadshot", pt:"Foto de rosto pro LinkedIn, com luz de estúdio e fundo limpo, igualzinha a você", en:"LinkedIn headshot with studio light and clean background", cat:"visuais" },
-  { num:226, cmd:"/filmcamera", pt:"Deixa a foto com cara de clique espontâneo, feito com câmera de filme antiga", en:"Candid shot with a vintage film camera look", cat:"visuais" },
-  { num:227, cmd:"/keynote", pt:"Te coloca num palco, debaixo dos holofotes, como se estivesse dando uma palestra", en:"Puts you on stage under the spotlights, giving a talk", cat:"visuais" },
-  { num:228, cmd:"/suitup", pt:"Te veste com um terno sob medida, sem mudar mais nada em você", en:"Dresses you in a tailored suit, keeping everything else", cat:"visuais" },
-  { num:229, cmd:"/canvas", pt:"Organiza um negócio no modelo Canvas, em 9 blocos numa página só", en:"Business model canvas in 9 blocks on one page", cat:"visuais" },
-  { num:230, cmd:"/sketchnotes", pt:"Resume o assunto em anotações desenhadas à mão, com ícones e setas", en:"Hand-drawn sketchnotes with icons and arrows", cat:"visuais" },
-  { num:231, cmd:"/iceberg", pt:"Mostra o que todo mundo vê e o que fica escondido por baixo do assunto", en:"What people see vs. what is hidden below the surface", cat:"visuais" },
-  { num:232, cmd:"/tree", pt:"Divide o assunto em galhos, do tema principal até os detalhes", en:"Tree diagram from the main topic down to the details", cat:"visuais" },
-  { num:233, cmd:"/RELIGHT", pt:"Corrige a iluminação da foto e equilibra luz e sombra", en:"Fix the lighting and balance light and shadow", cat:"visuais" },
-  { num:234, cmd:"/ENHANCE", pt:"Aumenta a nitidez e recupera detalhes da imagem", en:"Sharpen the image and recover detail", cat:"visuais" },
-  { num:235, cmd:"/wormsview", pt:"Foto vista bem de baixo, do nível do chão, que deixa a pessoa imponente", en:"Worm's-eye view, shot from ground level", cat:"visuais" },
-  { num:236, cmd:"/campaign", pt:"Transforma sua foto em peça de campanha publicitária de marca", en:"Turns your photo into a brand campaign ad", cat:"visuais" },
-  { num:237, cmd:"/speedshot", pt:"Dá sensação de velocidade, com o fundo borrado pelo movimento", en:"Sense of speed with a motion-blurred background", cat:"visuais" },
-  { num:238, cmd:"/rain", pt:"Coloca chuva na cena, com gotas e chão molhado", en:"Adds rain, water drops and wet ground", cat:"visuais" },
-  { num:239, cmd:"/nightcity", pt:"Leva sua foto pra cidade à noite, com as luzes ao fundo", en:"Moves your photo to a city at night with lights behind", cat:"visuais" },
-  { num:240, cmd:"80/20", pt:"Mostra os 20% do assunto que explicam 80% do resultado", en:"The 20% of the topic that matters most", cat:"estudo" },
-  { num:241, cmd:"Feynman technique", pt:"Pede pra você explicar com suas palavras e aponta onde ainda não entendeu", en:"Explain it in your own words and find the gaps", cat:"estudo" },
-  { num:242, cmd:"make sticky notes", pt:"Resume o assunto em post-its, com uma ideia em cada um", en:"Sum up the topic as sticky notes", cat:"estudo" },
-  { num:243, cmd:"make mindmap", pt:"Conecta as ideias do assunto num mapa mental", en:"Connect the ideas in a mind map", cat:"estudo" },
-  { num:244, cmd:"make visual studyguide", pt:"Cria um guia visual de estudo em uma página", en:"One-page visual study guide", cat:"estudo" },
-  { num:245, cmd:"Socrates", pt:"Te guia com perguntas até você chegar à resposta", en:"Guides you with questions until you reach the answer", cat:"estudo" },
-  { num:246, cmd:"make schematic", pt:"Mostra num diagrama como as partes do assunto se encaixam", en:"Diagram of how the parts fit together", cat:"estudo" },
+/* ---------- coleções ---------- */
+const OBJ = [
+  { id:'foto',     nome:'Melhorar minha foto',  frase:'Retrato profissional, luz, fundo e estilo', ex:'[sua foto]',                                cor:'#FF8A5B', so:'ChatGPT' },
+  { id:'explicar', nome:'Explicar em desenho',  frase:'Diagrama, mapa mental, linha do tempo',     ex:'Explique como funciona a bolsa de valores', cor:'#4D9EFF', so:'ChatGPT e Claude' },
+  { id:'criar',    nome:'Criar arte e anúncio', frase:'Pôster, capa, produto, post',               ex:'Um anúncio para a minha hamburgueria',      cor:'#C77DFF', so:'ChatGPT' },
+  { id:'estudo',   nome:'Estudar e aprender',   frase:'Resumo, quiz, explicação simples',          ex:'Me ensine juros compostos',                 cor:'#3DDC97', so:'ChatGPT e Claude' },
+  { id:'decidir',  nome:'Analisar e decidir',   frase:'Prós e contras, SWOT, causa raiz',          ex:'Vale a pena abrir uma segunda loja?',       cor:'#FFD166', so:'ChatGPT e Claude' },
+  { id:'escrever', nome:'Escrever e pesquisar', frase:'Texto humano, resumo, pesquisa',            ex:'Escreva um e-mail cobrando o fornecedor',   cor:'#7FDBFF', so:'ChatGPT e Claude' },
 ];
+const OBJ_POR_ID = Object.fromEntries(OBJ.map(o => [o.id, o]));
+/* faixa do topo: exemplos fortes de coleções diferentes (nunca "do último vídeo") */
+const DESTAQUES = ['/linkedinheadshot','/claymation','/iceberg','/pixar','/poster','/handwritten','/decisionmatrix','/roadmap']
+  .map(c => DATA.find(x => x.c === c)).filter(x => x && x.i);
 
-/* ── State ── */
-let activeCat = 'all';
-let searchQuery = '';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const chave = c => semAcento(c).replace(/[-\s/]/g, '');
+const lupa = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg>';
 
-/* ── DOM refs ── */
-const cmdList     = document.getElementById('cmdList');
-const noResults   = document.getElementById('noResults');
-const listCount   = document.getElementById('listCount');
-const searchInput = document.getElementById('searchInput');
-const searchClear = document.getElementById('searchClear');
-const searchIcon  = document.getElementById('searchIcon');
-const searchTerm  = document.getElementById('searchTerm');
-const toast       = document.getElementById('toast');
-let   toastTimer;
-
-/* ── Helpers ── */
-function pad(n){ return n < 10 ? '0' + n : String(n); }
-
-function esc(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-function highlight(text, q){
-  if(!q) return esc(text);
-  const safe = esc(text);
-  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
-  return safe.replace(re, '<mark>$1</mark>');
+function buscar(q) {
+  const t = semAcento(q.trim()).replace(/^\//, '');
+  if (!t) return DATA;
+  const sh = t.replace(/[-\s]/g, '');
+  return DATA.filter(x => chave(x.c).includes(sh) || semAcento(x.d).includes(t));
 }
 
-function getFiltered(){
-  const q = searchQuery.toLowerCase();
-  return DATA.filter(item => {
-    const catOk  = activeCat === 'all' || item.cat === activeCat;
-    const semHifen = q.replace(/-/g,'');
-    const textOk = !q ||
-      item.cmd.toLowerCase().includes(q) ||
-      (semHifen && item.cmd.toLowerCase().replace(/-/g,'').includes(semHifen)) ||
-      item.pt.toLowerCase().includes(q)  ||
-      item.en.toLowerCase().includes(q);
-    return catOk && textOk;
-  });
+/* ---------- salvos ---------- */
+let salvos;
+try { salvos = new Set(JSON.parse(localStorage.getItem('cmd-salvos') || '[]')); } catch (e) { salvos = new Set(); }
+function alternarSalvo(c) {
+  salvos.has(c) ? salvos.delete(c) : salvos.add(c);
+  try { localStorage.setItem('cmd-salvos', JSON.stringify([...salvos])); } catch (e) {}
+  pintarSalvos();
 }
 
-/* ── Render ── */
-function render(){
-  const filtered = getFiltered();
-  const q = searchQuery.toLowerCase();
-  const plural = filtered.length !== 1 ? 's' : '';
-  listCount.innerHTML = `<strong>${filtered.length}</strong> comando${plural}`;
+/* ---------- copiar + aviso ---------- */
+let avisoT;
+function aviso(msg) {
+  let el = $('#aviso');
+  if (!el) { el = document.createElement('div'); el.id = 'aviso'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(avisoT); avisoT = setTimeout(() => el.classList.remove('on'), 2200);
+}
+function copiar(c) {
+  const ok = () => aviso('Copiado: ' + c);
+  const velho = () => {
+    const ta = document.createElement('textarea'); ta.value = c; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); ok(); } catch (e) { aviso('Copie: ' + c); }
+    ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(c).then(ok, velho); else velho();
+}
 
-  if(filtered.length === 0){
-    cmdList.innerHTML   = '';
-    cmdList.style.display = 'none';
-    noResults.style.display = 'block';
-    searchTerm.textContent  = searchQuery;
-    return;
+/* ---------- ficha do comando ---------- */
+let focoAntes;
+const fichaAberta = () => $('#ficha')?.classList.contains('on');
+function abrirFicha(c, semHistorico) {
+  const x = DATA.find(d => d.c === c); if (!x) return;
+  const o = OBJ_POR_ID[x.o];
+  let f = $('#ficha');
+  if (!f) {
+    f = document.createElement('div'); f.id = 'ficha';
+    f.innerHTML = '<div class="ficha-fundo" data-fechar></div><div class="ficha-caixa" role="dialog" aria-modal="true" aria-label="Detalhes do comando"></div>';
+    document.body.appendChild(f);
+    f.addEventListener('click', e => {
+      if (e.target.closest('[data-fechar]')) pedirFechar();
+      const b = e.target.closest('[data-copiar]'); if (b) copiar(b.dataset.copiar);
+      const s = e.target.closest('[data-salvar]');
+      if (s) { alternarSalvo(s.dataset.salvar); const on = salvos.has(s.dataset.salvar); s.classList.toggle('on', on); s.textContent = on ? '★ Salvo' : '☆ Salvar'; }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && fichaAberta()) pedirFechar(); });
   }
-
-  cmdList.style.display   = '';
-  noResults.style.display = 'none';
-
-  cmdList.innerHTML = filtered.map(item => `
-    <div class="cmd-row"
-         role="listitem"
-         tabindex="0"
-         data-cmd="${esc(item.cmd)}"
-         aria-label="Copiar ${esc(item.cmd)}: ${esc(item.pt)}">
-      <span class="cmd-num">${pad(item.num)}</span>
-      <span class="cmd-name">${highlight(item.cmd, q)}</span>
-      <div class="cmd-desc">
-        <span class="cmd-pt">${highlight(item.pt, q)}</span>
-        <span class="cmd-en">${highlight(item.en, q)}</span>
-      </div>
-      <span class="cmd-copy" aria-hidden="true">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="9" y="9" width="13" height="13" rx="2"/>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-        </svg>
-        copiar
-      </span>
+  const img = x.i
+    ? (x.a
+        ? `<div class="ficha-ad"><figure><img src="img/${x.a}.webp" alt="Foto original"><figcaption>Antes</figcaption></figure><figure><img src="img/${x.i}.webp" alt="Foto depois do comando ${esc(x.c)}"><figcaption>Depois</figcaption></figure></div>`
+        : `<img class="ficha-img${x.t ? ' tela' : ''}" src="img/${x.i}.webp" alt="Resultado real do comando ${esc(x.c)}">`)
+    : '';
+  const cx = $('.ficha-caixa', f);
+  cx.innerHTML = `
+    <button class="ficha-x" data-fechar aria-label="Fechar">✕</button>
+    <span class="ficha-obj" style="--cor:${o.cor}">${o.nome}</span>
+    <h2 class="ficha-cmd">${esc(x.c)}</h2>
+    <p class="ficha-desc">${esc(x.d)}</p>
+    ${img ? `<p class="ficha-rot">${x.t ? 'Resposta real do ChatGPT' : 'Resultado real'}</p>${img}` : ''}
+    <p class="ficha-rot">Como usar</p>
+    <div class="ficha-balao">${esc(x.p || o.ex)} <b>${esc(x.c)}</b></div>
+    <p class="ficha-nota">Escreva seu pedido e cole o comando no final. Funciona no ${o.so}.</p>
+    <div class="ficha-acoes">
+      <button class="bt bt-1" data-copiar="${esc(x.c)}">Copiar comando</button>
+      <button class="bt bt-2 ${salvos.has(x.c) ? 'on' : ''}" data-salvar="${esc(x.c)}">${salvos.has(x.c) ? '★ Salvo' : '☆ Salvar'}</button>
     </div>
-  `).join('');
-
-  cmdList.querySelectorAll('.cmd-row').forEach(row => {
-    row.addEventListener('click', () => copyCmd(row.dataset.cmd));
-    row.addEventListener('keydown', e => {
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); copyCmd(row.dataset.cmd); }
-    });
-  });
+    <a class="ficha-link" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT ↗</a>`;
+  cx.scrollTop = 0;
+  if (!fichaAberta()) focoAntes = document.activeElement;
+  f.classList.add('on'); document.body.style.overflow = 'hidden';
+  $('.ficha-x', f).focus({ preventScroll:true });
+  /* o "voltar" do celular fecha a ficha, e o endereço vira um link direto para o comando */
+  if (!semHistorico) history.pushState({ ...(history.state || {}), ficha:c }, '', '#' + c.slice(1));
 }
-
-/* ── Copy ── */
-function copyCmd(cmd){
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(cmd)
-      .then(() => showToast(`"${cmd}" copiado!`))
-      .catch(() => fallbackCopy(cmd));
-  } else {
-    fallbackCopy(cmd);
-  }
+function fecharFicha() {
+  const f = $('#ficha'); if (!f) return;
+  f.classList.remove('on'); document.body.style.overflow = '';
+  if (focoAntes && document.contains(focoAntes)) focoAntes.focus({ preventScroll:true });
 }
-function fallbackCopy(cmd){
-  const ta = document.createElement('textarea');
-  ta.value = cmd; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); showToast(`"${cmd}" copiado!`); }
-  catch(e){ showToast('Copie: ' + cmd); }
-  document.body.removeChild(ta);
-}
+function pedirFechar() { history.state?.ficha ? history.back() : fecharFicha(); }
 
-/* ── Toast ── */
-function showToast(msg){
-  clearTimeout(toastTimer);
-  toast.textContent = msg;
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
-}
+/* ---------- telas ---------- */
+const tela = $('#tela');
+let yInicio = 0;
+const cartao = x => `<button class="cd" data-c="${esc(x.c)}" style="--cor:${OBJ_POR_ID[x.o].cor}">
+    ${x.i ? `<img loading="lazy"${x.t ? ' class="tela"' : ''} src="img/${x.i}.webp" alt="Exemplo de ${esc(x.c)}">` : `<span class="sem" aria-hidden="true">/</span>`}
+    <div><b>${esc(x.c)}</b><p>${esc(x.d)}</p></div></button>`;
 
-/* ── Search ── */
-searchInput.addEventListener('input', () => {
-  searchQuery = searchInput.value.trim();
-  const hasVal = searchQuery.length > 0;
-  searchClear.classList.toggle('visible', hasVal);
-  searchIcon.style.opacity = hasVal ? '0' : '1';
-  render();
+function pintarSalvos() {
+  const el = $('#salvos'); if (!el) return;
+  const l = DATA.filter(x => salvos.has(x.c));
+  el.innerHTML = l.length ? `<div class="tit"><h2>Seus salvos</h2><span>${l.length}</span></div><div class="grade">${l.map(cartao).join('')}</div>` : '';
+}
+function inicio(y = 0) {
+  document.body.classList.remove('dentro');
+  tela.innerHTML = `
+    <section class="hero"><small>ChatGPT e Claude</small>
+      <h1>${DATA.length} comandos secretos. <i>Veja o resultado</i> antes de usar.</h1>
+      <p>Cole um comando no fim do seu pedido e o ChatGPT ou o Claude responde de outro jeito. Toque em qualquer um para ver o exemplo e copiar.</p></section>
+    <button class="achar" id="achar">${lupa}<span><b>Viu um comando num vídeo?</b>Digite o nome e ache na hora</span></button>
+    <div class="tit"><h2>Veja o que dá pra fazer</h2><span>toque para ver</span></div>
+    <div class="trilho">${DESTAQUES.map((x, k) => `<button class="cartaz" data-c="${esc(x.c)}"><img ${k > 1 ? 'loading="lazy" ' : ''}src="img/${x.i}.webp" alt="Exemplo de ${esc(x.c)}"><b>${esc(x.c)}</b><p>${esc(x.d)}</p></button>`).join('')}</div>
+    <div class="tit"><h2>O que você quer fazer?</h2></div>
+    <div class="colecoes">${OBJ.map(o => { const l = DATA.filter(x => x.o === o.id), im = l.filter(x => x.i).slice(0, 3);
+      return `<button class="col" data-col="${o.id}" style="--cor:${o.cor}"><span class="capas">${im.map(x => `<img loading="lazy" src="img/${x.i}.webp" alt="">`).join('')}</span>
+        <h3>${o.nome}</h3><p>${o.frase}</p><small>${l.length} comandos ›</small></button>`; }).join('')}</div>
+    <div id="salvos"></div>`;
+  pintarSalvos();
+  scrollTo(0, y);
+}
+function colecao(id) {
+  const o = OBJ_POR_ID[id]; if (!o) return inicio();
+  const l = DATA.filter(x => x.o === id);
+  document.body.classList.add('dentro');
+  tela.innerHTML = `<section class="hero"><h1>${o.nome}</h1><p>${o.frase}. Funciona no ${o.so}.</p></section>
+    <div class="tit"><h2>${l.length} comandos</h2><span>toque para ver</span></div>
+    <div class="grade">${l.filter(x => x.i).map(cartao).join('')}${l.filter(x => !x.i).map(cartao).join('')}</div>`;
+  scrollTo(0, 0);
+}
+function pesquisa() {
+  document.body.classList.add('dentro');
+  tela.innerHTML = `<div class="pesq"><input id="q" type="search" placeholder="Buscar: foto, resumo, /swot…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar comando"></div>
+    <div class="tit"><h2 id="qt" aria-live="polite"></h2></div><div class="grade" id="res"></div>`;
+  const r = () => { const q = $('#q').value, l = buscar(q);
+    $('#qt').textContent = !q.trim() ? `Todos os ${DATA.length} comandos` : l.length === 1 ? '1 encontrado' : `${l.length} encontrados`;
+    $('#res').innerHTML = l.length ? l.map(cartao).join('') : '<p class="vz">Nada encontrado. Tente outra palavra.</p>'; };
+  $('#q').addEventListener('input', r); r(); $('#q').focus(); scrollTo(0, 0);
+}
+function ir(estado) { if (!history.state) yInicio = scrollY; history.pushState(estado, '', location.pathname); estado.col ? colecao(estado.col) : pesquisa(); }
+
+tela.addEventListener('click', e => {
+  if (e.target.closest('#achar')) return ir({ pesq:1 });
+  const c = e.target.closest('[data-c]'); if (c) return abrirFicha(c.dataset.c);
+  const k = e.target.closest('[data-col]'); if (k) ir({ col:k.dataset.col });
 });
-searchClear.addEventListener('click', () => {
-  searchInput.value = '';
-  searchQuery = '';
-  searchClear.classList.remove('visible');
-  searchIcon.style.opacity = '1';
-  searchInput.focus();
-  render();
+$('#volta').addEventListener('click', () => history.state ? history.back() : inicio());
+$('#lupa').addEventListener('click', () => { if (!history.state?.pesq) ir({ pesq:1 }); else $('#q')?.focus(); });
+addEventListener('popstate', e => {
+  const s = e.state || {};
+  if (fichaAberta() && !s.ficha) return fecharFicha();          // só fecha a ficha; a tela de baixo já está certa
+  s.col ? colecao(s.col) : s.pesq ? pesquisa() : inicio(yInicio);
+  s.ficha ? abrirFicha(s.ficha, true) : fecharFicha();
 });
 
-/* ── Tabs ── */
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => {
-      t.classList.remove('active');
-      t.setAttribute('aria-selected', 'false');
-    });
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected', 'true');
-    activeCat = tab.dataset.cat;
-    render();
-    /* Scroll to list on mobile when tab is clicked */
-    if(window.innerWidth < 768){
-      const top = cmdList.getBoundingClientRect().top + window.scrollY - 120;
-      window.scrollTo({ top, behavior:'smooth' });
-    }
-  });
-});
-
-/* ── Init ── */
-render();
-
-/* ── GSAP ── */
-if(typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined'){
-  gsap.registerPlugin(ScrollTrigger);
-  const ease = 'cubic-bezier(0.22,1,0.36,1)';
-  gsap.from('.hero .eyebrow', { opacity:0, x:-16, duration:0.7, ease, delay:0.05 });
-  gsap.from('.hero h1',       { opacity:0, y:30,  duration:1.0, ease, delay:0.15 });
-  gsap.from('.hero .sub',     { opacity:0, y:20,  duration:0.9, ease, delay:0.3  });
-  gsap.from('.search-wrap',   { opacity:0, y:16,  duration:0.8, ease, delay:0.45 });
-  gsap.from('.hero-meta',     { opacity:0, y:12,  duration:0.7, ease, delay:0.6  });
-  gsap.utils.toArray('.fade-up').forEach(el => {
-    gsap.to(el, {
-      opacity:1, y:0, duration:0.75, ease,
-      scrollTrigger:{ trigger:el, start:'top 90%', once:true }
-    });
-  });
-} else {
-  document.querySelectorAll('.fade-up').forEach(el => {
-    el.style.opacity = 1; el.style.transform = 'none';
-  });
-}
+/* abre direto num comando quando o link vem com #nome (ex.: .../#swot) */
+const direto = location.hash.length > 1 && DATA.find(x => chave(x.c) === chave(decodeURIComponent(location.hash.slice(1))));
+history.replaceState(null, '', location.pathname);
+inicio();
+if (direto) abrirFicha(direto.c);
 </script>
 </body>
 </html>
