@@ -352,7 +352,7 @@ footer{
         placeholder="Buscar comando..."
         autocomplete="off"
         spellcheck="false"
-        aria-label="Buscar entre os 241 comandos"
+        aria-label="Buscar entre os 246 comandos"
       >
       <button class="search-clear" id="searchClear" aria-label="Limpar busca">✕</button>
       <svg class="search-icon" id="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -360,7 +360,7 @@ footer{
       </svg>
     </div>
     <div class="hero-meta">
-      <span><strong>+241</strong> comandos</span>
+      <span><strong>+246</strong> comandos</span>
       <span class="sep" aria-hidden="true"></span>
       <span><strong>4</strong> categorias</span>
       <span class="sep" aria-hidden="true"></span>
@@ -372,9 +372,9 @@ footer{
 
 <div class="tabs-wrap" id="comandos">
   <div class="tabs" role="tablist" aria-label="Filtrar por categoria">
-    <button class="tab active" data-cat="all"      role="tab" aria-selected="true" >Todos           <span class="tab-count">241</span></button>
+    <button class="tab active" data-cat="all"      role="tab" aria-selected="true" >Todos           <span class="tab-count">246</span></button>
     <button class="tab"        data-cat="visuais"  role="tab" aria-selected="false">Visuais          <span class="tab-count">157</span></button>
-    <button class="tab"        data-cat="estudo"   role="tab" aria-selected="false">Explicações & Estudo <span class="tab-count">24</span></button>
+    <button class="tab"        data-cat="estudo"   role="tab" aria-selected="false">Explicações & Estudo <span class="tab-count">29</span></button>
     <button class="tab"        data-cat="negocios" role="tab" aria-selected="false">Análise & Negócios   <span class="tab-count">35</span></button>
     <button class="tab"        data-cat="pesquisa" role="tab" aria-selected="false">Pesquisa & Produtividade <span class="tab-count">25</span></button>
   </div>
@@ -699,6 +699,11 @@ const DATA = [
   { num:239, cmd:"/nightcity", pt:"Leva sua foto pra cidade à noite, com as luzes ao fundo", en:"Moves your photo to a city at night with lights behind", cat:"visuais" },
   { num:240, cmd:"80/20", pt:"Mostra os 20% do assunto que explicam 80% do resultado", en:"The 20% of the topic that matters most", cat:"estudo" },
   { num:241, cmd:"Feynman technique", pt:"Pede pra você explicar com suas palavras e aponta onde ainda não entendeu", en:"Explain it in your own words and find the gaps", cat:"estudo" },
+  { num:242, cmd:"make sticky notes", pt:"Resume o assunto em post-its, com uma ideia em cada um", en:"Sum up the topic as sticky notes", cat:"estudo" },
+  { num:243, cmd:"make mindmap", pt:"Conecta as ideias do assunto num mapa mental", en:"Connect the ideas in a mind map", cat:"estudo" },
+  { num:244, cmd:"make visual studyguide", pt:"Cria um guia visual de estudo em uma página", en:"One-page visual study guide", cat:"estudo" },
+  { num:245, cmd:"Socrates", pt:"Te guia com perguntas até você chegar à resposta", en:"Guides you with questions until you reach the answer", cat:"estudo" },
+  { num:246, cmd:"make schematic", pt:"Mostra num diagrama como as partes do assunto se encaixam", en:"Diagram of how the parts fit together", cat:"estudo" },
 ];
 
 /* ── State ── */
@@ -732,8 +737,10 @@ function getFiltered(){
   const q = searchQuery.toLowerCase();
   return DATA.filter(item => {
     const catOk  = activeCat === 'all' || item.cat === activeCat;
+    const semHifen = q.replace(/-/g,'');
     const textOk = !q ||
       item.cmd.toLowerCase().includes(q) ||
+      (semHifen && item.cmd.toLowerCase().replace(/-/g,'').includes(semHifen)) ||
       item.pt.toLowerCase().includes(q)  ||
       item.en.toLowerCase().includes(q);
     return catOk && textOk;
