@@ -352,7 +352,7 @@ footer{
         placeholder="Buscar comando..."
         autocomplete="off"
         spellcheck="false"
-        aria-label="Buscar entre os 224 comandos"
+        aria-label="Buscar entre os 241 comandos"
       >
       <button class="search-clear" id="searchClear" aria-label="Limpar busca">✕</button>
       <svg class="search-icon" id="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -360,7 +360,7 @@ footer{
       </svg>
     </div>
     <div class="hero-meta">
-      <span><strong>+224</strong> comandos</span>
+      <span><strong>+241</strong> comandos</span>
       <span class="sep" aria-hidden="true"></span>
       <span><strong>4</strong> categorias</span>
       <span class="sep" aria-hidden="true"></span>
@@ -372,9 +372,9 @@ footer{
 
 <div class="tabs-wrap" id="comandos">
   <div class="tabs" role="tablist" aria-label="Filtrar por categoria">
-    <button class="tab active" data-cat="all"      role="tab" aria-selected="true" >Todos           <span class="tab-count">224</span></button>
-    <button class="tab"        data-cat="visuais"  role="tab" aria-selected="false">Visuais          <span class="tab-count">142</span></button>
-    <button class="tab"        data-cat="estudo"   role="tab" aria-selected="false">Explicações & Estudo <span class="tab-count">22</span></button>
+    <button class="tab active" data-cat="all"      role="tab" aria-selected="true" >Todos           <span class="tab-count">241</span></button>
+    <button class="tab"        data-cat="visuais"  role="tab" aria-selected="false">Visuais          <span class="tab-count">157</span></button>
+    <button class="tab"        data-cat="estudo"   role="tab" aria-selected="false">Explicações & Estudo <span class="tab-count">24</span></button>
     <button class="tab"        data-cat="negocios" role="tab" aria-selected="false">Análise & Negócios   <span class="tab-count">35</span></button>
     <button class="tab"        data-cat="pesquisa" role="tab" aria-selected="false">Pesquisa & Produtividade <span class="tab-count">25</span></button>
   </div>
@@ -648,7 +648,7 @@ const DATA = [
   { num:188, cmd:"/studyguide", pt:"Monta um guia de estudos completo da prova inteira, organizado para imprimir", en:"Builds a complete, organized study guide for the whole exam, ready to print", cat:"estudo" },
   { num:189, cmd:"/ghost", pt:"Tira o jeito de texto de robô e faz a resposta parecer escrita por uma pessoa", en:"Strips the AI-sounding style so the answer reads like a person wrote it", cat:"pesquisa" },
   { num:190, cmd:"L99", pt:"Para de enrolar e entrega uma resposta firme, em vez do eterno \"depende\"", en:"Stops hedging and gives a committed answer instead of \"it depends\"", cat:"pesquisa" },
-  { num:191, cmd:"UDA", pt:"Analisa a sua situação com um método militar de decisão: o que observar, onde focar, o que decidir e que ação tomar", en:"Analyzes your situation with a military decision framework: what to observe, focus on, decide and do", cat:"negocios" },
+  { num:191, cmd:"OODA", pt:"Analisa a sua situação com um método militar de decisão: o que observar, onde focar, o que decidir e que ação tomar", en:"Analyzes your situation with a military decision framework: what to observe, focus on, decide and do", cat:"negocios" },
   { num:192, cmd:"scaffold", pt:"Quebra qualquer projeto em um plano de ação com todos os passos mapeados", en:"Breaks any project into a full action plan with every step mapped out", cat:"pesquisa" },
   { num:193, cmd:"ultrathink", pt:"Liga o raciocínio máximo: a IA pensa muito mais fundo antes de responder", en:"Maximum reasoning mode: thinks much deeper before answering", cat:"pesquisa" },
   { num:194, cmd:"/IDENTITYLOCK", pt:"Escreva junto com o pedido de edição: o ChatGPT preserva o seu rosto e os seus traços", en:"Preserves your face and features when editing", cat:"visuais" },
@@ -682,6 +682,23 @@ const DATA = [
   { num:222, cmd:"/PARETO", pt:"Ordena as causas pelo impacto e mostra as poucas que pesam mais (mande os números junto)", en:"Rank causes by impact (80/20)", cat:"negocios" },
   { num:223, cmd:"/5W2H", pt:"Monta um plano de ação completo: o quê, por quê, onde, quando, quem, como e quanto", en:"Full 5W2H action plan", cat:"negocios" },
   { num:224, cmd:"/GO", pt:"Prioriza as ações por impacto e esforço e diz qual fazer primeiro", en:"Prioritize by impact and effort", cat:"negocios" },
+  { num:225, cmd:"/linkedinheadshot", pt:"Foto de rosto pro LinkedIn, com luz de estúdio e fundo limpo, igualzinha a você", en:"LinkedIn headshot with studio light and clean background", cat:"visuais" },
+  { num:226, cmd:"/filmcamera", pt:"Deixa a foto com cara de clique espontâneo, feito com câmera de filme antiga", en:"Candid shot with a vintage film camera look", cat:"visuais" },
+  { num:227, cmd:"/keynote", pt:"Te coloca num palco, debaixo dos holofotes, como se estivesse dando uma palestra", en:"Puts you on stage under the spotlights, giving a talk", cat:"visuais" },
+  { num:228, cmd:"/suitup", pt:"Te veste com um terno sob medida, sem mudar mais nada em você", en:"Dresses you in a tailored suit, keeping everything else", cat:"visuais" },
+  { num:229, cmd:"/canvas", pt:"Organiza um negócio no modelo Canvas, em 9 blocos numa página só", en:"Business model canvas in 9 blocks on one page", cat:"visuais" },
+  { num:230, cmd:"/sketchnotes", pt:"Resume o assunto em anotações desenhadas à mão, com ícones e setas", en:"Hand-drawn sketchnotes with icons and arrows", cat:"visuais" },
+  { num:231, cmd:"/iceberg", pt:"Mostra o que todo mundo vê e o que fica escondido por baixo do assunto", en:"What people see vs. what is hidden below the surface", cat:"visuais" },
+  { num:232, cmd:"/tree", pt:"Divide o assunto em galhos, do tema principal até os detalhes", en:"Tree diagram from the main topic down to the details", cat:"visuais" },
+  { num:233, cmd:"/RELIGHT", pt:"Corrige a iluminação da foto e equilibra luz e sombra", en:"Fix the lighting and balance light and shadow", cat:"visuais" },
+  { num:234, cmd:"/ENHANCE", pt:"Aumenta a nitidez e recupera detalhes da imagem", en:"Sharpen the image and recover detail", cat:"visuais" },
+  { num:235, cmd:"/wormsview", pt:"Foto vista bem de baixo, do nível do chão, que deixa a pessoa imponente", en:"Worm's-eye view, shot from ground level", cat:"visuais" },
+  { num:236, cmd:"/campaign", pt:"Transforma sua foto em peça de campanha publicitária de marca", en:"Turns your photo into a brand campaign ad", cat:"visuais" },
+  { num:237, cmd:"/speedshot", pt:"Dá sensação de velocidade, com o fundo borrado pelo movimento", en:"Sense of speed with a motion-blurred background", cat:"visuais" },
+  { num:238, cmd:"/rain", pt:"Coloca chuva na cena, com gotas e chão molhado", en:"Adds rain, water drops and wet ground", cat:"visuais" },
+  { num:239, cmd:"/nightcity", pt:"Leva sua foto pra cidade à noite, com as luzes ao fundo", en:"Moves your photo to a city at night with lights behind", cat:"visuais" },
+  { num:240, cmd:"80/20", pt:"Mostra os 20% do assunto que explicam 80% do resultado", en:"The 20% of the topic that matters most", cat:"estudo" },
+  { num:241, cmd:"Feynman technique", pt:"Pede pra você explicar com suas palavras e aponta onde ainda não entendeu", en:"Explain it in your own words and find the gaps", cat:"estudo" },
 ];
 
 /* ── State ── */
