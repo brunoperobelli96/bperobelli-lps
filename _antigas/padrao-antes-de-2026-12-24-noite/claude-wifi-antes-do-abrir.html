@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Claude deixa o seu Wi-Fi mais rápido | Bruno Perobelli</title>
+<meta name="description" content="O passo a passo e os 4 prompts para o Claude se conectar no seu roteador, achar o que deixa o Wi-Fi lento, arrumar e mostrar quem está usando a sua internet.">
+<meta property="og:title" content="O Claude deixa o seu Wi-Fi mais rápido">
+<meta property="og:description" content="Quatro prompts para o Claude arrumar o Wi-Fi e mostrar quem está usando a sua internet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bperobelli.com.br/claude-wifi/">
+<link rel="canonical" href="https://bperobelli.com.br/claude-wifi/">
+<meta property="og:image" content="https://bperobelli.com.br/img/og.jpg">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/padrao/guia.css?v=5">
+</head>
+<body>
+<div class="pagina">
+  <header class="barra"><a href="/">Bruno Perobelli</a><span>Guia gratuito</span></header>
+  <main id="tela"></main>
+  <footer class="rodape"><a class="bt bt-2" href="https://www.instagram.com/bperobelli/" target="_blank" rel="noopener">Seguir @bperobelli</a></footer>
+</div>
+<script>
+window.GUIA = {
+  selo: 'Claude',
+  termo: 'prompt',
+  pdf: 'claude-wifi-bperobelli.pdf',
+  titulo: 'Deixe o seu Wi-Fi <i>duas vezes mais rápido</i>.',
+  apoio: 'O Claude se conecta no seu roteador, mede a velocidade, acha o que está deixando a internet lenta e arruma pra você. Depois ainda mostra quem está usando o seu Wi-Fi sem você saber.',
+  fatos: ['4 prompts prontos', '10 minutos', 'Claude no computador'],
+  secoes: [
+    { id: 'passos', nav: 'Wi-Fi mais rápido', selo: 'Passo a passo', titulo: 'Do Wi-Fi lento ao Wi-Fi rápido',
+      apoio: 'Faça tudo na mesma conversa, na ordem abaixo. Você precisa do Claude no computador, de um plano pago e da senha do roteador (<a href="#antes">veja os detalhes</a>).',
+      itens: [
+        { titulo: 'Abra o Code',
+          desc: '<p>Abra o Claude no computador e clique em <b>Code</b>. Se ele pedir pra escolher uma pasta, pode ser qualquer uma, como a de Documentos.</p>' },
+        { titulo: 'Peça pra ele achar o problema',
+          antes: 'O Claude acha o seu roteador sozinho e pede a senha da etiqueta.',
+          texto: 'Se conecta no meu roteador e encontra tudo que está deixando o meu Wi-Fi lento.' },
+        { titulo: 'Aprove as correções',
+          desc: '<p>Ele faz um teste de velocidade, vê quais aplicativos estão usando a sua internet escondido e confere se o Wi-Fi do vizinho está brigando com o seu. Depois mostra a lista do que dá pra arrumar.</p><p>Leia a lista e diga <b>sim</b> pras correções.</p>' },
+        { titulo: 'Peça o teste de novo',
+          antes: 'Quando ele terminar as correções, peça o teste de novo pra ver a diferença.',
+          texto: 'Roda o teste de velocidade de novo e me mostra o antes e o depois.' }
+      ] },
+    { id: 'privacidade', nav: 'Quem usa seu Wi-Fi', selo: 'Privacidade', titulo: 'Veja quem está usando o seu Wi-Fi',
+      apoio: 'Esse é o truque pra proteger a sua privacidade. O Claude lista todos os aparelhos ligados na sua rede e marca os que ele não reconhece.',
+      itens: [
+        { titulo: 'Liste os aparelhos conectados',
+          texto: 'Me mostra todos os aparelhos conectados no meu Wi-Fi e marca os que você não reconhece.' },
+        { titulo: 'Bloqueie os que não são seus',
+          antes: 'Achou algum que não é seu? Troque <b>[cole aqui os nomes]</b> pelos nomes dos seus aparelhos e peça pra ele bloquear o resto.',
+          texto: 'Esses aparelhos são meus: [cole aqui os nomes]. Bloqueia todos os outros.' }
+      ] },
+    { id: 'antes', nav: 'O que precisa', selo: 'Antes de começar', titulo: 'O que você precisa ter', numerar: false,
+      apoio: 'São três coisas. Se você já tem as três, pode ir direto pro passo a passo.',
+      itens: [
+        { titulo: 'O Claude no computador',
+          desc: '<p>O truque usa o Code, que só existe no aplicativo do Claude pro computador. Baixe em claude.ai/download.</p>',
+          url: 'https://claude.ai/download', botao: 'Baixar o Claude' },
+        { titulo: 'Um plano pago do Claude',
+          desc: '<p>O Code, que é o Claude trabalhando direto no seu computador, funciona nos planos pagos do Claude, como o Pro.</p>' },
+        { titulo: 'A senha do roteador',
+          desc: '<p>Fica numa etiqueta atrás ou embaixo do roteador. É a senha de acesso ao aparelho, que nem sempre é a mesma do Wi-Fi.</p>' }
+      ] },
+    { id: 'cuidados', nav: 'Cuidados', selo: 'Antes de aprovar', titulo: '3 cuidados que evitam dor de cabeça',
+      apoio: 'O Claude pede a sua permissão antes de mudar qualquer coisa. Mesmo assim, vale saber isso aqui.',
+      itens: [
+        { tipo: 'cuidados', itens: [
+          ['Pergunte antes de aprovar', 'Não entendeu uma correção? Pergunte pro Claude o que ela faz e o que pode dar errado. Ele explica em português simples.'],
+          ['Se a internet cair', 'Compartilhe a internet do celular com o computador e peça pro Claude desfazer a última mudança.'],
+          ['Confira antes de bloquear', 'TV, câmera, lâmpada inteligente e aspirador robô às vezes aparecem com nomes estranhos. Confira a lista com calma antes de bloquear.']
+        ] }
+      ],
+      fim: '<b>Cada roteador é de um jeito.</b> O que dá pra mudar depende do modelo, e alguns aparelhos de operadora deixam mexer em menos coisas. Se a senha da etiqueta não funcionar, a operadora passa a senha certa.' }
+  ]
+};
+</script>
+<script src="/padrao/guia.js?v=5"></script>
+</body>
+</html>

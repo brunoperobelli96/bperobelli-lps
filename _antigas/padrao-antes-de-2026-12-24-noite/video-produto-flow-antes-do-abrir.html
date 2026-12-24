@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vídeo de produto com ChatGPT e Google Flow | Bruno Perobelli</title>
+<meta name="description" content="Passo a passo para criar vídeo de produto com cara de comercial usando ChatGPT e Google Flow, com os comandos prontos.">
+<meta property="og:title" content="Vídeo de produto com ChatGPT e Google Flow">
+<meta property="og:description" content="O comando do storyboard, as configurações e o prompt do Flow, em 6 passos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bperobelli.com.br/video-produto-flow/">
+<link rel="canonical" href="https://bperobelli.com.br/video-produto-flow/">
+<meta property="og:image" content="https://bperobelli.com.br/img/og.jpg">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/padrao/guia.css?v=5">
+</head>
+<body>
+<div class="pagina">
+  <header class="barra"><a href="/">Bruno Perobelli</a><span>Guia gratuito</span></header>
+  <main id="tela"></main>
+  <footer class="rodape"><a class="bt bt-2" href="https://www.instagram.com/bperobelli/" target="_blank" rel="noopener">Seguir @bperobelli</a></footer>
+</div>
+<script>
+window.GUIA = {
+  selo: 'ChatGPT e Google Flow',
+  termo: 'prompt',
+  pdf: 'video-produto-flow-bperobelli.pdf',
+  pdfAviso: 'Material gratuito e independente, feito para ensinar. As respostas da IA mudam de pessoa para pessoa e podem ter erros. Confira as informações importantes em fontes oficiais antes de agir. ChatGPT e Google Flow são marcas dos seus donos e não têm vínculo com este material.',
+  titulo: 'Vídeo de produto com cara de <i>comercial</i>.',
+  apoio: 'Você manda a foto do produto, o ChatGPT desenha o roteiro cena por cena e o Google Flow transforma isso num vídeo vertical pronto para o Instagram.',
+  fatos: ['10s de vídeo por geração', 'Vertical 9:16, pronto pro Reels', 'Cerca de 3 vídeos grátis por dia'],
+  secoes: [
+    { id: 'prompts', nav: 'Os comandos', selo: 'Os comandos', titulo: 'O que colar em cada ferramenta',
+      apoio: 'O comando do ChatGPT vai em inglês, do jeito que está. O prompt do Flow pode ir em português.',
+      numerar: false,
+      itens: [
+        { rotulo: 'Passo 1 · ChatGPT', titulo: 'Comando do storyboard', termo: 'comando',
+          desc: 'Cole junto com a foto do produto anexada. Ele devolve uma imagem com as cenas do vídeo de 10 segundos.',
+          texto: '/Create a storyboard for a 10-second brand video' },
+        { rotulo: 'Passo 4 · Google Flow', titulo: 'Configurações do vídeo',
+          desc: '<p>Antes de gerar, deixe o Flow exatamente assim:</p><ul><li><b>Tipo:</b> Vídeo</li><li><b>Formato:</b> 9:16</li><li><b>Qualidade:</b> 720p</li><li><b>Duração:</b> 10 segundos</li><li><b>Gerações:</b> x1</li></ul>' },
+        { rotulo: 'Passo 5 · Google Flow', titulo: 'Prompt do vídeo UGC',
+          desc: 'Cole no Flow depois de anexar a imagem do storyboard e ajustar as configurações.',
+          texto: 'Gere um UGC baseado no storyboard que está anexado para venda no Instagram.' }
+      ] },
+    { id: 'passo-a-passo', nav: 'Os 6 passos', selo: 'Passo a passo', titulo: '6 passos, duas ferramentas',
+      apoio: 'O ChatGPT faz o roteiro visual. O Google Flow, ferramenta do Google que cria vídeos com IA, transforma esse roteiro em vídeo.',
+      itens: [
+        { titulo: 'Mande a foto pro ChatGPT',
+          desc: 'Anexe a foto do seu produto e cole o <a href="#prompts">comando do storyboard</a>.' },
+        { titulo: 'Baixe o storyboard',
+          desc: 'O ChatGPT gera uma imagem com o roteiro desenhado, cena por cena. <b>Baixe essa imagem.</b>' },
+        { titulo: 'Abra o Google Flow',
+          desc: 'Pesquise <b>Google Flow</b> no Google, entre no site e clique em <b>Novo projeto</b>. Adicione a imagem do storyboard.' },
+        { titulo: 'Ajuste as configurações',
+          desc: 'Escolha <b>Vídeo, 9:16, 720p, 10 segundos</b> e 1 geração (x1).' },
+        { titulo: 'Escreva o prompt',
+          desc: 'Cole o <a href="#prompts">prompt do UGC</a> e mande gerar.' },
+        { titulo: 'Baixe o vídeo',
+          desc: 'Em alguns minutos o Flow entrega o vídeo do seu produto pronto para postar.' }
+      ] },
+    { id: 'refinar', nav: 'UGC e créditos', selo: 'Entenda antes de gerar', titulo: 'O que é UGC e quanto custa',
+      apoio: 'Dois detalhes que fazem diferença no resultado e no seu limite diário.',
+      numerar: false,
+      itens: [
+        { titulo: 'UGC, o vídeo com cara de cliente',
+          desc: 'UGC é aquele vídeo que parece feito por um cliente de verdade. É o formato que mais passa confiança no Instagram, por isso o prompt pede exatamente isso.' },
+        { titulo: '50 créditos grátis por dia',
+          desc: 'O Flow libera 50 créditos gratuitos todos os dias. Um vídeo de 10 segundos nesse formato gasta cerca de 15.' },
+        { titulo: 'Dá para uns 3 vídeos por dia',
+          desc: 'Na conta: 50 créditos ÷ 15 por vídeo. Por isso o x1 nas configurações: gerar várias versões de uma vez gasta o dia inteiro.' }
+      ] },
+    { id: 'dicas', nav: 'Dicas', selo: 'Dica de ouro', titulo: 'Capriche na foto, o resto vem junto',
+      apoio: 'O vídeo inteiro nasce da foto que você manda. Quanto melhor a foto, melhor o storyboard e melhor o vídeo.',
+      numerar: false,
+      itens: [
+        { titulo: 'Fundo limpo e boa luz',
+          desc: 'Fotografe o produto com luz natural e fundo simples. A IA entende melhor o que é o produto.' },
+        { titulo: 'Confira o storyboard antes',
+          desc: 'Não gostou de alguma cena? Peça para o ChatGPT ajustar antes de levar pro Flow. Ajustar ali não gasta crédito do Flow, gerar de novo gasta.' },
+        { titulo: 'Diga onde vai vender',
+          desc: 'O “para venda no Instagram” do prompt não está ali à toa. Se for vender em outro canal, troque pelo nome dele.' }
+      ],
+      fim: '<b>Use com moderação na versão gratuita.</b> São cerca de 3 vídeos por dia. Revise o storyboard e as configurações antes de clicar em gerar para não desperdiçar crédito.' }
+  ]
+};
+</script>
+<script src="/padrao/guia.js?v=5"></script>
+</body>
+</html>

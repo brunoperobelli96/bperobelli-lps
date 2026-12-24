@@ -40,10 +40,15 @@
     gravar: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const chave = 'guia-' + location.pathname, AQUI = location.pathname.split('/').filter(Boolean)[0] || '';
   const feitos = new Set((mem.ler(chave) || []).filter(k => k < todos.length)), abaDe = mem.ler(chave + '-abas') || {};
-  /* modo de teste do botão "abrir já escrito" (só aparece para quem abriu a página com #teste-abrir; #teste-fim desliga) */
-  const teste = () => { if (location.hash === '#teste-abrir') mem.gravar('teste-abrir', 1); else if (location.hash === '#teste-fim') mem.gravar('teste-abrir', 0); else return false; return true; };
-  teste(); addEventListener('hashchange', () => { if (teste()) location.reload(); });
-  const ABRIR = !!mem.ler('teste-abrir'), IAS = [['ChatGPT', 'https://chatgpt.com/?prompt='], ['Claude', 'https://claude.ai/new?q=']].filter(i => String(G.selo || '').includes(i[0]));
+  /* "abra já escrito": link que abre o ChatGPT ou o Claude com o texto na caixa, sem enviar (testado em 24/12/2026).
+     Não aparece em página do Claude Code, do Cowork ou do Claude Design (o prompt não é para o chat), em página com comando
+     de terminal, em códigos curtos, em links, nem com GUIA.abrir = false. */
+  const TERMINAL = /^\s*(npx|npm|pnpm|pip3?|uvx?|curl|git|brew|cd|python[\d.]*|node|irm|winget|\/plugin)\s|^\s*\{|^[A-Z_]+=\S/;
+  const ABRIR = G.abrir !== false && !/Claude Code|Cowork|Claude Design/.test(G.selo || '') && !todos.some(c => TERMINAL.test(String(c.texto)));
+  const IAS = [['ChatGPT', 'https://chatgpt.com/?prompt='], ['Claude', 'https://claude.ai/new?q=']].filter(i => String(G.selo || '').includes(i[0]));
+  const iasDe = (c, s) => !ABRIR || s.compacto || /^(código|link|modelo de pasta)$/.test(c._t) ? []
+    : IAS.filter(i => (i[1] + encodeURIComponent(c.texto)).length <= 6000 /* até 6.100 o ChatGPT abriu com o texto inteiro */
+      && (!/ChatGPT|Claude/.test(s.abas && c._ai >= 0 ? s.abas[c._ai].nome : '') || s.abas[c._ai].nome.includes(i[0])));
   const abaAtiva = si => Math.min(+abaDe[si] || 0, (secoes[si].abas || [0]).length - 1);
   const visiveis = () => todos.filter(c => c._ai < 0 || c._ai === abaAtiva(c._si));
 
@@ -55,7 +60,7 @@
     ${c.caminho ? `<p class="caminho">${c.caminho.map(p => `<span>${esc(p)}</span>`).join('<i aria-hidden="true">›</i>')}</p>` : ''}
     ${c.desc ? `<div class="cmd-desc">${c.desc}</div>` : ''}${(c.imgs || (c.img ? [c.img] : [])).map(i => figura(i, 'cmd-img')).join('')}${c.antes ? `<p class="cmd-antes">${c.antes}</p>` : ''}
     ${c.texto != null ? `<pre${longo ? ' class="longo"' : ''}>${esc(c.texto)}</pre>${longo ? '<button class="ver" type="button" aria-expanded="false">Ver o texto inteiro</button>' : ''}
-    <button class="bt bt-1" type="button" data-k="${c._k}"></button>${ABRIR && IAS.length && String(c.texto).trim() !== String(c.titulo).trim() ? `<p class="abrir">ou abra já escrito no ${IAS.filter(i => !/ChatGPT|Claude/.test(s.abas && c._ai >= 0 ? s.abas[c._ai].nome : '') || s.abas[c._ai].nome.includes(i[0])).map(i => `<a href="${esc(i[1] + encodeURIComponent(c.texto))}" target="_blank" rel="noopener" data-abrir="${c._k}">${i[0]}</a>`).join(' ')}</p>` : ''}` : ''}${c.depois ? `<p class="cmd-depois">${c.depois}</p>` : ''}
+    <button class="bt bt-1" type="button" data-k="${c._k}"></button>${iasDe(c, s).length ? `<p class="abrir">ou abra já escrito no ${iasDe(c, s).map(i => `<a href="${esc(i[1] + encodeURIComponent(c.texto))}" target="_blank" rel="noopener" data-abrir="${c._k}">${i[0]}</a>`).join(' ou ')}</p>` : ''}` : ''}${c.depois ? `<p class="cmd-depois">${c.depois}</p>` : ''}
     ${c.tags ? `<ul class="tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     ${c.url ? `<a class="bt bt-2 ir" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.botao || 'Abrir')} <span aria-hidden="true">↗</span></a>` : ''}</article>`;
   };
@@ -153,9 +158,9 @@
   const anotar = () => { if (!AQUI) return; const v = mem.ler('guias-vistos') || {}; const vi = visiveis(); v[AQUI] = { t: Date.now(), f: vi.filter(c => feitos.has(c._k)).length, n: vi.length }; mem.gravar('guias-vistos', v); };
   const guardar = () => { mem.gravar(chave, [...feitos]); mem.gravar(chave + '-abas', abaDe); anotar(); };
   anotar();
-  function copiar(c) {
+  function copiar(c, abrindo) {
     const ok = () => { feitos.add(c._k); guardar(); pintar();
-      aviso(proximo() ? 'Copiado. Cole na sua IA e volte para o próximo.' : 'Copiado. Agora cole na sua IA.'); };
+      aviso(abrindo ? 'Abrindo. O texto também foi copiado.' : proximo() ? 'Copiado. Cole na sua IA e volte para o próximo.' : 'Copiado. Agora cole na sua IA.'); };
     const velho = () => { const ta = document.createElement('textarea'); ta.value = c.texto; ta.style.cssText = 'position:fixed;opacity:0';
       document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { aviso('Não deu para copiar. Selecione o texto e copie.'); } ta.remove(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(c.texto).then(ok, velho); else velho();
@@ -163,7 +168,7 @@
   $('#tela').addEventListener('click', e => {
     const b = e.target.closest('[data-k]'); if (b) return copiar(todos[+b.dataset.k]);
     if (e.target.closest('[data-enviar]')) return enviar();
-    const ab = e.target.closest('[data-abrir]'); if (ab) return copiar(todos[+ab.dataset.abrir]); /* copia também, para a pessoa colar se a IA abrir vazia */
+    const ab = e.target.closest('[data-abrir]'); if (ab) return copiar(todos[+ab.dataset.abrir], true); /* copia também, para a pessoa colar se a IA abrir vazia */
     const a = e.target.closest('[data-aba]'); if (a) { abaDe[a.dataset.sec] = +a.dataset.aba; guardar(); return pintar(); }
     const v = e.target.closest('.ver'); if (v) { const pre = v.previousElementSibling, ab = pre.classList.toggle('aberto');
       v.textContent = ab ? 'Mostrar menos' : 'Ver o texto inteiro'; v.setAttribute('aria-expanded', ab); }

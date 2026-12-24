@@ -45,6 +45,9 @@ O `guia.js` também monta, sozinho: o bloco "Serviu para você?" (enviar o guia 
 "Enviar para alguém" quando tudo foi copiado, e a memória da página (o que a pessoa já copiou e os guias que abriu ficam
 guardados no aparelho dela, em `localStorage`; a central usa isso para mostrar "Você abriu por último").
 Troque SLUG pelo nome da pasta nas duas linhas do endereço oficial (`og:url` e `canonical`).
+Embaixo de cada texto de copiar aparece "ou abra já escrito no ChatGPT ou no Claude" (as IAs vêm do `selo`). O motor esconde
+esse link sozinho em página com selo de Claude Code, Cowork ou Claude Design, em página com comando de terminal, em códigos
+curtos e em links. Se os prompts de uma página não são para o chat do ChatGPT ou do Claude, ponha `abrir: false` no `GUIA`.
 Não escreva CSS nem JavaScript próprios na página. Se o conteúdo não couber no formato, avise em vez de improvisar.
 
 ## Campos de `window.GUIA`
