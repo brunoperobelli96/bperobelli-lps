@@ -196,7 +196,7 @@ h1 i,h2 i{color:var(--ac)}
   .faixa{margin-top:64px}
   .sec{padding-top:80px}
   .sec h2,.garage h2,.redes h2{font-size:2.6rem}
-  .destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 0;padding:0;overflow:visible}
+  .destaques{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:22px 0 0;padding:0;overflow:visible}
   .assuntos{grid-template-columns:repeat(5,1fr);gap:12px}
   .busca input{max-width:520px}
   .temas{margin:12px 0 0;padding:0;flex-wrap:wrap}
@@ -206,6 +206,9 @@ h1 i,h2 i{color:var(--ac)}
   .redes ul{margin-top:0}
   .garage{margin:20px 28px 0;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   .frentes{margin-top:0}
+}
+@media (min-width:1080px){
+  .destaques{grid-template-columns:repeat(4,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -226,7 +229,7 @@ h1 i,h2 i{color:var(--ac)}
       <div class="hero-foto"><img src="img/bruno.webp" alt="Bruno Perobelli sentado, sorrindo, de camisa branca" width="720" height="900" fetchpriority="high"></div>
       <div class="hero-txt">
         <small class="selo">IA do jeito simples</small>
-        <h1 id="oi">Oi, eu sou o <i>Bruno</i>.</h1>
+        <h1 id="oi">Oi, eu sou <i>Bruno Perobelli</i>.</h1>
         <p>Deixei o mercado financeiro depois de 10 anos para trabalhar com IA. Aqui eu mostro tudo de um jeito simples, que serve para qualquer pessoa e qualquer negócio.</p>
         <p class="gira" aria-label="Guias gratuitos de IA para o seu trabalho, o seu dinheiro, os seus estudos, as suas fotos, a sua casa e o seu negócio">Guias gratuitos para <b id="gira" aria-hidden="true">o seu trabalho</b></p>
         <div class="hero-bt">
@@ -246,7 +249,7 @@ h1 i,h2 i{color:var(--ac)}
 
     <section class="sec rev" id="comece">
       <small class="selo">Comece por aqui</small>
-      <h2>Os três mais usados</h2>
+      <h2>Os quatro que eu mais indico</h2>
       <div class="destaques" id="destaques"></div>
     </section>
 
@@ -309,7 +312,7 @@ h1 i,h2 i{color:var(--ac)}
   </footer>
 </div>
 <noscript><p style="padding:24px">Ative o JavaScript do navegador para ver a lista de guias.</p></noscript>
-<script src="/padrao/guias.js?v=2"></script>
+<script src="/padrao/guias.js?v=3"></script>
 <script>
 (function () {
   const G = window.GUIAS || [], TEMAS = window.TEMAS || {}, $ = s => document.querySelector(s);
@@ -342,20 +345,22 @@ h1 i,h2 i{color:var(--ac)}
   const frases = ['ChatGPT', 'Claude', 'Prompts prontos', 'Passo a passo', 'Tudo gratuito', 'Feito para copiar e usar'];
   $('#faixa').innerHTML = [...frases, ...frases].map(f => `<span>${esc(f)}</span>`).join('');
 
-  $('#destaques').innerHTML = G.filter(g => g.destaque).slice(0, 3).map(g => `
+  $('#destaques').innerHTML = G.filter(g => g.destaque).slice(0, 4).map(g => `
     <a class="dq" href="/${g.slug}/"><div class="dq-capa"><b>${esc(g.num)}</b><span>${esc(g.itens.replace(/^\S+\s/, ''))}<br>${esc(g.ia)}</span></div>
       <div class="dq-txt"><strong>${esc(g.titulo)}</strong><em>${esc(g.frase)}</em><u>Abrir o guia ›</u></div></a>`).join('');
 
-  const usados = Object.keys(TEMAS).filter(k => G.some(g => g.tema === k));
-  const qtd = k => G.filter(g => g.tema === k).length;
+  /* um guia pode aparecer em mais de um assunto: tema (o principal) e temas (os outros) */
+  const noTema = (g, k) => g.tema === k || (g.temas || []).includes(k);
+  const usados = Object.keys(TEMAS).filter(k => G.some(g => noTema(g, k)));
+  const qtd = k => G.filter(g => noTema(g, k)).length;
   $('#assuntos-grade').innerHTML = usados.map(k => `<button type="button" data-t="${k}"><b>${esc(TEMAS[k])}</b><span>${qtd(k)} ${qtd(k) === 1 ? 'guia' : 'guias'} ›</span></button>`).join('');
   $('#temas').innerHTML = `<button type="button" data-t="" class="on" aria-pressed="true">Tudo</button>` +
     usados.map(k => `<button type="button" data-t="${k}" aria-pressed="false">${esc(TEMAS[k])}</button>`).join('');
 
   function pintar() {
     const t = limpa(termo.trim());
-    const v = G.filter(g => (!tema || g.tema === tema) &&
-      (!t || limpa([g.titulo, g.frase, g.palavra, g.busca, TEMAS[g.tema], g.ia, g.itens, g.slug].join(' ')).includes(t)));
+    const v = G.filter(g => (!tema || noTema(g, tema)) &&
+      (!t || limpa([g.titulo, g.frase, g.palavra, g.busca, TEMAS[g.tema], ...(g.temas || []).map(k => TEMAS[k]), g.ia, g.itens, g.slug].join(' ')).includes(t)));
     const livre = !tema && !t, mostra = livre && !tudo ? v.slice(0, CORTE) : v;
     $('#lista').innerHTML = mostra.map(g => `<li><a href="/${g.slug}/"><span class="n${String(g.num).length > 2 ? ' m' : ''}" aria-hidden="true">${esc(g.num)}</span>
       <div><strong>${esc(g.titulo)}</strong><em>${esc(g.frase)}</em><small>${esc([g.itens, g.ia].filter(Boolean).join(' · '))}${g.palavra ? ` · palavra <mark>${esc(g.palavra.split(' ').join(' ou '))}</mark>` : ''}</small></div><i aria-hidden="true">›</i></a></li>`).join('');

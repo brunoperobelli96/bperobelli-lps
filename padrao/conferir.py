@@ -29,6 +29,8 @@ def conferir_central(slug, G):
     for campo in ('titulo', 'frase', 'tema', 'itens', 'num'):
         if not g.get(campo): erros.append(f'central: falta "{campo}" na linha de guias.js')
     if g.get('tema') and g['tema'] not in TEMAS: erros.append(f'central: tema "{g["tema"]}" não existe em TEMAS')
+    for t in g.get('temas') or []:
+        if t not in TEMAS: erros.append(f'central: tema "{t}" (em temas) não existe em TEMAS')
     if not g.get('palavra'): avisos.append('central: linha sem a palavra do vídeo')
     if g.get('titulo', '').rstrip().endswith('.'): avisos.append('central: título com ponto final')
     m = re.match(r'(\d+) (prompts?|comandos?|códigos?|pedidos?)$', g.get('itens') or '')

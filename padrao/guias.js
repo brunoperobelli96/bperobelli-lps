@@ -1,16 +1,17 @@
 /* Lista única dos guias do site. Alimenta a página inicial e o "Veja também" de cada guia.
 
    PÁGINA NOVA = LINHA NOVA AQUI. Sem a linha, a página não aparece na página inicial.
-   Ponha a linha nova NO TOPO da lista (logo abaixo dos três com destaque: true).
+   Ponha a linha nova NO TOPO da lista (logo abaixo dos quatro com destaque: true).
    slug     pasta da página (o endereço é bperobelli.com.br/<slug>/)
    titulo   título curto, sem ponto final
    frase    uma frase do que a pessoa leva
    palavra  a palavra que o vídeo manda comentar (a busca acha por ela)
    busca    opcional: outras palavras que também devem achar este guia
-   tema     uma das chaves de TEMAS
+   tema     uma das chaves de TEMAS (o assunto principal)
+   temas    opcional: outros assuntos em que o guia também aparece, ex.: ['aprender']
    ia       'ChatGPT', 'Claude' ou 'ChatGPT e Claude'
    itens    '7 prompts', '15 cursos'...      num  o número grande da capa
-   destaque true só nos três do "Comece por aqui" */
+   destaque true só nos quatro do "Comece por aqui" */
 window.TEMAS = { aprender: 'Aprender IA', dinheiro: 'Dinheiro', trabalho: 'Carreira', escrita: 'Escrita', fotos: 'Fotos e vídeo', privacidade: 'Privacidade', estudo: 'Estudo', vida: 'Casa e viagem', claude: 'Claude a fundo', negocios: 'Negócios' };
 window.GUIAS = [
   { slug: '100-comandos-slash-gpt', titulo: 'Quase 400 comandos secretos',
@@ -22,15 +23,15 @@ window.GUIAS = [
   { slug: 'chatgpt-500-vagas', titulo: 'Deixe o ChatGPT se candidatar a 500 vagas por você',
     frase: 'Do cargo certo ao envio das candidaturas, na mesma conversa.',
     palavra: 'VAGAS', tema: 'trabalho', ia: 'ChatGPT', itens: '4 prompts', num: '4', destaque: true },
+  { slug: 'certificados-gratis-ia', titulo: 'Certificados de IA de graça, com o link de cada um',
+    frase: '7 certificados em 7 dias, 8 em 8 horas e 5 certificações para o currículo.',
+    palavra: 'CERTIFICADO', tema: 'trabalho', temas: ['aprender'], ia: '', itens: '20 certificados', num: '20', destaque: true },
   { slug: 'chatgpt-marca-dagua', titulo: 'Tire a marca d’água do texto do ChatGPT',
     frase: 'Dois comandos instalam uma skill gratuita que limpa a marca invisível.',
     palavra: 'MARCA', tema: 'escrita', ia: 'ChatGPT e Claude', itens: '2 comandos', num: '2', busca: 'REMOVER' },
   { slug: 'chatgpt-apagar-identidade-digital', titulo: 'Tire seus dados e suas fotos da internet',
     frase: 'A IA acha o que está exposto e escreve os pedidos de remoção.',
     palavra: 'APAGAR', tema: 'privacidade', ia: 'ChatGPT e Claude', itens: '9 prompts', num: '9' },
-  { slug: 'certificados-gratis-ia', titulo: 'Certificados de IA de graça, com o link de cada um',
-    frase: '7 certificados em 7 dias, 8 em 8 horas e 5 certificações para o currículo.',
-    palavra: 'CERTIFICADO', tema: 'trabalho', ia: '', itens: '20 certificados', num: '20' },
   { slug: 'chatgpt-avalia-rosto', titulo: 'Descubra sua nota de beleza com o ChatGPT',
     frase: 'Um prompt e uma foto geram um relatório de beleza facial com notas.',
     palavra: 'ROSTO', tema: 'fotos', ia: 'ChatGPT', itens: '1 prompt', num: '1' },
@@ -162,7 +163,7 @@ window.GUIAS = [
     palavra: '', tema: 'vida', ia: 'Claude', itens: '4 prompts', num: '4' },
   { slug: 'certificacoes-gratuitas', titulo: '21 certificações gratuitas para a sua carreira',
     frase: 'Meu top 3 e mais 18 certificações, separadas por área, com link direto.',
-    palavra: '', tema: 'trabalho', ia: '', itens: '21 certificações', num: '21' },
+    palavra: '', tema: 'trabalho', temas: ['aprender'], ia: '', itens: '21 certificações', num: '21' },
   { slug: 'chatgpt-esquece-correcao', titulo: 'Corrigiu o ChatGPT e o erro voltou?',
     frase: 'A regra das duas correções e o prompt que leva tudo para uma conversa nova.',
     palavra: 'MESA', tema: 'aprender', ia: 'ChatGPT e Claude', itens: '2 prompts', num: '2' },

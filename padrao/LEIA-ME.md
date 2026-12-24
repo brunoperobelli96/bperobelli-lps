@@ -136,7 +136,7 @@ A página inicial (`/index.html`) e o "Veja também" de cada guia leem tudo de `
 
 ### Página nova
 
-Ponha uma linha no topo de `GUIAS`, logo abaixo dos três com `destaque: true` (o mais novo aparece primeiro):
+Ponha uma linha no topo de `GUIAS`, logo abaixo dos quatro com `destaque: true` (o mais novo aparece primeiro):
 
 ```js
 { slug: 'pasta-da-pagina', titulo: 'Título curto, sem ponto final',
@@ -149,6 +149,8 @@ Como preencher, lendo a própria página (`window.GUIA`), sem inventar:
 - `titulo` e `frase`: saem do `titulo` e do `apoio` da página, encurtados. Mesma promessa, mesma voz.
 - `palavra`: a palavra que o vídeo manda comentar. Se a mesma página atende mais de um vídeo, as outras palavras vão em `busca`.
 - `tema`: uma das chaves de `TEMAS` (no topo do arquivo). Escolha pelo que a pessoa quer resolver, não pela ferramenta. Tema novo só com o OK do Bruno.
+- `temas` (opcional): outros assuntos em que o guia também deve aparecer, ex.: `temas: ['aprender']`. O guia entra na contagem e no filtro dos dois assuntos. Use pouco, só quando a pessoa procuraria o guia nos dois lugares.
+- `destaque: true`: só nos quatro do "Comece por aqui". Quem decide quais são é o Bruno.
 - `ia`: `'ChatGPT'`, `'Claude'`, `'ChatGPT e Claude'` ou vazio (lista de cursos, por exemplo). Igual ao `selo` da página.
 - `itens` e `num`: contados na página (`'7 prompts'`, `'15 cursos'`). Têm de bater com os `fatos` e com o que a página entrega.
 - `busca`: sinônimos e nomes que a pessoa digitaria e que não estão no título (ex.: `'EXCEL TABELA'`).
@@ -193,7 +195,7 @@ Se um site de fora mudou de endereço, troque o link na página e anote o par an
 
 ## Página inicial
 
-`/index.html` é a central: apresentação, os três destaques, os assuntos, a lista com busca e as redes. Ela lê tudo de `padrao/guias.js`, então não precisa mexer nela a cada guia novo.
+`/index.html` é a central: apresentação, os quatro destaques, os assuntos, a lista com busca e as redes. Ela lê tudo de `padrao/guias.js`, então não precisa mexer nela a cada guia novo.
 `/?q=palavra` abre a central já com a busca feita. A página inicial antiga e a versão anterior de cada guia ficam em `_antigas/` (o site não serve pastas que começam com `_`).
 
 ## Página de erro e auditoria geral
