@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090023">
+  <title>Configure o Claude: 3 Passos, 5 Conectores e 9 Plugins · Bruno Perobelli</title>
+  <meta name="description" content="Os 3 passos para configurar o Claude, os 5 conectores mais poderosos e 9 plugins gratuitos (3 para qualquer pessoa e 6 para quem programa com o Claude Code), com o passo a passo de instalação de cada um.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #090023;
+      --bg-elevated: #0e0030;
+      --surface: #130040;
+      --text: #f0eaff;
+      --text-muted: #8b7faa;
+      --text-faint: #3d3560;
+      --brand: #8A45FB;
+      --hairline: rgba(255,255,255,0.07);
+      --ease: cubic-bezier(0.22,1,0.36,1);
+      --accent: #A3E635;
+      --accent-dim: rgba(163,230,53,0.10);
+      --accent-border: rgba(163,230,53,0.35);
+      --code: #d9f99d;
+      --warn: #FBBF24;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: 'Figtree', system-ui, sans-serif; font-size: 1rem; line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    [id] { scroll-margin-top: 80px; }
+
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #000; padding: 0.5rem 1rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(9,0,35,0.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hairline); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+    .nav-logo small { color: var(--text-muted); font-weight: 400; }
+    .nav-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem; }
+    .nav-badge { background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); font: inherit; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; min-height: 36px; }
+    @media (max-width: 639px) { .nav-logo small { display: none; } }
+
+    .hero { position: relative; padding: 8.5rem 0 4.5rem; overflow: hidden; }
+    .hero-blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.3; pointer-events: none; }
+    .hero-blob.b1 { width: 520px; height: 520px; background: var(--accent); top: -200px; left: -180px; }
+    .hero-blob.b2 { width: 420px; height: 420px; background: var(--brand); bottom: -160px; right: -120px; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 340px; } }
+    .eyebrow { display: inline-block; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.68rem; font-weight: 700; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1.25rem; }
+    .hero h1 .accent { color: var(--accent); font-style: italic; }
+    .hero .sub { color: var(--text-muted); font-size: 1.1rem; max-width: 560px; margin-bottom: 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0.7rem 1.3rem; border-radius: 10px; font: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; border: 1px solid transparent; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s; }
+    .btn-primary { background: var(--accent); color: #102000; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px var(--accent); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--hairline); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+    .btn:focus-visible, .escolha-btn:focus-visible, .idx:focus-visible, .text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; color: var(--text-muted); font-size: 0.85rem; }
+    .hero-meta strong { color: var(--text); font-weight: 800; }
+    .hero-meta .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--text-faint); }
+    @media (max-width: 639px) { .hero-meta .sep { display: none; } }
+
+    .side-card { position: relative; background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem; overflow: hidden; }
+    .side-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--brand)); }
+    .side-card h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 700; }
+    .side-card ol { list-style: none; }
+    .idx { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 48px; padding: 0.55rem 0; background: none; border: none; border-bottom: 1px solid var(--hairline); color: var(--text); font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer; }
+    .side-card li:last-child .idx { border-bottom: none; }
+    .idx .n { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); font-weight: 800; font-size: 0.78rem; display: grid; place-items: center; }
+    .idx .t { flex: 1; line-height: 1.35; }
+    .idx .seta { color: var(--accent); font-weight: 800; }
+    .idx:hover .t { color: var(--accent); }
+
+    section { padding: 5rem 0; }
+    section.elevated { background: var(--bg-elevated); }
+    .passo-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+    .passo { background: var(--surface); border: 1px solid var(--hairline); border-top: 2px solid var(--accent); border-radius: 14px; padding: 1.5rem; }
+    .passo .conn-top { margin-bottom: 0.5rem; }
+    .passo .why { color: var(--text-muted); margin-bottom: 1rem; max-width: 760px; }
+    .section-header { max-width: 700px; margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.75rem; }
+    .section-header h2 .accent { color: var(--accent); font-style: italic; }
+    .section-header p { color: var(--text-muted); }
+    .section-header p + p { margin-top: 0.6rem; }
+
+    .escolha-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .escolha-grid { grid-template-columns: 1fr 1fr; } }
+    .escolha-btn { display: flex; flex-direction: column; gap: 0.5rem; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--hairline); border-top: 3px solid var(--accent); border-radius: 14px; padding: 1.5rem; cursor: pointer; transition: border-color 0.3s var(--ease), transform 0.3s var(--ease); }
+    .escolha-btn:hover { border-color: var(--accent-border); transform: translateY(-3px); }
+    .escolha-btn .tag { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+    .escolha-btn .titulo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .escolha-btn .desc { color: var(--text-muted); font-size: 0.95rem; }
+    .escolha-btn .ir { margin-top: 0.5rem; color: var(--accent); font-weight: 800; }
+
+    .steps-path { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .steps-path { grid-template-columns: repeat(3, 1fr); } }
+    .path-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 1.25rem; }
+    .path-card .n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: var(--accent); color: #102000; font-weight: 900; font-size: 0.85rem; margin-bottom: 0.6rem; }
+    .path-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .path-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+    .conn-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+    .conn { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem; transition: border-color 0.3s var(--ease); }
+    .conn:hover { border-color: var(--accent-border); }
+    .conn-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .conn-num { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+    .conn h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .level { font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid; }
+    .level.easy { color: var(--accent); border-color: var(--accent-border); background: var(--accent-dim); }
+    .level.hard { color: var(--warn); border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.08); }
+    .level.info { color: var(--text-muted); border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.03); }
+    .conn .what { color: var(--text); margin-bottom: 1rem; max-width: 760px; }
+    .conn ol.how { margin: 0 0 1rem 1.2rem; color: var(--text-muted); font-size: 0.92rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .conn ol.how strong { color: var(--text); }
+    .code { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-left: 2px solid var(--accent); border-radius: 6px; padding: 0.8rem 5.5rem 0.8rem 0.9rem; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 0.8rem; color: var(--code); word-break: break-all; white-space: pre-wrap; }
+    .code + .code { margin-top: 0.6rem; }
+    .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; min-height: 32px; background: var(--text-faint); color: var(--text); border: none; border-radius: 6px; padding: 0.3rem 0.75rem; font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .copy-btn.copied { background: var(--accent); color: #102000; }
+    .conn .link { display: inline-block; margin-top: 0.9rem; color: var(--accent); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+    .conn .link:hover { text-decoration: underline; }
+
+    .note { display: flex; gap: 0.75rem; align-items: flex-start; margin-top: 1.5rem; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1rem 1.15rem; }
+    .note.warn { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.35); }
+    .note svg { flex-shrink: 0; margin-top: 0.2rem; }
+    .note p { font-size: 0.9rem; }
+
+    .sub-escolha { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .grupo-titulo { font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 0.4rem; }
+    .grupo-sub { color: var(--text-muted); margin-bottom: 1.5rem; max-width: 700px; }
+    .proximo { display: flex; justify-content: center; margin-top: 3rem; }
+    .text-link { background: none; border: none; padding: 0; font: inherit; color: var(--accent); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+    footer { border-top: 1px solid var(--hairline); padding: 2rem 0 2.5rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; }
+    .footer-note { color: var(--text-muted); font-size: 0.82rem; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); }
+    @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="nav-logo">
+      <span class="nav-mark">BP</span>
+      Bruno Perobelli <small>· IA aplicada</small>
+    </a>
+    <button class="nav-badge" type="button" onclick="scrollToSection('escolha')">Conectores e plugins</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <div class="hero-blob b1" aria-hidden="true"></div>
+    <div class="hero-blob b2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Claude · Guia de configuração</span>
+          <h1>Deixe o seu Claude <span class="accent">muito mais poderoso</span></h1>
+          <p class="sub">Comece pelos 3 passos que todo mundo precisa fazer. Depois escolha o que instalar: conectores, pra ligar o Claude às suas ferramentas, ou plugins, pra ensinar coisas novas pra ele.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" onclick="scrollToSection('passos')">Começar pelos 3 passos <span aria-hidden="true">↓</span></button>
+            <button class="btn btn-ghost" type="button" onclick="scrollToSection('escolha')">Ir pros conectores e plugins</button>
+          </div>
+          <div class="hero-meta">
+            <span><strong>3</strong> passos</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span><strong>5</strong> conectores</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span><strong>9</strong> plugins gratuitos</span>
+          </div>
+        </div>
+
+        <aside class="side-card" aria-label="O que tem nesta página">
+          <h2>O que tem nesta página</h2>
+          <ol>
+            <li><button class="idx" type="button" onclick="scrollToSection('passos')"><span class="n">1</span><span class="t">3 passos pra configurar o Claude</span><span class="seta" aria-hidden="true">↓</span></button></li>
+            <li><button class="idx" type="button" onclick="scrollToSection('antes')"><span class="n">2</span><span class="t">5 conectores</span><span class="seta" aria-hidden="true">↓</span></button></li>
+            <li><button class="idx" type="button" onclick="scrollToSection('plugins-todos')"><span class="n">3</span><span class="t">3 plugins pra todo mundo</span><span class="seta" aria-hidden="true">↓</span></button></li>
+            <li><button class="idx" type="button" onclick="scrollToSection('plugins-dev')"><span class="n">4</span><span class="t">6 plugins pra quem programa</span><span class="seta" aria-hidden="true">↓</span></button></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section id="passos" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Parte 1 · Comece por aqui</span>
+        <h2>3 passos assim que você <span class="accent">abrir o Claude</span></h2>
+        <p>Vale pra todo mundo e leva uns 5 minutos. Os nomes dos menus podem aparecer em inglês dependendo do idioma do seu Claude.</p>
+      </div>
+      <ol class="passo-list">
+        <li class="passo fade-in">
+          <div class="conn-top"><span class="conn-num">Passo 1</span><h3>Conecte os seus aplicativos</h3></div>
+          <p class="why">É isso que faz o Claude parar de só conversar e começar a fazer as coisas por você: ler seus e-mails, ver sua agenda, achar arquivos no seu Drive.</p>
+          <ol class="how">
+            <li>Na barra do lado esquerdo, clique em <strong>Personalizar</strong> (Customize).</li>
+            <li>Clique em <strong>Conectores</strong> (Connectors). Aparece o catálogo com os apps mais usados.</li>
+            <li>Escolha os que você usa todo dia, como <strong>Gmail</strong>, <strong>Google Agenda</strong> e <strong>Google Drive</strong>, e clique em <strong>Conectar</strong>.</li>
+            <li>Entre com a sua conta e autorize o acesso. Repita para cada app.</li>
+            <li>Teste no chat com o pedido abaixo.</li>
+          </ol>
+          <div class="code">Resuma os meus e-mails não lidos de hoje e me diga quais precisam de resposta. Depois me mostre o que tenho na agenda amanhã.</div>
+        </li>
+        <li class="passo fade-in">
+          <div class="conn-top"><span class="conn-num">Passo 2</span><h3>Ative as skills</h3></div>
+          <p class="why">Skill é um manual que ensina o Claude a fazer as coisas do seu jeito: escrever, fazer marketing, montar currículo, criar planilha. Ele usa sozinho quando o pedido combina.</p>
+          <ol class="how">
+            <li>No mesmo menu <strong>Personalizar</strong>, clique em <strong>Skills</strong>.</li>
+            <li>Ative as skills prontas que fazem sentido para você, como as de criar documentos, planilhas e apresentações.</li>
+            <li>Quer uma skill sua? Em qualquer chat, digite <strong>/skill-creator</strong> e descreva como você quer que ele faça uma tarefa.</li>
+          </ol>
+          <div class="code">/skill-creator Crie uma skill para escrever meus e-mails de trabalho: frases curtas, tom direto e simpático, sempre terminando com um próximo passo claro.</div>
+          <p class="why" style="margin:1rem 0 0">Quer skills gratuitas feitas por outras pessoas? Elas estão nos <button type="button" class="text-link" onclick="scrollToSection('plugins')">plugins, mais abaixo</button>.</p>
+        </li>
+        <li class="passo fade-in">
+          <div class="conn-top"><span class="conn-num">Passo 3</span><h3>Proteja os seus dados</h3></div>
+          <p class="why">Existe uma opção que deixa a Anthropic usar as suas conversas para treinar a IA. Se você não quer isso, desligue.</p>
+          <ol class="how">
+            <li>Clique no seu nome, no canto inferior esquerdo, e depois em <strong>Configurações</strong> (Settings).</li>
+            <li>Abra <strong>Privacidade</strong> (Privacy).</li>
+            <li>Desligue <strong>Ajudar a melhorar o Claude</strong> (Help improve Claude). Confira mesmo se você acha que já desligou.</li>
+          </ol>
+          <div class="note" style="margin-top:0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <p>Desligar não muda nada no funcionamento do Claude. Só impede que as suas conversas novas sejam usadas para treinar os próximos modelos.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="escolha">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Próximo passo · Você escolhe</span>
+        <h2>E agora, o que você quer <span class="accent">instalar</span>?</h2>
+        <p>Com os 3 passos feitos, o Claude já está pronto. Daqui pra frente você escolhe por onde seguir, e dá pra fazer os dois.</p>
+      </div>
+      <div class="escolha-grid">
+        <button class="escolha-btn fade-in" type="button" onclick="scrollToSection('antes')">
+          <span class="tag">5 conectores</span>
+          <span class="titulo">Ligar o Claude às suas ferramentas</span>
+          <span class="desc">Pra ele pesquisar na internet inteira, copiar sites, mexer no seu navegador e nos aplicativos que você usa.</span>
+          <span class="ir">Ver os conectores <span aria-hidden="true">↓</span></span>
+        </button>
+        <button class="escolha-btn fade-in" type="button" onclick="scrollToSection('plugins')">
+          <span class="tag">9 plugins gratuitos</span>
+          <span class="titulo">Ensinar coisas novas pro Claude</span>
+          <span class="desc">Textos com cara de gente, leitura de PowerPoint e Excel e, pra quem programa, um time de engenharia inteiro.</span>
+          <span class="ir">Ver os plugins <span aria-hidden="true">↓</span></span>
+        </button>
+      </div>
+      <div class="note fade-in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p><strong>Na dúvida?</strong> Conector liga o Claude a outro aplicativo, como o Gmail ou o seu navegador. Plugin ensina o Claude a fazer uma tarefa nova, como reescrever um texto ou ler uma planilha.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="antes" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Parte 2 · Conectores · Antes de começar</span>
+        <h2>Como adicionar um conector <span class="accent">no Claude</span></h2>
+        <p>Conector, pra quem nunca ouviu, é o que liga o Claude a outra ferramenta pra ele trabalhar lá dentro por você. Os conectores marcados como Fácil seguem sempre este caminho. Leva menos de um minuto.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>Abra os conectores</h3>
+          <p>No Claude, clique em <strong>Personalizar</strong> (Customize) na barra lateral e depois em <strong>Conectores</strong> (Connectors).</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Adicione um personalizado</h3>
+          <p>Clique no <strong>+</strong> e em <strong>Adicionar conector personalizado</strong> (Add custom connector). Dê um nome e cole o link do conector.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>Conecte sua conta</h3>
+          <p>Clique em <strong>Conectar</strong> e entre com a sua conta da ferramenta no navegador. Pronto: é só pedir no chat.</p>
+        </div>
+      </div>
+      <div class="note fade-in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p><strong>Plano:</strong> conectores personalizados funcionam nos planos pagos do Claude (Pro, Max, Team e Enterprise). No plano gratuito dá para ter só um por vez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="conectores">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Os 5 conectores</span>
+        <h2>O que cada um faz e <span class="accent">como instalar</span></h2>
+        <p>Na ordem do vídeo. Os marcados como Avançado precisam do Claude no computador; o passo a passo deles está mais abaixo.</p>
+      </div>
+
+      <ol class="conn-list">
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">1</span><h3>Perplexity</h3><span class="level hard">Avançado</span></div>
+          <p class="what">Dá ao Claude um motor de pesquisa muito forte. Você pede uma pesquisa profunda sobre qualquer assunto e ele traz informação atualizada da internet inteira.</p>
+          <ol class="how">
+            <li>Crie uma <strong>chave de API</strong> na sua conta do Perplexity (o uso da API é pago à parte).</li>
+            <li>Instale pelo arquivo de configuração do Claude no computador. Veja o <strong>passo a passo avançado</strong> abaixo.</li>
+          </ol>
+          <a class="link" href="https://www.perplexity.ai/account/api" target="_blank" rel="noopener">Criar chave de API no Perplexity ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">2</span><h3>Firecrawl</h3><span class="level easy">Fácil</span></div>
+          <p class="what">Deixa o Claude enxergar a internet. Ele copia qualquer site, puxa as cores e as imagens de uma marca e pesquisa o seu concorrente na hora.</p>
+          <ol class="how">
+            <li>Siga o caminho de <strong>Antes de começar</strong> e dê o nome <strong>Firecrawl</strong>.</li>
+            <li>Cole o link abaixo e entre com a sua conta do Firecrawl (dá para criar na hora).</li>
+          </ol>
+          <div class="code">https://mcp.firecrawl.dev/v2/mcp-oauth</div>
+          <a class="link" href="https://docs.firecrawl.dev/developer-guides/mcp-setup-guides/claude-ai" target="_blank" rel="noopener">Guia oficial do Firecrawl ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">3</span><h3>PostHog</h3><span class="level easy">Fácil</span></div>
+          <p class="what">Vira o seu detetive particular: mostra onde o seu site tem erro e em que ponto você está perdendo cliente. Serve para quem já usa o PostHog no site ou no produto.</p>
+          <ol class="how">
+            <li>Em <strong>Conectores</strong>, procure <strong>PostHog</strong> no catálogo do Claude e clique em <strong>Conectar</strong>.</li>
+            <li>Se não aparecer, adicione como conector personalizado com o link abaixo e entre com a sua conta do PostHog.</li>
+          </ol>
+          <div class="code">https://mcp.posthog.com/mcp</div>
+          <a class="link" href="https://posthog.com/docs/model-context-protocol/claude-desktop" target="_blank" rel="noopener">Guia oficial do PostHog ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">4</span><h3>Playwright</h3><span class="level hard">Avançado</span></div>
+          <p class="what">Dá mãos ao Claude. Ele controla o seu navegador, preenche formulários, testa sites e usa até ferramentas que não têm conexão com IA.</p>
+          <ol class="how">
+            <li>Funciona no <strong>Claude do computador</strong> (Claude Desktop), com o Node.js instalado.</li>
+            <li>Veja o <strong>passo a passo avançado</strong> abaixo.</li>
+          </ol>
+          <a class="link" href="https://playwright.dev/mcp/clients/claude-desktop" target="_blank" rel="noopener">Guia oficial do Playwright ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">5</span><h3>Composio</h3><span class="level easy">Fácil</span></div>
+          <p class="what">Em vez de instalar app por app, conecta o Claude em todos os aplicativos que você usa de uma vez só.</p>
+          <ol class="how">
+            <li>Siga o caminho de <strong>Antes de começar</strong> e dê o nome <strong>Composio</strong>.</li>
+            <li>Cole o link abaixo e clique em <strong>Conectar</strong>. Na primeira vez que você pedir algo de um app, o Claude manda um link para você entrar naquele app.</li>
+          </ol>
+          <div class="code">https://connect.composio.dev/mcp</div>
+          <a class="link" href="https://composio.dev/claude" target="_blank" rel="noopener">Guia oficial da Composio ↗</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="avancado" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Passo a passo avançado</span>
+        <h2>Perplexity e Playwright <span class="accent">no Claude do computador</span></h2>
+        <p>Esses dois rodam no seu computador, então a instalação é por um arquivo de configuração. Dá para colocar os dois de uma vez.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>Instale o Node.js</h3>
+          <p>Baixe a versão LTS em <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> e instale como qualquer programa. É gratuito.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Abra a configuração</h3>
+          <p>No Claude do computador, vá em <strong>Configurações</strong>, depois <strong>Desenvolvedor</strong> e clique em <strong>Editar configuração</strong>. Abre o arquivo <strong>claude_desktop_config.json</strong>.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>Cole, salve e reinicie</h3>
+          <p>Cole o texto abaixo, troque <strong>SUA_CHAVE_PERPLEXITY</strong> pela sua chave, salve o arquivo e feche e abra o Claude de novo.</p>
+        </div>
+      </div>
+      <div class="code fade-in" style="margin-top:1.5rem">{
+  "mcpServers": {
+    "perplexity": {
+      "command": "npx",
+      "args": ["-y", "@perplexity-ai/mcp-server"],
+      "env": { "PERPLEXITY_API_KEY": "SUA_CHAVE_PERPLEXITY" }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}</div>
+      <div class="note warn fade-in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p><strong>Atenção:</strong> se o arquivo já tiver outros conectores, não apague nada. Coloque só as linhas de "perplexity" e "playwright" dentro do "mcpServers" que já existe. Quer só um dos dois? Apague o bloco do outro.</p>
+      </div>
+      <div class="proximo">
+        <button class="btn btn-ghost" type="button" onclick="scrollToSection('plugins')">Agora, os plugins <span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="plugins">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Parte 3 · Plugins</span>
+        <h2>Plugins que ensinam coisas novas <span class="accent">pro Claude</span></h2>
+        <p>Plugin, pra quem nunca ouviu, é um recurso extra que você instala pro Claude aprender a fazer uma coisa nova. Todos aqui são gratuitos, e eu separei em dois grupos:</p>
+        <div class="sub-escolha">
+          <button class="btn btn-ghost" type="button" onclick="scrollToSection('plugins-todos')">3 plugins pra todo mundo <span aria-hidden="true">↓</span></button>
+          <button class="btn btn-ghost" type="button" onclick="scrollToSection('plugins-dev')">6 plugins pra quem programa <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+
+      <h3 class="grupo-titulo fade-in" id="plugins-todos">3 plugins pra todo mundo</h3>
+      <p class="grupo-sub fade-in">O Humanizer funciona até no Claude do site e do app. Os marcados como Avançado rodam no Claude Code, o Claude que trabalha direto no seu computador.</p>
+
+      <ol class="conn-list">
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">1</span><h3>Humanizer</h3><span class="level easy">Fácil</span></div>
+          <p class="what">Reescreve o texto que a IA escreveu pra ele soar como uma pessoa, sem mudar o que você quis dizer. Serve pra e-mail, post e mensagem pra cliente. Se você colar 2 ou 3 parágrafos escritos por você, ele copia o seu jeito de escrever.</p>
+          <ol class="how">
+            <li>Digite <strong>/humanizer</strong> e cole o seu texto logo embaixo.</li>
+            <li>A instalação está logo depois dos 3 plugins.</li>
+          </ol>
+          <div class="code">/humanizer
+[cole aqui o seu texto]</div>
+          <a class="link" href="https://github.com/blader/humanizer" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">2</span><h3>Find Skills</h3><span class="level hard">Avançado</span></div>
+          <p class="what">É o plugin que acha os outros plugins pra você. É da Vercel. Você diz o que precisa e ele procura no skills.sh, o catálogo aberto de skills, e te mostra as mais instaladas pra aquela tarefa. Gostou de uma? É só pedir pro Claude instalar.</p>
+          <ol class="how">
+            <li>Digite <strong>/find-skills</strong> e o que você precisa.</li>
+          </ol>
+          <div class="code">/find-skills preciso de uma skill pra me ajudar com marketing de conteúdo</div>
+          <a class="link" href="https://skills.sh" target="_blank" rel="noopener">Catálogo de skills ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">3</span><h3>anydoc</h3><span class="level hard">Avançado</span></div>
+          <p class="what">Transforma Word, PowerPoint, Excel e PDF em texto limpo que o Claude lê sem se perder. É da Firecrawl, e a conversão acontece no seu computador.</p>
+          <ol class="how">
+            <li>Depois de instalado, o Claude usa sozinho quando você manda um desses arquivos.</li>
+            <li>Se quiser, peça direto:</li>
+          </ol>
+          <div class="code">Converte o arquivo [nome do arquivo] com o anydoc e me faz um resumo dos pontos principais.</div>
+          <a class="link" href="https://github.com/firecrawl/anydoc" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="instalar" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Instalação dos 3 · Claude Code</span>
+        <h2>Instale os três <span class="accent">de uma vez</span></h2>
+        <p>No Claude Code, cada plugin instala com uma linha. Você só faz isso uma vez.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>Instale o Node.js</h3>
+          <p>Baixe a versão LTS em <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> e instale como qualquer programa. É gratuito. Precisa ser a versão 22.20 ou mais nova.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Cole as três linhas</h3>
+          <p>Abra o <strong>Terminal</strong> (Mac) ou o <strong>Prompt de Comando</strong> (Windows), cole uma linha de cada vez e aperte Enter. Se ele perguntar alguma coisa, aperte Enter pra aceitar.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>Teste no Claude Code</h3>
+          <p>Abra uma conversa nova e digite uma barra. O <strong>/humanizer</strong> e o <strong>/find-skills</strong> aparecem na lista. O anydoc o Claude chama sozinho quando precisa ler um documento.</p>
+        </div>
+      </div>
+      <div class="fade-in" style="margin-top:1.5rem">
+        <div class="code">npx skills add blader/humanizer --global --agent claude-code</div>
+        <div class="code">npx skills add vercel-labs/skills --skill find-skills --global --agent claude-code</div>
+        <div class="code">npx skills add firecrawl/anydoc --global --agent claude-code</div>
+      </div>
+      <div class="note warn fade-in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p><strong>Deu erro no npx?</strong> Feche e abra o Terminal de novo depois de instalar o Node.js e tente outra vez.</p>
+      </div>
+
+      <div class="section-header fade-in" style="margin:3.5rem 0 1.5rem">
+        <h3 class="grupo-titulo">Usa o Claude no site ou no app?</h3>
+        <p>O Humanizer funciona lá também. Você envia ele como skill, e leva um minuto.</p>
+      </div>
+      <div class="steps-path">
+        <div class="path-card fade-in">
+          <span class="n">1</span>
+          <h3>Baixe o ZIP</h3>
+          <p>Entre em <a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">github.com/blader/humanizer</a>, clique no botão verde <strong>Code</strong> e depois em <strong>Download ZIP</strong>.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">2</span>
+          <h3>Envie no Claude</h3>
+          <p>Clique em <strong>Personalizar</strong> (Customize) e depois em <strong>Skills</strong>. Clique no <strong>+</strong> e envie o arquivo ZIP que você baixou.</p>
+        </div>
+        <div class="path-card fade-in">
+          <span class="n">3</span>
+          <h3>Use em qualquer conversa</h3>
+          <p>Digite <strong>/humanizer</strong>, cole o seu texto e pronto. O Find Skills e o anydoc precisam rodar comandos no seu computador, por isso ficam no Claude Code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plugins-dev">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Parte 3 · Plugins pra quem programa</span>
+        <h2>6 plugins que transformam o Claude Code <span class="accent">num time de engenharia</span></h2>
+        <p>Claude Code, pra quem nunca ouviu, é o Claude que programa direto no seu computador: ele escreve o código, testa e corrige sozinho. Esses 6 plugins rodam lá dentro.</p>
+        <p>As linhas que começam com barra você digita no chat do Claude Code, uma de cada vez. Se um plugin não aparecer depois, feche e abra o Claude Code de novo.</p>
+      </div>
+
+      <ol class="conn-list">
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">1</span><h3>Superpowers</h3></div>
+          <p class="what">Faz o Claude planejar antes de programar. Sem ele, o Claude entra direto no código. Com ele, primeiro entende o que você quer, monta um plano, divide o trabalho em partes e só então executa.</p>
+          <div class="code">/plugin install superpowers@claude-plugins-official</div>
+          <a class="link" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">2</span><h3>Frontend Design</h3><span class="level info">Da Anthropic</span></div>
+          <p class="what">Tira a cara genérica de site feito por IA. Ele faz o Claude caprichar nas fontes, nas cores e no layout, pra tela parecer produto de verdade.</p>
+          <div class="code">/plugin install frontend-design@claude-plugins-official</div>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">3</span><h3>Code Review</h3><span class="level info">Da Anthropic</span></div>
+          <p class="what">Revisa o seu código com vários agentes ao mesmo tempo, cada um olhando de um ângulo: bugs, regras do projeto e histórico de mudanças. Ele só aponta o que tem boa chance de ser problema de verdade.</p>
+          <ol class="how">
+            <li>Instale com a primeira linha e depois peça a revisão com <strong>/code-review</strong>.</li>
+          </ol>
+          <div class="code">/plugin install code-review@claude-plugins-official</div>
+          <div class="code">/code-review</div>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">4</span><h3>Security Guidance</h3><span class="level info">Da Anthropic</span></div>
+          <p class="what">Fica de olho na segurança enquanto o Claude programa. Ele avisa quando o código abre uma brecha que um invasor poderia usar e revisa as mudanças antes de você terminar.</p>
+          <div class="code">/plugin install security-guidance@claude-plugins-official</div>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">5</span><h3>Claude-Mem</h3></div>
+          <p class="what">Dá memória pro Claude Code. A sessão nova já começa sabendo o que a anterior aprendeu sobre o seu projeto, e tudo fica salvo no seu computador.</p>
+          <ol class="how">
+            <li>Digite as duas linhas, uma de cada vez, e depois feche e abra o Claude Code.</li>
+            <li>Se ele oferecer um teste grátis que pede cartão, você pode recusar e usar o seu próprio plano do Claude.</li>
+          </ol>
+          <div class="code">/plugin marketplace add thedotmack/claude-mem</div>
+          <div class="code">/plugin install claude-mem</div>
+          <a class="link" href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        </li>
+
+        <li class="conn fade-in">
+          <div class="conn-top"><span class="conn-num">6</span><h3>Gstack</h3><span class="level hard">Terminal</span></div>
+          <p class="what">Criado pelo Garry Tan, CEO da Y Combinator. Coloca um time inteiro dentro do Claude Code: um agente de CEO que pergunta se vale a pena construir, um de engenharia que pensa em como construir, um de testes e um de lançamento.</p>
+          <ol class="how">
+            <li>Esse você cola no <strong>Terminal</strong>, e precisa do <strong>Git</strong> e do <strong>Bun</strong> instalados.</li>
+            <li>Depois use <strong>/plan-ceo-review</strong> pra validar a ideia, <strong>/plan-eng-review</strong> pra planejar, <strong>/qa</strong> pra testar e <strong>/gstack-ship</strong> pra lançar.</li>
+          </ol>
+          <div class="code">git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup</div>
+          <a class="link" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">Projeto no GitHub ↗</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="footer-logo">
+      <span class="nav-mark" style="width:24px;height:24px;font-size:0.6rem;">BP</span>
+      Bruno Perobelli
+    </a>
+    <div class="footer-note">Guia gratuito · Links e instruções das documentações oficiais de cada ferramenta</div>
+  </div>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.code').forEach(function (box) {
+    const text = box.textContent.trim();
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.type = 'button';
+    btn.textContent = 'Copiar';
+    btn.setAttribute('aria-label', 'Copiar texto');
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+      });
+    });
+    box.appendChild(btn);
+  });
+
+  window.addEventListener('load', function () {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero .eyebrow', { opacity:0, x:-16, duration:0.7, ease:'power3.out', delay:0.05 });
+      gsap.from('.hero h1',       { opacity:0, y:30,  duration:1,   ease:'power3.out', delay:0.15 });
+      gsap.from('.hero .sub',     { opacity:0, y:20,  duration:0.9, ease:'power3.out', delay:0.35 });
+      gsap.from('.hero-cta',      { opacity:0, y:16,  duration:0.8, ease:'power3.out', delay:0.5 });
+      gsap.from('.hero-meta',     { opacity:0, y:14,  duration:0.8, ease:'power3.out', delay:0.65 });
+      gsap.utils.toArray('.fade-in').forEach(function (el) {
+        gsap.to(el, { opacity:1, y:0, duration:0.75, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
+      });
+    } else {
+      document.querySelectorAll('.fade-in').forEach(function (el) { el.style.opacity = 1; el.style.transform = 'none'; });
+    }
+  });
+</script>
+
+</body>
+</html>

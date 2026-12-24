@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090023">
+  <title>Claude Code Sem Parar no Limite · Bruno Perobelli</title>
+  <meta name="description" content="Como instalar o FreeLLMAPI e ligar no Claude Code: o plano grátis de 87 provedores de IA num endereço só, uns 10 bilhões de tokens por mês e troca automática de modelo quando um bate o limite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root {
+      --accent: #34D399;
+      --accent-dim: rgba(52,211,153,0.10);
+      --accent-border: rgba(52,211,153,0.35);
+      --bg: #090023;
+      --bg-elevated: #0e0030;
+      --surface: #130040;
+      --text: #f0eaff;
+      --text-muted: #8b7faa;
+      --text-faint: #3d3560;
+      --brand: #8A45FB;
+      --hairline: rgba(255,255,255,0.07);
+      --ease: cubic-bezier(0.22,1,0.36,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Figtree', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 1rem; }
+    .skip-link { position: absolute; top: -100%; left: 1rem; background: var(--accent); color: #062b1c; padding: 0.5rem 1rem; font-weight: 700; border-radius: 0 0 8px 8px; text-decoration: none; z-index: 9999; }
+    .skip-link:focus { top: 0; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 2rem); }
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(9,0,35,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hairline); padding: 0.875rem 0; }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.95rem; }
+    .nav-logo small { color: var(--text-muted); font-weight: 400; }
+    .nav-mark { width: 32px; height: 32px; background: var(--brand); color: #fff; font-weight: 800; font-size: 0.8rem; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0; }
+    .nav-badge { font: inherit; font-size: 0.75rem; font-weight: 700; background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); padding: 0.45rem 0.85rem; border-radius: 999px; white-space: nowrap; cursor: pointer; min-height: 36px; }
+    @media (max-width: 639px) { .nav-logo small { display: none; } }
+    .eyebrow { display: inline-block; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem; }
+    .hero { position: relative; overflow: hidden; padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3rem, 7vw, 5rem); }
+    .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.22; pointer-events: none; }
+    .blob.b1 { width: 560px; height: 560px; background: var(--accent); top: -220px; left: -160px; }
+    .blob.b2 { width: 420px; height: 420px; background: var(--brand); bottom: -140px; right: -120px; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 320px; gap: 3.5rem; } }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1.25rem; }
+    .hero h1 .accent { color: var(--accent); font-style: italic; }
+    .hero .sub { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--text-muted); max-width: 560px; margin-bottom: 2rem; }
+    .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .btn { font: inherit; font-weight: 700; font-size: 0.95rem; min-height: 48px; padding: 0.75rem 1.4rem; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s; }
+    .btn-primary { background: var(--accent); color: #062b1c; border: none; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(52,211,153,0.35); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--hairline); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+    .arr { width: 16px; height: 16px; }
+    .hero-meta { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+    .hero-meta .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--text-faint); }
+    @media (max-width: 639px) { .hero-meta .sep { display: none; } }
+    .side-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem; position: relative; overflow: hidden; }
+    .side-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--brand)); }
+    .side-card-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+    .side-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .side-card li { display: flex; gap: 0.625rem; font-size: 0.875rem; color: var(--text-muted); line-height: 1.45; }
+    .side-card li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 0.45rem; }
+    section { padding: clamp(3rem, 7vw, 5rem) 0; }
+    section.elevated { background: var(--bg-elevated); }
+    #o-que-e, #passo-a-passo, #cuidados { scroll-margin-top: 72px; }
+    .section-header { max-width: 680px; margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 0.85rem; }
+    .section-header .lead { color: var(--text-muted); }
+    .stats { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+    .stat { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 1.4rem; transition: border-color 0.3s var(--ease), transform 0.3s var(--ease); }
+    .stat:hover { border-color: var(--accent-border); transform: translateY(-3px); }
+    .stat .valor { font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.5rem; }
+    .stat p { font-size: 0.9rem; color: var(--text-muted); }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
+    @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 1.25rem; transition: border-color 0.3s var(--ease), transform 0.3s var(--ease); }
+    .card:hover { border-color: var(--accent-border); transform: translateY(-3px); }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.88rem; color: var(--text-muted); }
+    .steps { display: flex; flex-direction: column; gap: 1rem; }
+    .step { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem; transition: border-color 0.3s var(--ease); }
+    .step:hover { border-color: var(--accent-border); }
+    .step-head { display: flex; gap: 1rem; align-items: flex-start; }
+    .step-head > div { min-width: 0; }
+    .step-num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); font-weight: 800; display: grid; place-items: center; }
+    .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.3; }
+    .step p { font-size: 0.92rem; color: var(--text-muted); }
+    .step p + p { margin-top: 0.5rem; }
+    .step strong { color: var(--text); }
+    .step a { color: var(--accent); }
+    .code { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-left: 2px solid var(--accent); border-radius: 6px; padding: 2.7rem 1rem 0.9rem 1rem; margin-top: 0.9rem; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 0.78rem; color: #A7F3D0; white-space: pre; overflow-x: auto; }
+    .prompt { position: relative; background: rgba(0,0,20,0.6); border: 1px solid var(--hairline); border-radius: 8px; padding: 0.9rem 5.5rem 0.9rem 1rem; margin-top: 0.9rem; font-size: 0.9rem; color: var(--text); font-style: italic; overflow-wrap: anywhere; }
+    .copy-btn { position: absolute; top: 0.5rem; right: 0.5rem; min-height: 32px; background: var(--text-faint); border: none; border-radius: 6px; color: var(--text); cursor: pointer; font-family: 'Figtree', sans-serif; font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.7rem; font-style: normal; }
+    .copy-btn:hover { background: var(--accent); color: #062b1c; }
+    .copy-btn.copied { background: #10B981; color: #fff; }
+    .note { display: flex; gap: 0.75rem; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1rem 1.2rem; margin-top: 1.5rem; }
+    .note svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent); margin-top: 0.15rem; }
+    .note p { font-size: 0.9rem; color: var(--text-muted); }
+    .note strong { color: var(--text); }
+    .note code, .step code.inline { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8rem; color: #A7F3D0; overflow-wrap: anywhere; }
+    .cuidados { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .cuidados li { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 1rem 1.2rem; font-size: 0.92rem; color: var(--text-muted); }
+    .cuidados strong { color: var(--text); }
+    .fade-in { opacity: 0; transform: translateY(24px); }
+    footer { background: var(--bg-elevated); border-top: 1px solid var(--hairline); padding: 2rem 0; text-align: center; }
+    .footer-logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-muted); font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .footer-note { font-size: 0.78rem; color: var(--text-muted); }
+    .footer-note a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="nav-logo">
+      <span class="nav-mark">BP</span>
+      Bruno Perobelli <small>· IA aplicada</small>
+    </a>
+    <button class="nav-badge" type="button" onclick="scrollToSection('passo-a-passo')">Como instalar</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Claude Code · Grátis</span>
+          <h1>Bateu o limite do Claude Code? <span class="accent">Continue com 10 bilhões de tokens grátis</span></h1>
+          <p class="sub">O FreeLLMAPI é um projeto aberto no GitHub que junta o plano grátis de 87 provedores de IA num endereço só e liga no seu Claude Code. Quando um modelo bate o limite, ele passa sozinho pro próximo.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" onclick="scrollToSection('passo-a-passo')">
+              Ver como instalar
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="btn btn-ghost" type="button" onclick="scrollToSection('o-que-e')">O que ele junta</button>
+          </div>
+          <div class="hero-meta">
+            <span>Gratuito</span><span class="sep" aria-hidden="true"></span>
+            <span>87 provedores</span><span class="sep" aria-hidden="true"></span>
+            <span>1.313 modelos</span>
+          </div>
+        </div>
+        <aside class="side-card">
+          <p class="side-card-title">O que você vai encontrar aqui</p>
+          <ul>
+            <li>O que o FreeLLMAPI junta e como ele troca de modelo</li>
+            <li>Como instalar e ligar no Claude Code em 5 passos</li>
+            <li>Como ligar o bilhete que passa o contexto pro próximo modelo</li>
+            <li>Os cuidados antes de usar</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section id="o-que-e" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">O projeto</span>
+        <h2>Um posto de tokens grátis</h2>
+        <p class="lead">Token é o pedacinho de texto que a IA lê e escreve, e é isso que os planos contam. Cada provedor dá uma cota grátis por mês. O FreeLLMAPI soma essas cotas e entrega tudo por um endereço só, que o Claude Code entende.</p>
+      </div>
+      <div class="stats">
+        <div class="stat fade-in">
+          <div class="valor">10 bilhões</div>
+          <p>de tokens por mês, somando o plano grátis de todos os provedores (o projeto fala em uns 10,1 bilhões).</p>
+        </div>
+        <div class="stat fade-in">
+          <div class="valor">87</div>
+          <p>provedores de IA, como Google, Groq, Cerebras, Mistral, OpenRouter, Cloudflare, Cohere, NVIDIA e Hugging Face.</p>
+        </div>
+        <div class="stat fade-in">
+          <div class="valor">1.313</div>
+          <p>modelos grátis pra ele escolher, de 736 famílias de modelos.</p>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card fade-in">
+          <h3>Troca sozinho no limite</h3>
+          <p>Quando um modelo devolve erro de limite, ele tenta o próximo da fila na hora, e espera um tempo antes de voltar àquele.</p>
+        </div>
+        <div class="card fade-in">
+          <h3>Bilhete de passagem</h3>
+          <p>Se você ligar essa opção, o modelo novo recebe uma nota curta dizendo que está continuando uma tarefa que outro começou.</p>
+        </div>
+        <div class="card fade-in">
+          <h3>Uma chave só</h3>
+          <p>As chaves dos provedores ficam guardadas criptografadas no seu computador. O Claude Code usa uma chave única do FreeLLMAPI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="passo-a-passo">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Passo a passo</span>
+        <h2>Instale e ligue no Claude Code</h2>
+        <p class="lead">Do jeito que o próprio projeto ensina. No Mac e no Linux, os comandos vão no Terminal.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade-in">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Instale o Docker</h3>
+              <p>O FreeLLMAPI roda dentro do Docker. Baixe o <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Docker Desktop</a>, instale e deixe aberto.</p>
+            </div>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Instale o FreeLLMAPI com uma linha</h3>
+              <p>O instalador cria a pasta <strong>~/freellmapi</strong>, gera a chave de criptografia e liga o servidor.</p>
+              <div class="code">curl -fsSL https://freellmapi.co/install.sh | bash</div>
+              <p>No Windows, o jeito mais fácil é o app da <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F" target="_blank" rel="noopener">Microsoft Store</a>. Aí o endereço é <strong>http://127.0.0.1:31415</strong> no lugar do localhost:3001 dos próximos passos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Cadastre as chaves grátis e pegue a sua chave única</h3>
+              <p>Abra <strong>http://localhost:3001</strong>, crie a sua conta (ela fica só no seu computador) e, na página <strong>Keys</strong>, cole a chave grátis de cada provedor que você quiser usar. A chave de cada um você pega no site do provedor.</p>
+              <p>Na mesma página <strong>Keys</strong>, copie a sua chave única do FreeLLMAPI. É ela que vai no Claude Code.</p>
+            </div>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-head">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Ligue no Claude Code com um comando</h3>
+              <p>Troque <strong>&lt;sua-chave&gt;</strong> pela chave única do passo 3.</p>
+              <div class="code">npx freellmapi setup-claude \
+  --url http://localhost:3001 \
+  --api-key &lt;sua-chave&gt;</div>
+              <p>Quer ver o que ele vai mudar antes? Coloque <strong>--dry-run</strong> no fim. Ele junta com a sua configuração e guarda uma cópia do que já existia.</p>
+            </div>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-head">
+            <span class="step-num">5</span>
+            <div>
+              <h3>Ligue o bilhete de passagem</h3>
+              <p>Abra o arquivo <strong>~/freellmapi/.env</strong> e acrescente esta linha:</p>
+              <div class="code">FREELLMAPI_CONTEXT_HANDOFF=on_model_switch</div>
+              <p>Depois rode o instalador do passo 2 de novo. Ele guarda o seu .env e reinicia o servidor com a opção ligada.</p>
+            </div>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-head">
+            <span class="step-num">★</span>
+            <div>
+              <h3>Teste</h3>
+              <p>Abra o Claude Code numa pasta de projeto e peça algo de verdade, por exemplo:</p>
+              <div class="prompt">Continue de onde paramos e termine de refatorar os 2 arquivos que faltam.</div>
+              <p>No painel em localhost:3001 você vê qual modelo respondeu cada pedido.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuidados" class="elevated">
+    <div class="wrap">
+      <div class="section-header fade-in">
+        <span class="eyebrow">Antes de usar</span>
+        <h2>O que saber antes de ligar</h2>
+      </div>
+      <ul class="cuidados">
+        <li class="fade-in"><strong>Quem responde são os modelos grátis.</strong> Com o FreeLLMAPI ligado, o Claude Code passa a conversar com os modelos dos provedores que você cadastrou, e não com o Claude.</li>
+        <li class="fade-in"><strong>Os 10 bilhões são a soma de todos.</strong> Você chega perto desse número cadastrando a chave de cada provedor. Com 2 ou 3 chaves, a cota é bem menor.</li>
+        <li class="fade-in"><strong>É pra uso pessoal e testes.</strong> O próprio projeto avisa que não é pra colocar em produção. Se for usar num produto de verdade, troque por uma API paga.</li>
+        <li class="fade-in"><strong>As regras de cada provedor continuam valendo.</strong> Os termos que você aceitou ao criar a conta em cada um continuam valendo quando o pedido passa pelo FreeLLMAPI.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://bperobelli.com.br" class="footer-logo">
+      <span class="nav-mark" style="width:24px;height:24px;font-size:0.6rem;">BP</span>
+      Bruno Perobelli
+    </a>
+    <div class="footer-note">
+      Guia gratuito · <a href="https://github.com/tashfeenahmed/freellmapi" target="_blank" rel="noopener">Fonte: github.com/tashfeenahmed/freellmapi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.code, .prompt').forEach(box => {
+    const text = box.textContent.trim();
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copiar';
+    btn.setAttribute('aria-label', 'Copiar texto');
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+      });
+    });
+    box.appendChild(btn);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero h1',       { opacity:0, y:30,  duration:1,   ease:'power3.out', delay:0.15 });
+      gsap.from('.hero .sub',     { opacity:0, y:20,  duration:0.9, ease:'power3.out', delay:0.35 });
+      gsap.from('.hero-cta',      { opacity:0, y:16,  duration:0.8, ease:'power3.out', delay:0.5  });
+      gsap.from('.hero-meta',     { opacity:0, y:14,  duration:0.8, ease:'power3.out', delay:0.65 });
+      gsap.from('.hero .eyebrow', { opacity:0, x:-16, duration:0.7, ease:'power3.out', delay:0.05 });
+      gsap.utils.toArray('.fade-in').forEach(el => {
+        gsap.to(el, { opacity:1, y:0, duration:0.75, ease:'power3.out',
+          scrollTrigger:{ trigger:el, start:'top 90%', once:true } });
+      });
+    } else {
+      document.querySelectorAll('.fade-in').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+    }
+  });
+</script>
+
+</body>
+</html>

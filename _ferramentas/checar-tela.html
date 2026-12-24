@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><title>Checagem 2: tela de celular</title>
+<style>body{font:14px/1.4 system-ui;margin:16px;color:#1b1530}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}.ruim{background:#ffe1e1}.bom{background:#e6f7e6}iframe{position:fixed;right:8px;bottom:8px;width:375px;height:812px;border:1px solid #999;background:#fff;transform:scale(.4);transform-origin:bottom right}</style></head>
+<body>
+<h1>Checagem 2: cada página numa tela de celular (375 px)</h1>
+<p>Abra com o servidor local ligado na raiz do site: <code>/_ferramentas/checar-tela.html</code> confere todas as páginas de <code>padrao/guias.js</code>. Para conferir só algumas: <code>?paginas=slug-1,slug-2</code>. Esta pasta começa com _ e por isso não vai para o site.</p>
+<p id="estado">Conferindo…</p>
+<table id="t"><tr><th>página</th><th>resultado</th><th>problemas</th></tr></table>
+<script src="/padrao/guias.js"></script>
+<script>
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const existe = async u => { try { const r = await fetch(u, { method: 'HEAD', cache: 'no-store' }); return r.ok; } catch (e) { return false; } };
+async function conferir(slug) {
+  const f = document.createElement('iframe'); document.body.appendChild(f);
+  const erros = []; const p = [];
+  await new Promise(r => { f.onload = r; f.src = '/' + slug + '/?c=' + Date.now(); setTimeout(r, 8000); });
+  const w = f.contentWindow, d = f.contentDocument;
+  w.addEventListener('error', e => erros.push(e.message));
+  await espera(500);
+  if (d.fonts && d.fonts.ready) await Promise.race([d.fonts.ready, espera(2500)]);
+  await espera(200);
+  const tela = d.querySelector('#tela');
+  const r = { slug, larg: d.documentElement.scrollWidth, cartoes: d.querySelectorAll('.cmd').length, copiar: d.querySelectorAll('.cmd button.bt-1, .cmd .copiar').length, secoes: d.querySelectorAll('.sec').length, veja: d.querySelectorAll('.outros a').length };
+  if (!tela || !tela.children.length) p.push('tela vazia (o motor não montou a página)');
+  if (r.larg > 375) p.push('rolagem lateral: ' + r.larg + ' px');
+  const txt = d.body.innerText;
+  const lixo = txt.match(/\bundefined\b|\[object Object\]|\bNaN\b|\bnull\b/g); if (lixo) p.push('texto quebrado na tela: ' + [...new Set(lixo)].join(', '));
+  if (!d.querySelector('h1')) p.push('sem título principal');
+  const barra = d.querySelector('.barra a'); if (!barra || barra.getAttribute('href') !== '/') p.push('barra do topo não volta para a página inicial');
+  if (![...d.querySelectorAll('.rodape a')].some(a => /^\/(#.*)?$/.test(a.getAttribute('href')))) p.push('rodapé sem link para a página inicial');
+  // aponta para fora da tela
+  const fora = [...d.querySelectorAll('#tela *')].filter(e => { const b = e.getBoundingClientRect(); if (!b.width || b.right <= 376) return false; for (let x = e.parentElement; x; x = x.parentElement) { const o = w.getComputedStyle(x).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') return false; } return true; });
+  if (fora.length) p.push('passa da borda: ' + fora.slice(0, 3).map(e => e.tagName.toLowerCase() + '.' + e.className).join(', '));
+  // toque
+  const peq = [...d.querySelectorAll('a,button,summary,input')].filter(e => { const b = e.getBoundingClientRect(); const s = w.getComputedStyle(e); return b.width > 0 && b.height > 0 && s.display !== 'inline' && s.visibility !== 'hidden' && b.height < 43.5; });
+  if (peq.length) p.push('toque menor que 44 px: ' + peq.slice(0, 4).map(e => (e.className || e.tagName) + ' "' + e.textContent.trim().slice(0, 18) + '" ' + Math.round(e.getBoundingClientRect().height)).join(' | '));
+  // arquivos
+  const arqs = new Set();
+  d.querySelectorAll('img').forEach(i => arqs.add(i.currentSrc || i.src));
+  d.querySelectorAll('video, source').forEach(v => { if (v.src) arqs.add(v.src); if (v.poster) arqs.add(v.poster); });
+  d.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href'); if (h.startsWith('#')) { if (h.length > 1 && !d.getElementById(decodeURIComponent(h.slice(1)))) p.push('âncora sem alvo: ' + h); } else if (!/^(https?:|mailto:|tel:)/.test(h) || a.host === location.host) arqs.add(a.href.split('#')[0]); });
+  for (const u of arqs) if (!(await existe(u))) p.push('arquivo não abre: ' + u.replace(location.origin, ''));
+  r.arquivos = arqs.size; r.pdf = !!d.querySelector('a[href$=".pdf"]');
+  // abas: cada uma mostra alguma coisa
+  for (const grupo of d.querySelectorAll('.abas')) for (const b of grupo.querySelectorAll('button')) { b.click(); await espera(60); const sec = grupo.closest('.sec') || d; if (![...sec.querySelectorAll('.cmd, .prosa, .lista')].some(c => c.getBoundingClientRect().height > 0)) p.push('aba vazia: ' + b.textContent.trim()); }
+  if (d.documentElement.scrollWidth > 375 && r.larg <= 375) p.push('rolagem lateral ao trocar de aba: ' + d.documentElement.scrollWidth);
+  // botão de copiar: o texto existe
+  const semFixo = d.body.classList.contains('sem-fixo'); r.fixo = !semFixo && !!d.querySelector('.fixo');
+  if (erros.length) p.push('erro de JavaScript: ' + erros.join(' | '));
+  r.problemas = p; f.remove(); return r;
+}
+(async () => {
+  const q = new URLSearchParams(location.search).get('paginas');
+  const lista = q ? q.split(',') : (window.GUIAS || []).map(g => g.slug);
+  window.RESULTADO = []; const t = document.querySelector('#t');
+  for (const s of lista) {
+    let r; try { r = await conferir(s); } catch (e) { r = { slug: s, problemas: ['não deu para conferir: ' + e.message] }; }
+    window.RESULTADO.push(r);
+    const tr = t.insertRow(); tr.className = r.problemas.length ? 'ruim' : 'bom';
+    tr.innerHTML = `<td><a href="/${s}/" target="_blank">${s}</a></td><td>${r.problemas.length ? 'ver' : 'OK'} · ${r.larg || '?'} px · ${r.cartoes ?? '?'} cartões · ${r.secoes ?? '?'} seções</td><td>${r.problemas.map(x => x.replace(/</g, '&lt;')).join('<br>')}</td>`;
+    document.querySelector('#estado').textContent = `${window.RESULTADO.length} de ${lista.length}`;
+  }
+  window.PRONTO = true;
+  document.querySelector('#estado').textContent = `Pronto: ${window.RESULTADO.filter(r => !r.problemas.length).length} de ${lista.length} sem problema.`;
+})();
+</script>
+</body></html>

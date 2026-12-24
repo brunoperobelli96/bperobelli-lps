@@ -37,7 +37,7 @@ img{display:block;max-width:100%}
 .cmd-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:.95rem}
 .cmd.feito .cmd-n{background:var(--ok)}
 .cmd h3{font-size:1.08rem;line-height:1.25}
-.cmd-desc{font-size:.9rem;color:var(--tx2);margin-top:10px}
+.cmd-desc{font-size:.92rem;color:var(--tx2);margin-top:10px}
 .cmd pre{margin-top:12px;background:var(--sup2);border-radius:14px;padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.82rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--tx)}
 .bt{min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s;text-decoration:none}
 .bt:active{transform:scale(.97)}
@@ -97,3 +97,65 @@ img{display:block;max-width:100%}
 .fontes li{list-style:none;padding:6px 0 12px;border-bottom:1px solid var(--linha);font-size:.92rem;color:var(--tx2)}
 .fontes li:last-child{border-bottom:0}
 .fontes a{font-weight:700;color:var(--tx);display:flex;align-items:center;min-height:44px}
+
+/* "Veja também" com três guias da lista central */
+.outros{margin:38px 16px 0;background:var(--tx);color:var(--bg);border-radius:20px;padding:18px 18px 8px}
+.outros small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.outros a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(246,241,232,.2);text-decoration:none;color:inherit}
+.outros a b{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.35rem;line-height:1.12}
+.outros a span{grid-column:1;font-size:.82rem;font-weight:600;opacity:.7}
+.outros a i{grid-column:2;grid-row:1/3;font-style:normal;font-size:1.4rem}
+.outros a.todos{display:flex;min-height:52px;border-bottom:0;font-weight:700}
+
+/* v4: passos, listas de links, imagens, índice da página e rodapé com as redes */
+body.sem-fixo{padding-bottom:env(safe-area-inset-bottom)}
+.cmd-topo>div{min-width:0}
+.cmd-r{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.cmd-desc p+p,.cmd-desc ul,.cmd-desc ol{margin-top:8px}
+.cmd-desc ul,.cmd-desc ol,.prosa ul,.prosa ol{padding-left:20px}
+.cmd-desc li+li,.prosa li+li{margin-top:4px}
+.cmd-desc b,.cmd-desc strong,.prosa b,.prosa strong{color:var(--tx)}
+.cmd-desc a,.prosa a,.aviso a,.grupo-a a,.sec>p a{color:var(--ac);font-weight:700;text-underline-offset:3px}
+.cmd-desc code,.prosa code,.grupo-a code,.cmd-depois code,.cmd-antes code,.modo code,.sec>p code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--sup2);padding:1px 6px;border-radius:6px;word-break:break-word}
+.prosa{margin-top:14px;color:var(--tx2)}
+.prosa p+p,.prosa ul,.prosa ol{margin-top:10px}
+.caminho{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.caminho span{font-size:.8rem;font-weight:700;background:var(--sup2);border-radius:8px;padding:5px 10px}
+.caminho i{font-style:normal;color:var(--tx3)}
+.cmd-img{margin-top:12px;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:#fff}
+.cmd-img img{width:100%;height:auto}
+.cmd-img figcaption{font-size:.78rem;color:var(--tx3);padding:8px 12px;border-top:1px solid var(--linha);background:var(--sup)}
+.cmd pre.longo{max-height:232px;overflow:hidden;position:relative}
+.cmd pre.longo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(transparent,var(--sup2))}
+.cmd pre.longo.aberto{max-height:none}
+.cmd pre.longo.aberto::after{display:none}
+.ver{width:100%;min-height:44px;margin-top:4px;font-size:.88rem;font-weight:700;color:var(--ac)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags li{list-style:none;font-size:.74rem;font-weight:700;color:var(--tx2);border:1px solid var(--linha);border-radius:999px;padding:4px 10px}
+.cmd .ir{width:100%;margin-top:12px}
+.cmd.passo .cmd-n{background:var(--sup2);color:var(--tx)}
+.indice{display:flex;gap:8px;overflow-x:auto;padding:18px 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--tx);color:var(--bg);font-size:.86rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.lista li>span a{color:var(--ac);font-weight:700}
+.redes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.redes .bt{min-height:48px;padding:0 16px;font-size:.92rem;background:var(--sup)}
+.inicio{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;font-weight:700;color:var(--ac);text-decoration:none}
+.bt:hover{filter:brightness(.97)}
+@media (min-width:820px){
+  .indice{flex-wrap:wrap;overflow:visible}
+  .cmd pre.longo{max-height:300px}
+}
+/* seção compacta: listas longas de códigos curtos (sec.compacto = true) */
+.compacto .cmd{padding:12px 14px;margin-top:8px;border-radius:16px}
+.compacto .cmd h3{font-size:1rem}
+.compacto .cmd-desc{margin-top:6px;font-size:.88rem}
+.compacto .cmd pre{margin-top:8px;padding:9px 12px;border-radius:10px}
+.compacto .cmd .bt{min-height:44px;margin-top:8px;font-size:.92rem}
+/* código curto que já é o título do cartão: uma linha só, com o botão ao lado */
+.compacto .cmd.igual{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
+.compacto .cmd.igual>*{grid-column:1}
+.compacto .cmd.igual pre{display:none}
+.compacto .cmd.igual h3{font-family:'JetBrains Mono',monospace;font-size:.98rem;font-weight:600;overflow-wrap:anywhere}
+.compacto .cmd.igual .bt{grid-column:2;grid-row:1/span 3;margin-top:0;min-width:92px;padding:0 14px;width:auto}
+.exemplo video{display:block;width:100%;height:auto;background:#000}
