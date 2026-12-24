@@ -155,7 +155,7 @@ body.dentro .barra .volta{display:grid} body.dentro .barra a{display:none}
   </footer>
 </div>
 <noscript><p style="padding:24px">Ative o JavaScript do navegador para ver os comandos.</p></noscript>
-<script src="dados.js?v=3"></script>
+<script src="dados.js?v=4"></script>
 <script>
 /* ---------- coleções ---------- */
 const OBJ = [
@@ -184,7 +184,7 @@ function buscar(q) {
   const t = semAcento(q.trim()).replace(/^\//, '');
   if (!t) return DATA;
   const sh = t.replace(/[-\s]/g, '');
-  return DATA.filter(x => chave(x.c).includes(sh) || semAcento(x.d).includes(t));
+  return DATA.filter(x => chave(x.c).includes(sh) || (x.k || []).some(k => chave(k).includes(sh)) || semAcento(x.d).includes(t));
 }
 
 /* ---------- salvos ---------- */
@@ -248,7 +248,7 @@ function abrirFicha(c, semHistorico) {
     ${img ? `<p class="ficha-rot">${x.t ? 'Resposta real do ChatGPT' : 'Resultado real'}</p>${img}` : ''}
     <p class="ficha-rot">Como usar</p>
     <div class="ficha-balao">${esc(x.p || o.ex)} <b>${esc(x.c)}</b></div>
-    <p class="ficha-nota">Escreva seu pedido e cole o comando no final. Funciona no ${onde}.</p>
+    <p class="ficha-nota">Escreva seu pedido e cole o comando no final. Funciona no ${onde}.${x.k ? ` Também aparece como ${x.k.map(esc).join(' e ')}.` : ''}</p>
     <div class="ficha-acoes">
       <button class="bt bt-1" data-copiar="${esc(x.c)}">Copiar comando</button>
       <button class="bt bt-2 ${salvos.has(x.c) ? 'on' : ''}" data-salvar="${esc(x.c)}">${salvos.has(x.c) ? '★ Salvo' : '☆ Salvar'}</button>
@@ -333,7 +333,8 @@ addEventListener('popstate', e => {
 });
 
 /* abre direto num comando quando o link vem com #nome (ex.: .../#swot) */
-const direto = location.hash.length > 1 && DATA.find(x => chave(x.c) === chave(decodeURIComponent(location.hash.slice(1))));
+const pedido = location.hash.length > 1 ? chave(decodeURIComponent(location.hash.slice(1))) : '';
+const direto = pedido && DATA.find(x => chave(x.c) === pedido || (x.k || []).some(k => chave(k) === pedido));
 history.replaceState(null, '', location.pathname);
 inicio();
 if (direto) abrirFicha(direto.c);
