@@ -133,10 +133,28 @@ O arquivo sai com o nome que está em `GUIA.pdf`, dentro da pasta. Mudou o conte
 ## Página nova = linha nova na página central
 
 A página inicial (`/index.html`) lista os guias a partir de `padrao/guias.js`.
-**Toda página nova precisa de uma linha no topo de `GUIAS`**, com `slug`, `titulo`, `frase`, `palavra` (a do vídeo), `tema`, `ia`, `itens`, `num`, `data`.
+**Toda página nova precisa de uma linha no topo de `GUIAS`**, com `slug`, `titulo`, `frase`, `palavra` (a do vídeo), `tema`, `ia`, `itens`, `num` e, se precisar, `busca` (outras palavras que também devem achar o guia). A linha nova entra logo abaixo dos três com `destaque: true`.
 Sem essa linha a página não aparece na central nem no "Veja também" dos outros guias.
 
 ## Conferência antes de publicar (duas checagens)
 
 1. `python3 padrao/conferir.py <slug>`: compara com a cópia em `_antigas/<slug>/` (todo texto de copiar e todo link continuam na página nova) e aponta travessão e campos faltando.
-2. Abrir no celular (375 px): sem rolagem de lado, sem erro no console, imagens carregando, botões de copiar funcionando.
+2. Tela de celular: com o site servido na máquina (porta 8765), abrir `/_ferramentas/checar-tela.html?paginas=<slug>,<slug>`. A ferramenta abre cada página em 375 px e confere rolagem de lado, tela montada, texto quebrado, toque menor que 44 px, imagens, PDF, links internos, âncoras e erro de JavaScript. Sem `?paginas=` ela confere todas as páginas de `padrao/guias.js`.
+
+Para conferir tudo de uma vez: `python3 padrao/conferir.py --todas`. Só publica com as duas checagens limpas.
+
+## Outras coisas que o motor aceita
+
+- `pdfAviso` em `GUIA`: frase curta que aparece embaixo do botão do PDF.
+- `termo` no cartão: troca a palavra do botão só naquele cartão (por exemplo `termo: 'código'`).
+- `compacto: true` na seção, quando o texto de copiar é igual ao título do cartão (listas longas de códigos): o cartão vira uma linha só, com o botão "Copiar" ao lado.
+- No PDF entram o título, o texto de copiar, o `depois` e a descrição quando ela traz instrução (lista, passos ou texto longo).
+
+## Link que saiu do ar na origem
+
+Se um site de fora mudou de endereço, troque o link na página e anote o par antigo e novo em `padrao/links-trocados.json`. A checagem 1 passa a aceitar o novo no lugar do antigo.
+
+## Página inicial
+
+`/index.html` é a central: apresentação, os três destaques, os assuntos, a lista com busca e as redes. Ela lê tudo de `padrao/guias.js`, então não precisa mexer nela a cada guia novo.
+`/?q=palavra` abre a central já com a busca feita. A página inicial antiga e a versão anterior de cada guia ficam em `_antigas/` (o site não serve pastas que começam com `_`).
