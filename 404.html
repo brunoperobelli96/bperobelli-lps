@@ -66,7 +66,7 @@ footer{padding:20px 16px 28px;text-align:center;font-size:.8rem;color:var(--tx3)
 (() => {
   const G = window.GUIAS || [];
   /* páginas que existem e ficam fora da lista de guias */
-  const OUTRAS = ['prompts-processos', 'minimal-club-black-friday', 'comandos-secretos-gpt', 'prompt-shortcuts-claude', 'plugins-claude1', 'chatgpt-codigos-retrato'];
+  const OUTRAS = ['prompts-processos', 'minimal-club-black-friday', 'comandos-secretos-gpt', 'prompt-shortcuts-claude', 'plugins-claude1', 'chatgpt-codigos-retrato', 'melhores-ferramentas-1'];
   const limpa = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]/g, '');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const partes = location.pathname.split('/').filter(Boolean);
