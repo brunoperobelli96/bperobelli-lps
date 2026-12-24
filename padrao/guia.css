@@ -26,7 +26,7 @@ img{display:block;max-width:100%}
 .sec>p{color:var(--tx2);margin-top:8px}
 
 .exemplo{margin-top:16px;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:#fff}
-.exemplo img{width:100%;height:auto}
+.exemplo img{width:auto;max-width:100%;height:auto;margin:0 auto}
 .exemplo figcaption{font-size:.8rem;color:var(--tx3);padding:10px 14px;border-top:1px solid var(--linha);background:var(--sup)}
 
 .modo{margin-top:16px;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:14px 16px;font-size:.95rem;color:var(--tx2)}
@@ -123,7 +123,7 @@ body.sem-fixo{padding-bottom:env(safe-area-inset-bottom)}
 .caminho span{font-size:.8rem;font-weight:700;background:var(--sup2);border-radius:8px;padding:5px 10px}
 .caminho i{font-style:normal;color:var(--tx3)}
 .cmd-img{margin-top:12px;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:#fff}
-.cmd-img img{width:100%;height:auto}
+.cmd-img img{width:auto;max-width:100%;height:auto;margin:0 auto} /* imagem pequena fica no tamanho dela, sem esticar */
 .cmd-img figcaption{font-size:.78rem;color:var(--tx3);padding:8px 12px;border-top:1px solid var(--linha);background:var(--sup)}
 .cmd pre.longo{max-height:232px;overflow:hidden;position:relative}
 .cmd pre.longo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(transparent,var(--sup2))}
