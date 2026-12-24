@@ -155,7 +155,7 @@ body.dentro .barra .volta{display:grid} body.dentro .barra a{display:none}
   </footer>
 </div>
 <noscript><p style="padding:24px">Ative o JavaScript do navegador para ver os comandos.</p></noscript>
-<script src="dados.js?v=6"></script>
+<script src="dados.js?v=7"></script>
 <script>
 /* ---------- coleções ---------- */
 const OBJ = [
@@ -171,7 +171,7 @@ const OBJ = [
 ];
 const OBJ_POR_ID = Object.fromEntries(OBJ.map(o => [o.id, o]));
 /* faixa do topo: exemplos fortes de coleções diferentes (nunca "do último vídeo") */
-const DESTAQUES = ['/linkedinheadshot','/movieposter','/claymation','/stickersheet','/tiltshift','/pixar','/papercraft','/isometric','/comic','/tinyplanet','/pixelart','/packaging']
+const DESTAQUES = ['/linkedinheadshot','/movieposter','/minime','/giantscale','/stickersheet','/actionfigure','/tiltshift','/claymation','/papercraft','/cutaway','/comic','/tinyplanet']
   .map(c => DATA.find(x => x.c === c)).filter(x => x && x.i);
 
 const $ = (s, r = document) => r.querySelector(s);
