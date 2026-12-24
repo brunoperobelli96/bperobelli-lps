@@ -15,7 +15,7 @@ window.TEMAS = { aprender: 'Aprender IA', dinheiro: 'Dinheiro', trabalho: 'Carre
 window.GUIAS = [
   { slug: '100-comandos-slash-gpt', titulo: 'Quase 400 comandos secretos',
     frase: 'Todos numa página só, em 9 grupos, com exemplos reais e prontos para copiar.',
-    palavra: 'SEGREDO HUMANO', tema: 'aprender', ia: 'ChatGPT e Claude', itens: '398 comandos', num: '398', busca: 'CODIGO ESTUDO LIVRO', destaque: true },
+    palavra: 'SEGREDO HUMANO', tema: 'aprender', ia: 'ChatGPT e Claude', itens: '398 comandos', num: '398', busca: 'CODIGO ESTUDO LIVRO ATALHOS SHORTCUTS SLASH', destaque: true },
   { slug: 'chatgpt-dinheiro-esquecido', titulo: 'Ache o dinheiro esquecido no seu CPF',
     frase: 'Três comandos para a IA procurar nas bases oficiais.',
     palavra: 'DINHEIRO', tema: 'dinheiro', ia: 'ChatGPT e Claude', itens: '3 comandos', num: '3', destaque: true },

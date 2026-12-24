@@ -158,3 +158,9 @@ Se um site de fora mudou de endereço, troque o link na página e anote o par an
 
 `/index.html` é a central: apresentação, os três destaques, os assuntos, a lista com busca e as redes. Ela lê tudo de `padrao/guias.js`, então não precisa mexer nela a cada guia novo.
 `/?q=palavra` abre a central já com a busca feita. A página inicial antiga e a versão anterior de cada guia ficam em `_antigas/` (o site não serve pastas que começam com `_`).
+
+## Página de erro e auditoria geral
+
+- `404.html` (na raiz) é a página que aparece quando o endereço não existe. Ela usa `padrao/guias.js`: se o endereço só veio com letra trocada (maiúscula no lugar de minúscula, ponto no fim), leva direto para o guia certo; senão, sugere guias parecidos e mostra o botão da página inicial. Página nova fora da lista de guias entra na lista `OUTRAS` dentro dela.
+- `_ferramentas/auditar.js` é a conferência geral de tela e navegação, nos tamanhos de celular e de computador. Com o servidor local ligado, abra a página inicial, carregue o arquivo e rode `await AUDITAR(375)` e `await AUDITAR(1280)`. Ela aponta rolagem lateral, imagem quebrada, botão pequeno, letra miúda, página sem volta para a inicial e link interno que não abre.
+- O ícone da aba dos guias é posto pelo `guia.js` (o mesmo da página inicial).

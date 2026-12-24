@@ -11,10 +11,11 @@
 <meta property="og:url" content="https://bperobelli.com.br/100-comandos-slash-gpt/">
 <meta property="og:title" content="Quase 400 comandos secretos do ChatGPT e do Claude">
 <meta property="og:description" content="Todos os comandos numa página só. Veja exemplos reais, copie e cole no fim do seu pedido.">
-<meta property="og:image" content="https://bperobelli.com.br/100-comandos-slash-gpt/img/og.jpg">
+<meta property="og:image" content="https://bperobelli.com.br/100-comandos-slash-gpt/img/og-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/bruno-instagram.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -74,7 +75,10 @@ body.dentro .barra .volta{display:grid} body.dentro .barra a{display:none}
 .cd{background:var(--sup);border:1px solid var(--linha);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
 .cd img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;background:var(--sup2)}
 .cd img.tela{object-fit:none;object-position:-10px -96px;background:#fff;border-bottom:1px solid var(--linha)}
-.cd .sem{aspect-ratio:2/1;background:color-mix(in srgb,var(--cor) 28%,var(--sup));display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:1.6rem;color:rgba(27,21,48,.35)}
+.cd .sem{flex:1;min-height:64px;padding:12px;background:color-mix(in srgb,var(--cor) 28%,var(--sup));display:grid;place-items:center;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--tx);overflow-wrap:anywhere}
+.cd .sem.m{font-size:.84rem}
+.cd .sem.g{font-size:.74rem}
+.cd .sem+div{flex:none}
 .cd div{padding:12px}
 .cd b{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:-.02em;font-weight:600;word-break:break-word;display:block}
 .cd p{font-size:.8rem;color:var(--tx2);line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -124,6 +128,9 @@ body.dentro .barra .volta{display:grid} body.dentro .barra a{display:none}
   .col:last-child:nth-child(odd){grid-column:auto;min-height:190px}
   .col:last-child:nth-child(odd) .capas{margin-bottom:auto}
   .grade{grid-template-columns:repeat(4,1fr)}
+  .cd .sem{min-height:88px;font-size:1.05rem}
+  .cd .sem.m{font-size:.95rem}
+  .cd .sem.g{font-size:.82rem}
   .pesq input{max-width:520px}
   .ficha-caixa{bottom:auto;top:5vh;border-radius:24px;transform:translateY(40px);opacity:0;transition:transform .25s,opacity .25s}
   #ficha.on .ficha-caixa{opacity:1}
@@ -265,8 +272,9 @@ function pedirFechar() { history.state?.ficha ? history.back() : fecharFicha(); 
 const tela = $('#tela');
 let yInicio = 0;
 const cartao = x => `<button class="cd" data-c="${esc(x.c)}" style="--cor:${OBJ_POR_ID[x.o].cor}">
-    ${x.i ? `<img loading="lazy"${x.t ? ' class="tela"' : ''} src="img/${x.i}.webp" alt="Exemplo de ${esc(x.c)}">` : `<span class="sem" aria-hidden="true">/</span>`}
-    <div><b>${esc(x.c)}</b><p>${esc(x.d)}</p></div></button>`;
+    ${x.i ? `<img loading="lazy"${x.t ? ' class="tela"' : ''} src="img/${x.i}.webp" alt="Exemplo de ${esc(x.c)}">
+    <div><b>${esc(x.c)}</b><p>${esc(x.d)}</p></div>` : `<span class="sem${x.c.length > 14 ? ' g' : x.c.length > 11 ? ' m' : ''}">${esc(x.c)}</span>
+    <div><p>${esc(x.d)}</p></div>`}</button>`;
 
 function pintarSalvos() {
   const el = $('#salvos'); if (!el) return;

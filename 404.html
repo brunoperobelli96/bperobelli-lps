@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página não encontrada | Bruno Perobelli</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="icon" href="/img/bruno-instagram.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Página de erro do site (o GitHub Pages mostra este arquivo quando o endereço não existe). Padrão "Vitrine".
+   Se o endereço só veio com letra trocada (maiúscula, ponto no fim), o script lá embaixo leva direto para o guia certo. */
+:root{--bg:#f6f1e8;--sup:#fffdf8;--tx:#1b1530;--tx2:#584f6e;--tx3:#8a8399;--linha:rgba(27,21,48,.12);--ac:#5b2be0}
+*{margin:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:Figtree,system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:8px}
+.barra{display:flex;align-items:center;min-height:56px;padding:0 16px;border-bottom:1px solid var(--linha)}
+.barra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:.95rem;text-decoration:none}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:44px 16px 56px}
+.selo{display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:2.7rem;line-height:1.02;letter-spacing:-.02em;margin-top:10px}
+h1 i{color:var(--ac)}
+main>p{color:var(--tx2);margin-top:14px}
+.bt{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:22px;padding:0 22px;border-radius:16px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}
+.bt:hover{background:#4a1fc4}
+.bt:active{transform:scale(.98)}
+.sug{margin-top:40px}
+.sug h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.6rem;line-height:1.1}
+.sug ul{list-style:none;margin-top:10px;border-top:1px solid var(--linha)}
+.sug a{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 0;border-bottom:1px solid var(--linha);text-decoration:none}
+.sug b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:1.25rem;line-height:1.15}
+.sug small{display:block;font-size:.8rem;font-weight:600;color:var(--tx2);margin-top:3px}
+.sug i{margin-left:auto;font-style:normal;font-weight:700;color:var(--ac)}
+.sug a:hover b{color:var(--ac)}
+footer{padding:20px 16px 28px;text-align:center;font-size:.8rem;color:var(--tx3)}
+@media (min-width:820px){
+  .barra{padding:0 28px}
+  main{padding-top:72px}
+  h1{font-size:3.6rem}
+  .bt{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+  <header class="barra"><a href="/"><span aria-hidden="true">‹</span>&nbsp;Bruno Perobelli · todos os guias</a></header>
+  <main>
+    <small class="selo">Página não encontrada</small>
+    <h1>Esse link <i>não abriu</i>.</h1>
+    <p>O endereço pode ter mudado ou ter chegado com uma letra trocada. Os guias continuam todos na página inicial.</p>
+    <a class="bt" href="/#guias">Ver todos os guias</a>
+    <section class="sug" id="sug" hidden>
+      <h2 id="sug-t">Comece por um destes</h2>
+      <ul id="sug-l"></ul>
+    </section>
+  </main>
+  <footer>Bruno Perobelli · IA do jeito simples</footer>
+
+<script src="/padrao/guias.js?v=2"></script>
+<script>
+(() => {
+  const G = window.GUIAS || [];
+  /* páginas que existem e ficam fora da lista de guias */
+  const OUTRAS = ['prompts-processos', 'minimal-club-black-friday', 'comandos-secretos-gpt', 'prompt-shortcuts-claude', 'plugins-claude1', 'chatgpt-codigos-retrato'];
+  const limpa = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]/g, '');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let pedido = '';
+  try { pedido = decodeURIComponent(location.pathname.split('/').filter(Boolean)[0] || ''); } catch (e) { pedido = location.pathname.split('/').filter(Boolean)[0] || ''; }
+  const chave = limpa(pedido);
+
+  /* endereço certo com letra trocada: vai direto para o guia */
+  const certo = chave && [...G.map(g => g.slug), ...OUTRAS].find(s => limpa(s) === chave);
+  if (certo && certo !== pedido) {
+    let ja = false;
+    try { ja = sessionStorage.getItem('ida404') === certo; sessionStorage.setItem('ida404', certo); } catch (e) {}
+    if (!ja) { location.replace('/' + certo + '/' + location.hash); return; }
+  }
+
+  /* sugestões: guias com palavras do endereço pedido; sem nenhuma, os três de destaque */
+  const palavras = chave.split('-').filter(p => p.length > 3 && !['chatgpt', 'claude', 'prompts', 'prompt', 'guia'].includes(p));
+  const pontos = g => palavras.filter(p => limpa([g.slug, g.titulo, g.palavra, g.busca].join('-')).includes(p)).length;
+  let lista = palavras.length ? G.map(g => [pontos(g), g]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]) : [];
+  if (lista.length) document.getElementById('sug-t').textContent = 'Talvez seja um destes';
+  else lista = G.filter(g => g.destaque).slice(0, 3);
+  if (!lista.length) return;
+  document.getElementById('sug-l').innerHTML = lista.map(g => `<li><a href="/${esc(g.slug)}/"><span><b>${esc(g.titulo)}</b><small>${esc([g.itens, g.ia].filter(Boolean).join(' · '))}</small></span><i aria-hidden="true">›</i></a></li>`).join('');
+  document.getElementById('sug').hidden = false;
+})();
+</script>
+</body>
+</html>

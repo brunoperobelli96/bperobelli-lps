@@ -92,6 +92,8 @@
     <div class="redes"><a class="bt bt-2" href="${REDES.instagram}" target="_blank" rel="noopener">Instagram</a><a class="bt bt-2" href="${REDES.tiktok}" target="_blank" rel="noopener">TikTok</a><a class="bt bt-2" href="${REDES.youtube}" target="_blank" rel="noopener">YouTube</a></div>
     <a class="inicio" href="/">Página inicial · todos os guias ›</a>
     <small>Guia gratuito · Bruno Perobelli · IA do jeito simples</small>`;
+  /* ícone da aba: o mesmo da página inicial, em todo guia que não trouxer o seu */
+  if (!document.querySelector('link[rel~="icon"]')) { const ic = document.createElement('link'); ic.rel = 'icon'; ic.href = '/img/bruno-instagram.webp'; document.head.appendChild(ic); }
   const lista = document.createElement('script'); lista.src = '/padrao/guias.js?v=2';
   lista.onload = () => {
     const todosG = window.GUIAS || [], aqui = location.pathname.split('/').filter(Boolean)[0];
