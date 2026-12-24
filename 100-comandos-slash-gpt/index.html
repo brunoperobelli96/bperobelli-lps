@@ -155,7 +155,7 @@ body.dentro .barra .volta{display:grid} body.dentro .barra a{display:none}
   </footer>
 </div>
 <noscript><p style="padding:24px">Ative o JavaScript do navegador para ver os comandos.</p></noscript>
-<script src="dados.js?v=4"></script>
+<script src="dados.js?v=5"></script>
 <script>
 /* ---------- coleções ---------- */
 const OBJ = [
@@ -245,7 +245,7 @@ function abrirFicha(c, semHistorico) {
     <span class="ficha-obj" style="--cor:${o.cor}">${o.nome}</span>
     <h2 class="ficha-cmd">${esc(x.c)}</h2>
     <p class="ficha-desc">${esc(x.d)}</p>
-    ${img ? `<p class="ficha-rot">${x.t ? 'Resposta real do ChatGPT' : 'Resultado real'}</p>${img}` : ''}
+    ${img ? `<p class="ficha-rot">${x.t ? 'Resposta real do ' + (x.r || 'ChatGPT') : 'Resultado real'}</p>${img}` : ''}
     <p class="ficha-rot">Como usar</p>
     <div class="ficha-balao">${esc(x.p || o.ex)} <b>${esc(x.c)}</b></div>
     <p class="ficha-nota">Escreva seu pedido e cole o comando no final. Funciona no ${onde}.${x.k ? ` Também aparece como ${x.k.map(esc).join(' e ')}.` : ''}</p>
