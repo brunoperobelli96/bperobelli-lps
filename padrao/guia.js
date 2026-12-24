@@ -35,9 +35,15 @@
     }); });
   });
   const umaSecao = new Set(todos.map(c => c._si)).size <= 1;
-  const chave = 'guia-' + location.pathname;
-  let feitos, abaDe = {};
-  try { feitos = new Set(JSON.parse(sessionStorage.getItem(chave) || '[]')); abaDe = JSON.parse(sessionStorage.getItem(chave + '-abas') || '{}'); } catch (e) { feitos = new Set(); }
+  /* a página lembra da pessoa: o que ela já copiou e os guias que abriu ficam guardados no aparelho dela (nada sai dali) */
+  const mem = { ler: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    gravar: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const chave = 'guia-' + location.pathname, AQUI = location.pathname.split('/').filter(Boolean)[0] || '';
+  const feitos = new Set((mem.ler(chave) || []).filter(k => k < todos.length)), abaDe = mem.ler(chave + '-abas') || {};
+  /* modo de teste do botão "abrir já escrito" (só aparece para quem abriu a página com #teste-abrir; #teste-fim desliga) */
+  const teste = () => { if (location.hash === '#teste-abrir') mem.gravar('teste-abrir', 1); else if (location.hash === '#teste-fim') mem.gravar('teste-abrir', 0); else return false; return true; };
+  teste(); addEventListener('hashchange', () => { if (teste()) location.reload(); });
+  const ABRIR = !!mem.ler('teste-abrir'), IAS = [['ChatGPT', 'https://chatgpt.com/?prompt='], ['Claude', 'https://claude.ai/new?q=']].filter(i => String(G.selo || '').includes(i[0]));
   const abaAtiva = si => Math.min(+abaDe[si] || 0, (secoes[si].abas || [0]).length - 1);
   const visiveis = () => todos.filter(c => c._ai < 0 || c._ai === abaAtiva(c._si));
 
@@ -49,7 +55,7 @@
     ${c.caminho ? `<p class="caminho">${c.caminho.map(p => `<span>${esc(p)}</span>`).join('<i aria-hidden="true">›</i>')}</p>` : ''}
     ${c.desc ? `<div class="cmd-desc">${c.desc}</div>` : ''}${(c.imgs || (c.img ? [c.img] : [])).map(i => figura(i, 'cmd-img')).join('')}${c.antes ? `<p class="cmd-antes">${c.antes}</p>` : ''}
     ${c.texto != null ? `<pre${longo ? ' class="longo"' : ''}>${esc(c.texto)}</pre>${longo ? '<button class="ver" type="button" aria-expanded="false">Ver o texto inteiro</button>' : ''}
-    <button class="bt bt-1" type="button" data-k="${c._k}"></button>` : ''}${c.depois ? `<p class="cmd-depois">${c.depois}</p>` : ''}
+    <button class="bt bt-1" type="button" data-k="${c._k}"></button>${ABRIR && IAS.length && String(c.texto).trim() !== String(c.titulo).trim() ? `<p class="abrir">ou abra já escrito no ${IAS.filter(i => !/ChatGPT|Claude/.test(s.abas && c._ai >= 0 ? s.abas[c._ai].nome : '') || s.abas[c._ai].nome.includes(i[0])).map(i => `<a href="${esc(i[1] + encodeURIComponent(c.texto))}" target="_blank" rel="noopener" data-abrir="${c._k}">${i[0]}</a>`).join(' ')}</p>` : ''}` : ''}${c.depois ? `<p class="cmd-depois">${c.depois}</p>` : ''}
     ${c.tags ? `<ul class="tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     ${c.url ? `<a class="bt bt-2 ir" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.botao || 'Abrir')} <span aria-hidden="true">↗</span></a>` : ''}</article>`;
   };
@@ -82,6 +88,7 @@
     ${G.fontes ? `<section class="sec"><small>Fontes</small><h2>De onde saiu cada informação</h2>
       <ul class="fontes">${G.fontes.map(f => `<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])}</a>${f[2] ? ' ' + esc(f[2]) : ''}</li>`).join('')}</ul></section>` : ''}
     ${G.frase ? `<p class="frase">“${esc(G.frase)}”</p>` : ''}
+    <section class="fecho"><div><b>Serviu para você?</b><span>Mande para alguém que também vai usar.</span></div><button class="bt bt-2" type="button" data-enviar>Enviar</button></section>
     <div id="mais"><a class="mais" href="/#guias"><small>Veja também</small><b>Todos os guias gratuitos de ChatGPT e Claude ›</b></a></div>`;
 
   /* Caminho de volta para a página central: nome no topo, três guias no fim e redes no rodapé */
@@ -94,11 +101,18 @@
     <small>Guia gratuito · Bruno Perobelli · IA do jeito simples</small>`;
   /* ícone da aba: o mesmo da página inicial, em todo guia que não trouxer o seu */
   if (!document.querySelector('link[rel~="icon"]')) { const ic = document.createElement('link'); ic.rel = 'icon'; ic.href = '/img/bruno-instagram.webp'; document.head.appendChild(ic); }
-  const lista = document.createElement('script'); lista.src = '/padrao/guias.js?v=4';
+  const lista = document.createElement('script'); lista.src = '/padrao/guias.js?v=5';
   lista.onload = () => {
     const todosG = window.GUIAS || [], aqui = location.pathname.split('/').filter(Boolean)[0];
     const eu = todosG.find(g => g.slug === aqui), outros = todosG.filter(g => g.slug !== aqui);
-    const tres = [...outros.filter(g => eu && g.tema === eu.tema), ...outros.filter(g => !eu || g.tema !== eu.tema)].slice(0, 3);
+    const noTema = (g, k) => g.tema === k || (g.temas || []).includes(k), vistos = mem.ler('guias-vistos') || {};
+    /* dois dos mais fortes (window.FORTES) e um do mesmo assunto; de preferência, os que a pessoa ainda não abriu */
+    const novo = g => !vistos[g.slug], primeiro = l => [...l.filter(novo), ...l.filter(g => !novo(g))];
+    const fortes = primeiro((window.FORTES || []).map(s => outros.find(g => g.slug === s)).filter(Boolean));
+    const irmaos = primeiro(outros.filter(g => eu && noTema(g, eu.tema)));
+    const irmao = irmaos.find(g => !fortes.slice(0, 2).includes(g));
+    const ordem = [...fortes.slice(0, 2), ...(irmao ? [irmao] : []), ...fortes, ...irmaos, ...outros];
+    const tres = ordem.filter((g, i) => ordem.indexOf(g) === i).slice(0, 3);
     if (!tres.length) return;
     $('#mais').innerHTML = `<section class="outros"><small>Veja também</small>
       ${tres.map(g => `<a href="/${g.slug}/"><b>${esc(g.titulo)}</b><span>${esc(g.itens)} · ${esc(g.ia)}</span><i aria-hidden="true">›</i></a>`).join('')}
@@ -109,7 +123,7 @@
   if (!todos.length) document.body.classList.add('sem-fixo');
   else {
     const fixo = document.createElement('div'); fixo.className = 'fixo';
-    fixo.innerHTML = '<div><button class="bt bt-1" id="prox" type="button"></button><span id="conta"></span></div>';
+    fixo.innerHTML = '<div><button class="bt bt-1" id="prox" type="button"></button><span id="conta"></span><button class="denovo" id="denovo" type="button" hidden>Recomeçar</button></div>';
     document.body.appendChild(fixo);
   }
 
@@ -132,10 +146,13 @@
       const curto = a.classList.contains('igual') && !!a.closest('.compacto');
       $('[data-k]', a).textContent = curto ? (f ? '✓ Copiado' : 'Copiar') : f ? '✓ Copiado. Copiar de novo' : nome(c);
       if (curto) $('[data-k]', a).setAttribute('aria-label', (f ? 'Copiado. Copiar de novo ' : 'Copiar ') + c.texto); });
-    $('#prox').textContent = !p ? 'Tudo copiado. Recomeçar' : umaSecao ? nome(p) : `Copiar o próximo ${p._t}`;
+    $('#prox').textContent = !p ? 'Enviar para alguém' : umaSecao ? nome(p) : `Copiar o próximo ${p._t}`;
     $('#conta').textContent = `${v.filter(c => feitos.has(c._k)).length}/${v.length}`;
+    $('#conta').hidden = !p; $('#denovo').hidden = !!p;
   }
-  const guardar = () => { try { sessionStorage.setItem(chave, JSON.stringify([...feitos])); sessionStorage.setItem(chave + '-abas', JSON.stringify(abaDe)); } catch (e) {} };
+  const anotar = () => { if (!AQUI) return; const v = mem.ler('guias-vistos') || {}; const vi = visiveis(); v[AQUI] = { t: Date.now(), f: vi.filter(c => feitos.has(c._k)).length, n: vi.length }; mem.gravar('guias-vistos', v); };
+  const guardar = () => { mem.gravar(chave, [...feitos]); mem.gravar(chave + '-abas', abaDe); anotar(); };
+  anotar();
   function copiar(c) {
     const ok = () => { feitos.add(c._k); guardar(); pintar();
       aviso(proximo() ? 'Copiado. Cole na sua IA e volte para o próximo.' : 'Copiado. Agora cole na sua IA.'); };
@@ -145,13 +162,23 @@
   }
   $('#tela').addEventListener('click', e => {
     const b = e.target.closest('[data-k]'); if (b) return copiar(todos[+b.dataset.k]);
+    if (e.target.closest('[data-enviar]')) return enviar();
+    const ab = e.target.closest('[data-abrir]'); if (ab) return copiar(todos[+ab.dataset.abrir]); /* copia também, para a pessoa colar se a IA abrir vazia */
     const a = e.target.closest('[data-aba]'); if (a) { abaDe[a.dataset.sec] = +a.dataset.aba; guardar(); return pintar(); }
     const v = e.target.closest('.ver'); if (v) { const pre = v.previousElementSibling, ab = pre.classList.toggle('aberto');
       v.textContent = ab ? 'Mostrar menos' : 'Ver o texto inteiro'; v.setAttribute('aria-expanded', ab); }
   });
-  if (todos.length) $('#prox').addEventListener('click', () => { const p = proximo();
-    if (!p) { visiveis().forEach(c => feitos.delete(c._k)); guardar(); pintar(); $(`[data-c="${visiveis()[0]._k}"]`).scrollIntoView({ block: 'center' }); return; }
-    copiar(p); $(`[data-c="${p._k}"]`).scrollIntoView({ block: 'center' }); });
+  /* enviar o guia: a folha de compartilhar do aparelho; onde ela não existe, o WhatsApp */
+  function enviar() {
+    const url = location.origin + location.pathname, titulo = document.title.split(' | ')[0];
+    if (navigator.share) return navigator.share({ title: titulo, text: titulo, url }).catch(() => {});
+    window.open('https://wa.me/?text=' + encodeURIComponent(titulo + ' ' + url), '_blank', 'noopener');
+  }
+  if (todos.length) {
+    $('#prox').addEventListener('click', () => { const p = proximo(); if (!p) return enviar();
+      copiar(p); $(`[data-c="${p._k}"]`).scrollIntoView({ block: 'center' }); });
+    $('#denovo').addEventListener('click', () => { visiveis().forEach(c => feitos.delete(c._k)); guardar(); pintar(); $(`[data-c="${visiveis()[0]._k}"]`).scrollIntoView({ block: 'center' }); });
+  }
   pintar();
 
   /* link direto para uma parte da página (ex.: /pagina/#codigos) */

@@ -1,0 +1,161 @@
+/* Padrão "Vitrine" — páginas de guia (passo a passo com comandos para copiar).
+   Regras em conteudo/docs/padrao-paginas-isca.md. Usado por várias páginas: mexer aqui muda todas. */
+:root{--bg:#f6f1e8;--sup:#fffdf8;--sup2:#ece5d8;--tx:#1b1530;--tx2:#584f6e;--tx3:#7d7590;--linha:rgba(27,21,48,.16);--ac:#5b2be0;--ac-tx:#fff;--ok:#1f8a5b;--alerta:#a8540a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font-family:'Figtree',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pagina{max-width:600px;margin:0 auto}
+.barra{position:sticky;top:0;z-index:50;background:rgba(246,241,232,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--linha);min-height:60px}
+.barra a{font-size:.9rem;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.barra span{font-size:.78rem;font-weight:600;color:var(--tx3)}
+
+.hero{padding:26px 16px 0}
+.hero small,.sec small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+.hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:2.6rem;line-height:1.02;letter-spacing:-.02em}
+.hero h1 i{color:var(--ac)}
+.hero p{color:var(--tx2);margin-top:14px;font-size:1.04rem}
+.fatos{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.fatos li{list-style:none;font-size:.8rem;font-weight:700;color:var(--tx2);background:var(--sup);border:1px solid var(--linha);border-radius:999px;padding:6px 12px}
+
+.sec{padding:38px 16px 0}
+.sec h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.9rem;line-height:1.08;letter-spacing:-.01em}
+.sec>p{color:var(--tx2);margin-top:8px}
+
+.exemplo{margin-top:16px;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:#fff}
+.exemplo img{width:auto;max-width:100%;height:auto;margin:0 auto}
+.exemplo figcaption{font-size:.8rem;color:var(--tx3);padding:10px 14px;border-top:1px solid var(--linha);background:var(--sup)}
+
+.modo{margin-top:16px;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:14px 16px;font-size:.95rem;color:var(--tx2)}
+.modo b{color:var(--tx)}
+.cmd{margin-top:14px;background:var(--sup);border:1.5px solid var(--linha);border-radius:20px;padding:16px;transition:border-color .2s}
+.cmd.vez{border-color:var(--ac)}
+.cmd-topo{display:flex;align-items:center;gap:12px}
+.cmd-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.cmd.feito .cmd-n{background:var(--ok)}
+.cmd h3{font-size:1.08rem;line-height:1.25}
+.cmd-desc{font-size:.92rem;color:var(--tx2);margin-top:10px}
+.cmd pre{margin-top:12px;background:var(--sup2);border-radius:14px;padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.82rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--tx)}
+.bt{min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s;text-decoration:none}
+.bt:active{transform:scale(.97)}
+.bt-1{background:var(--ac);color:var(--ac-tx)}
+.bt-2{border:1.5px solid var(--linha);color:var(--tx)}
+.cmd .bt{width:100%;margin-top:12px}
+.cmd.feito .bt{background:none;border:1.5px solid var(--ok);color:var(--ok)}
+
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.lista li{list-style:none;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:14px}
+.lista b{display:block;font-size:.95rem;line-height:1.25}
+.lista span{display:block;font-size:.82rem;color:var(--tx2);margin-top:4px;line-height:1.35}
+.cuidados li{list-style:none;display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.cuidados li:last-child{border-bottom:0}
+.cuidados i{flex:none;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--alerta) 16%,var(--sup));color:var(--alerta);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.9rem}
+.cuidados b{display:block}
+.cuidados span{display:block;font-size:.92rem;color:var(--tx2);margin-top:2px}
+.cuidados code,.aviso code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--sup2);padding:1px 6px;border-radius:6px;word-break:break-all}
+.aviso{margin-top:16px;background:var(--sup);border:1px solid var(--linha);border-left:4px solid var(--ac);border-radius:14px;padding:14px 16px;font-size:.92rem;color:var(--tx2)}
+.aviso b{color:var(--tx)}
+.frase{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.6rem;line-height:1.2;padding:44px 16px 0;color:var(--tx)}
+.mais{margin:38px 16px 0;display:block;background:var(--tx);color:var(--bg);border-radius:20px;padding:18px;text-decoration:none}
+.mais small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.mais b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:1.5rem;line-height:1.1;margin-top:6px}
+.rodape{padding:44px 16px 24px;text-align:center}
+.rodape p{color:var(--tx2);margin-bottom:14px}
+.rodape small{display:block;margin-top:28px;font-size:.78rem;color:var(--tx3)}
+
+/* botão fixo: sempre o próximo comando a copiar */
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(246,241,232,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linha)}
+.fixo div{max-width:568px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.fixo .bt{flex:1;min-height:54px}
+.fixo span{flex:none;font-size:.78rem;font-weight:700;color:var(--tx3);width:44px;text-align:center}
+#aviso{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);font-weight:700;font-size:.9rem;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:900;max-width:90vw;text-align:center}
+#aviso.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:820px){
+  .pagina{max-width:760px}
+  .hero{padding-top:48px}
+  .hero h1{font-size:3.8rem}
+  .lista{grid-template-columns:repeat(4,1fr)}
+  .cmd pre{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* botão de PDF no topo, abas, etapas e notas dos comandos */
+.hero .pdf{width:100%;margin-top:18px;background:var(--sup)}
+.abas{display:flex;gap:6px;margin-top:16px;background:var(--sup2);border-radius:14px;padding:5px}
+.abas button{flex:1;min-height:44px;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--tx2)}
+.abas button.on{background:var(--sup);color:var(--tx);box-shadow:0 1px 3px rgba(27,21,48,.14)}
+.grupo-t{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.5rem;line-height:1.1;margin-top:32px}
+.grupo-t span{display:block;font-family:'Figtree',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:6px}
+.grupo-a{color:var(--tx2);font-size:.95rem;margin-top:8px}
+.cmd-antes{margin-top:10px;font-size:.86rem;font-weight:600;color:var(--alerta);background:color-mix(in srgb,var(--alerta) 10%,var(--sup));border-radius:10px;padding:8px 12px}
+.cmd-depois{margin-top:10px;font-size:.86rem;color:var(--tx3)}
+.fontes{margin-top:12px}
+.fontes li{list-style:none;padding:6px 0 12px;border-bottom:1px solid var(--linha);font-size:.92rem;color:var(--tx2)}
+.fontes li:last-child{border-bottom:0}
+.fontes a{font-weight:700;color:var(--tx);display:flex;align-items:center;min-height:44px}
+
+/* "Veja também" com três guias da lista central */
+.outros{margin:38px 16px 0;background:var(--tx);color:var(--bg);border-radius:20px;padding:18px 18px 8px}
+.outros small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.outros a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(246,241,232,.2);text-decoration:none;color:inherit}
+.outros a b{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.35rem;line-height:1.12}
+.outros a span{grid-column:1;font-size:.82rem;font-weight:600;opacity:.7}
+.outros a i{grid-column:2;grid-row:1/3;font-style:normal;font-size:1.4rem}
+.outros a.todos{display:flex;min-height:52px;border-bottom:0;font-weight:700}
+
+/* v4: passos, listas de links, imagens, índice da página e rodapé com as redes */
+body.sem-fixo{padding-bottom:env(safe-area-inset-bottom)}
+.cmd-topo>div{min-width:0}
+.cmd-r{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.cmd-desc p+p,.cmd-desc ul,.cmd-desc ol{margin-top:8px}
+.cmd-desc ul,.cmd-desc ol,.prosa ul,.prosa ol{padding-left:20px}
+.cmd-desc li+li,.prosa li+li{margin-top:4px}
+.cmd-desc b,.cmd-desc strong,.prosa b,.prosa strong{color:var(--tx)}
+.cmd-desc a,.prosa a,.aviso a,.grupo-a a,.sec>p a{color:var(--ac);font-weight:700;text-underline-offset:3px}
+.cmd-desc code,.prosa code,.grupo-a code,.cmd-depois code,.cmd-antes code,.modo code,.sec>p code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--sup2);padding:1px 6px;border-radius:6px;word-break:break-word}
+.prosa{margin-top:14px;color:var(--tx2)}
+.prosa p+p,.prosa ul,.prosa ol{margin-top:10px}
+.caminho{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.caminho span{font-size:.8rem;font-weight:700;background:var(--sup2);border-radius:8px;padding:5px 10px}
+.caminho i{font-style:normal;color:var(--tx3)}
+.cmd-img{margin-top:12px;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:#fff}
+.cmd-img img{width:auto;max-width:100%;height:auto;margin:0 auto} /* imagem pequena fica no tamanho dela, sem esticar */
+.cmd-img figcaption{font-size:.78rem;color:var(--tx3);padding:8px 12px;border-top:1px solid var(--linha);background:var(--sup)}
+.cmd pre.longo{max-height:232px;overflow:hidden;position:relative}
+.cmd pre.longo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(transparent,var(--sup2))}
+.cmd pre.longo.aberto{max-height:none}
+.cmd pre.longo.aberto::after{display:none}
+.ver{width:100%;min-height:44px;margin-top:4px;font-size:.88rem;font-weight:700;color:var(--ac)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags li{list-style:none;font-size:.74rem;font-weight:700;color:var(--tx2);border:1px solid var(--linha);border-radius:999px;padding:4px 10px}
+.cmd .ir{width:100%;margin-top:12px}
+.cmd.passo .cmd-n{background:var(--sup2);color:var(--tx)}
+.indice{display:flex;gap:8px;overflow-x:auto;padding:18px 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--tx);color:var(--bg);font-size:.86rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.lista li>span a{color:var(--ac);font-weight:700}
+.redes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.redes .bt{min-height:48px;padding:0 16px;font-size:.92rem;background:var(--sup)}
+.inicio{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;font-weight:700;color:var(--ac);text-decoration:none}
+.bt:hover{filter:brightness(.97)}
+@media (min-width:820px){
+  .indice{flex-wrap:wrap;overflow:visible}
+  .cmd pre.longo{max-height:300px}
+}
+/* seção compacta: listas longas de códigos curtos (sec.compacto = true) */
+.compacto .cmd{padding:12px 14px;margin-top:8px;border-radius:16px}
+.compacto .cmd h3{font-size:1rem}
+.compacto .cmd-desc{margin-top:6px;font-size:.88rem}
+.compacto .cmd pre{margin-top:8px;padding:9px 12px;border-radius:10px}
+.compacto .cmd .bt{min-height:44px;margin-top:8px;font-size:.92rem}
+/* código curto que já é o título do cartão: uma linha só, com o botão ao lado */
+.compacto .cmd.igual{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
+.compacto .cmd.igual>*{grid-column:1}
+.compacto .cmd.igual pre{display:none}
+.compacto .cmd.igual h3{font-family:'JetBrains Mono',monospace;font-size:.98rem;font-weight:600;overflow-wrap:anywhere}
+.compacto .cmd.igual .bt{grid-column:2;grid-row:1/span 3;margin-top:0;min-width:92px;padding:0 14px;width:auto}
+.exemplo video{display:block;width:100%;height:auto;background:#000}

@@ -126,6 +126,12 @@ h1 i,h2 i{color:var(--ac)}
 .lista em{display:block;font-style:normal;color:var(--tx2);font-size:.93rem;margin-top:3px}
 .lista small{display:block;font-size:.78rem;font-weight:700;color:var(--tx3);margin-top:4px}
 .lista small mark{background:none;color:var(--ac)}
+.lista small b{font-weight:700;color:var(--tx2)}
+.ultimos{margin-top:14px;padding:12px 14px 4px;border:1.5px solid var(--linha);border-radius:16px;background:var(--sup)}
+.ultimos small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.ultimos a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;text-decoration:none;font-weight:600;font-size:.96rem;border-top:1px solid var(--linha)}
+.ultimos small+a{border-top:0}
+.ultimos a i{font-style:normal;color:var(--ac);font-size:1.2rem}
 .lista i{font-style:normal;font-size:1.5rem;color:var(--ac);transition:transform .3s var(--mola)}
 .mais-lista{width:100%;margin-top:16px}
 .vazio{padding:26px 0 6px;color:var(--tx2)}
@@ -267,6 +273,7 @@ h1 i,h2 i{color:var(--ac)}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg>
         <input id="busca" type="search" placeholder="Palavra do vídeo. Ex.: DINHEIRO" aria-label="Buscar guia pela palavra do vídeo ou pelo assunto" autocomplete="off" enterkeyhint="search">
       </label>
+      <div class="ultimos" id="ultimos" hidden></div>
       <div class="temas" id="temas" role="group" aria-label="Filtrar por assunto"></div>
       <ul class="lista" id="lista"></ul>
       <button class="bt bt-2 mais-lista" id="mais" type="button" hidden></button>
@@ -312,7 +319,7 @@ h1 i,h2 i{color:var(--ac)}
   </footer>
 </div>
 <noscript><p style="padding:24px">Ative o JavaScript do navegador para ver a lista de guias.</p></noscript>
-<script src="/padrao/guias.js?v=4"></script>
+<script src="/padrao/guias.js?v=5"></script>
 <script>
 (function () {
   const G = window.GUIAS || [], TEMAS = window.TEMAS || {}, $ = s => document.querySelector(s);
@@ -357,13 +364,23 @@ h1 i,h2 i{color:var(--ac)}
   $('#temas').innerHTML = `<button type="button" data-t="" class="on" aria-pressed="true">Tudo</button>` +
     usados.map(k => `<button type="button" data-t="${k}" aria-pressed="false">${esc(TEMAS[k])}</button>`).join('');
 
+  /* o que a pessoa já abriu fica guardado no aparelho dela (gravado pelas páginas dos guias) */
+  let vistos = {};
+  const lerVistos = () => { try { vistos = JSON.parse(localStorage.getItem('guias-vistos')) || {}; } catch (e) { vistos = {}; } };
+  const ja = g => { const v = vistos[g.slug]; return !v ? '' : ` · <b>${v.n && v.f >= v.n ? 'tudo copiado' : v.n && v.f ? `você copiou ${v.f} de ${v.n}` : 'já aberto'}</b>`; };
+  function ultimos() {
+    const l = G.filter(g => vistos[g.slug]).sort((a, b) => vistos[b.slug].t - vistos[a.slug].t).slice(0, 3), el = $('#ultimos');
+    el.hidden = !l.length;
+    el.innerHTML = l.length ? `<small>Você abriu por último</small>` + l.map(g => `<a href="/${g.slug}/"><span>${esc(g.titulo)}</span><i aria-hidden="true">›</i></a>`).join('') : '';
+  }
   function pintar() {
+    lerVistos(); ultimos();
     const t = limpa(termo.trim());
     const v = G.filter(g => (!tema || noTema(g, tema)) &&
       (!t || limpa([g.titulo, g.frase, g.palavra, g.busca, TEMAS[g.tema], ...(g.temas || []).map(k => TEMAS[k]), g.ia, g.itens, g.slug].join(' ')).includes(t)));
     const livre = !tema && !t, mostra = livre && !tudo ? v.slice(0, CORTE) : v;
     $('#lista').innerHTML = mostra.map(g => `<li><a href="/${g.slug}/"><span class="n${String(g.num).length > 2 ? ' m' : ''}" aria-hidden="true">${esc(g.num)}</span>
-      <div><strong>${esc(g.titulo)}</strong><em>${esc(g.frase)}</em><small>${esc([g.itens, g.ia].filter(Boolean).join(' · '))}${g.palavra ? ` · palavra <mark>${esc(g.palavra.split(' ').join(' ou '))}</mark>` : ''}</small></div><i aria-hidden="true">›</i></a></li>`).join('');
+      <div><strong>${esc(g.titulo)}</strong><em>${esc(g.frase)}</em><small>${esc([g.itens, g.ia].filter(Boolean).join(' · '))}${g.palavra ? ` · palavra <mark>${esc(g.palavra.split(' ').join(' ou '))}</mark>` : ''}${ja(g)}</small></div><i aria-hidden="true">›</i></a></li>`).join('');
     $('#vazio').hidden = v.length > 0;
     const mais = $('#mais'); mais.hidden = !(livre && !tudo && v.length > CORTE); mais.textContent = `Mostrar todos os ${v.length} guias`;
     $('#conta').textContent = v.length + (v.length === 1 ? ' guia' : ' guias');
@@ -379,6 +396,7 @@ h1 i,h2 i{color:var(--ac)}
   $('#limpar').addEventListener('click', () => { tema = ''; termo = ''; $('#busca').value = ''; pintar(); $('#busca').focus(); });
   $('#busca').value = termo;
   pintar();
+  addEventListener('pageshow', e => { if (e.persisted) pintar(); }); /* voltou de um guia pelo botão de voltar */
   if (q) requestAnimationFrame(() => $('#guias').scrollIntoView());
 
   /* palavra de exemplo da busca troca sozinha, letra por letra */

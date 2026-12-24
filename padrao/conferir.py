@@ -131,7 +131,7 @@ def conferir(slug):
     if G.get('exemplo') and not os.path.exists(os.path.join(RAIZ, slug, G['exemplo']['img'])): erros.append('imagem do exemplo não existe')
     if G.get('pdf') and not os.path.exists(os.path.join(RAIZ, slug, G['pdf'])): erros.append(f'PDF não gerado: {G["pdf"]}')
     if not G.get('pdf'): avisos.append('sem PDF')
-    for obrig in ('/padrao/guia.css?v=4', '/padrao/guia.js?v=4', 'id="tela"', 'class="barra"', 'class="rodape"', 'og:image', 'viewport'):
+    for obrig in ('/padrao/guia.css?v=5', '/padrao/guia.js?v=5', 'rel="canonical"', 'id="tela"', 'class="barra"', 'class="rodape"', 'og:image', 'viewport'):
         if obrig not in src: erros.append(f'casca incompleta: falta {obrig}')
     if re.search(r'<style|gsap|jspdf', src): erros.append('página tem CSS/JS próprio ou biblioteca antiga')
     # voz: travessão e clichês fora dos textos de copiar

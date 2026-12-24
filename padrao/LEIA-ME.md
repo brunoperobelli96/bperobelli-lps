@@ -17,12 +17,14 @@ Modelo curto (só comandos em sequência): `chatgpt-dinheiro-esquecido/index.htm
 <meta property="og:title" content="TITULO SEM ENFEITE">
 <meta property="og:description" content="UMA FRASE CURTA">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bperobelli.com.br/SLUG/">
+<link rel="canonical" href="https://bperobelli.com.br/SLUG/">
 <meta property="og:image" content="https://bperobelli.com.br/img/og.jpg">
 <meta name="theme-color" content="#f6f1e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/padrao/guia.css?v=4">
+<link rel="stylesheet" href="/padrao/guia.css?v=5">
 </head>
 <body>
 <div class="pagina">
@@ -33,12 +35,16 @@ Modelo curto (só comandos em sequência): `chatgpt-dinheiro-esquecido/index.htm
 <script>
 window.GUIA = { ... };
 </script>
-<script src="/padrao/guia.js?v=4"></script>
+<script src="/padrao/guia.js?v=5"></script>
 </body>
 </html>
 ```
 
 A barra do topo (volta para a página inicial), o rodapé com as redes e o "Veja também" são montados pelo `guia.js`.
+O `guia.js` também monta, sozinho: o bloco "Serviu para você?" (enviar o guia para alguém), o botão fixo que vira
+"Enviar para alguém" quando tudo foi copiado, e a memória da página (o que a pessoa já copiou e os guias que abriu ficam
+guardados no aparelho dela, em `localStorage`; a central usa isso para mostrar "Você abriu por último").
+Troque SLUG pelo nome da pasta nas duas linhas do endereço oficial (`og:url` e `canonical`).
 Não escreva CSS nem JavaScript próprios na página. Se o conteúdo não couber no formato, avise em vez de improvisar.
 
 ## Campos de `window.GUIA`
@@ -172,6 +178,11 @@ Não vira página. Entra em `100-comandos-slash-gpt/dados.js`, a página única 
 3. Depois de publicar, repita o `/?q=PALAVRA` no endereço de verdade.
 
 Página que não é guia (parceria, kit) fica fora de `guias.js` de propósito e entra na lista `OUTRAS` do `404.html`.
+
+## Mapa do site (Google)
+
+Depois de pôr a página na central, rode `python3 padrao/mapa.py`. Ele reescreve `sitemap.xml` e `robots.txt` a partir do
+`guias.js` e avisa se alguma página ficou sem o endereço oficial. Com `--acertar`, ele mesmo põe as duas linhas.
 
 ## Conferência antes de publicar (duas checagens)
 

@@ -13,6 +13,12 @@
    itens    '7 prompts', '15 cursos'...      num  o número grande da capa
    destaque true só nos quatro do "Comece por aqui" */
 window.TEMAS = { aprender: 'Aprender IA', dinheiro: 'Dinheiro', trabalho: 'Carreira', escrita: 'Escrita', fotos: 'Fotos e vídeo', privacidade: 'Privacidade', estudo: 'Estudo', vida: 'Casa e viagem', claude: 'Claude a fundo', negocios: 'Negócios' };
+/* Os guias que mais puxam gente, do mais forte para o menos (comentários nos Reels do Instagram de 1/10 a 24/12/2026,
+   dados da mLabs). O "Veja também" de cada guia mostra dois destes e um do mesmo assunto. Rever a cada dois ou três meses. */
+window.FORTES = ['chatgpt-marca-dagua', 'chatgpt-dinheiro-esquecido', '100-comandos-slash-gpt', 'chatgpt-500-vagas', 'certificados-gratis-ia',
+  'chatgpt-revela-voce', 'redesign-interiores-chatgpt', 'chatgpt-apagar-identidade-digital', 'Gpt-reescreve-curriculo', 'humanizar-textos',
+  'chatgpt-avalia-rosto', 'recursos-chatgpt'];
+
 window.GUIAS = [
   { slug: '100-comandos-slash-gpt', titulo: 'Quase 400 comandos secretos',
     frase: 'Todos numa página só, em 9 grupos, com exemplos reais e prontos para copiar.',

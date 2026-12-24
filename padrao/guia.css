@@ -159,3 +159,15 @@ body.sem-fixo{padding-bottom:env(safe-area-inset-bottom)}
 .compacto .cmd.igual h3{font-family:'JetBrains Mono',monospace;font-size:.98rem;font-weight:600;overflow-wrap:anywhere}
 .compacto .cmd.igual .bt{grid-column:2;grid-row:1/span 3;margin-top:0;min-width:92px;padding:0 14px;width:auto}
 .exemplo video{display:block;width:100%;height:auto;background:#000}
+/* fecho do guia, botão de recomeçar da barra fixa e link de abrir já escrito (24/12/2026) */
+.fecho{margin:38px 16px 0;padding:18px;border:1.5px solid var(--linha);border-radius:20px;background:var(--sup);display:flex;align-items:center;gap:14px}
+.fecho div{flex:1;min-width:0}
+.fecho b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:1.45rem;line-height:1.1}
+.fecho span{display:block;font-size:.92rem;color:var(--tx2);margin-top:4px}
+.fecho .bt{flex:none;background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.fecho+#mais .outros,.fecho+#mais .mais{margin-top:16px}
+.fixo .denovo{flex:none;min-height:44px;padding:0 6px;font-size:.84rem;font-weight:700;color:var(--ac)}
+.fixo [hidden]{display:none}
+.abrir{margin-top:6px;font-size:.88rem;color:var(--tx3);text-align:center}
+.abrir a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-weight:700;color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+
