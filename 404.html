@@ -69,13 +69,14 @@ footer{padding:20px 16px 28px;text-align:center;font-size:.8rem;color:var(--tx3)
   const OUTRAS = ['prompts-processos', 'minimal-club-black-friday', 'comandos-secretos-gpt', 'prompt-shortcuts-claude', 'plugins-claude1', 'chatgpt-codigos-retrato'];
   const limpa = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]/g, '');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let pedido = '';
-  try { pedido = decodeURIComponent(location.pathname.split('/').filter(Boolean)[0] || ''); } catch (e) { pedido = location.pathname.split('/').filter(Boolean)[0] || ''; }
+  const partes = location.pathname.split('/').filter(Boolean);
+  let pedido = partes[0] || '';
+  try { pedido = decodeURIComponent(pedido); } catch (e) {}
   const chave = limpa(pedido);
 
-  /* endereço certo com letra trocada: vai direto para o guia */
+  /* endereço certo com letra trocada, ou com sobra depois do nome do guia: vai direto para o guia */
   const certo = chave && [...G.map(g => g.slug), ...OUTRAS].find(s => limpa(s) === chave);
-  if (certo && certo !== pedido) {
+  if (certo && (certo !== pedido || partes.length > 1)) {
     let ja = false;
     try { ja = sessionStorage.getItem('ida404') === certo; sessionStorage.setItem('ida404', certo); } catch (e) {}
     if (!ja) { location.replace('/' + certo + '/' + location.hash); return; }
