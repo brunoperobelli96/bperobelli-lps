@@ -1,0 +1,12 @@
+{
+ "8-prompts-planilha-chatgpt": {
+  "motivo": "Em 24/12/2026 o Bruno mandou pôr os acentos nos 8 prompts (o original vinha sem).",
+  "sem_acento": true
+ },
+ "chatgpt-professor-idiomas": {
+  "motivo": "Em 24/12/2026 o Bruno mandou trocar inglês por [idioma] nos prompts.",
+  "trocas": {
+   "inglês": "[idioma]"
+  }
+ }
+}

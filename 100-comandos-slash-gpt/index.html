@@ -155,7 +155,7 @@ body.dentro .barra .volta{display:grid} body.dentro .barra a{display:none}
   </footer>
 </div>
 <noscript><p style="padding:24px">Ative o JavaScript do navegador para ver os comandos.</p></noscript>
-<script src="dados.js?v=7"></script>
+<script src="dados.js?v=8"></script>
 <script>
 /* ---------- coleções ---------- */
 const OBJ = [
@@ -190,6 +190,8 @@ function buscar(q) {
 /* ---------- salvos ---------- */
 let salvos;
 try { salvos = new Set(JSON.parse(localStorage.getItem('cmd-salvos') || '[]')); } catch (e) { salvos = new Set(); }
+/* comando que foi unido a outro: o salvo passa para o nome que ficou */
+DATA.forEach(x => (x.k || []).forEach(k => { if (salvos.delete(k)) salvos.add(x.c); }));
 function alternarSalvo(c) {
   salvos.has(c) ? salvos.delete(c) : salvos.add(c);
   try { localStorage.setItem('cmd-salvos', JSON.stringify([...salvos])); } catch (e) {}

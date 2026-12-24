@@ -7,6 +7,59 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALVO = re.compile(r'prompt-box|prompt-text|code-box|code-block|prompt-body-content|copy-text|skill-prompt-inner|^skill-block$|tool-prompt-inner|step-code|prompt-panel|^cod$|^prompt$|^code$|^texto$|^pedido-texto$', re.I)
 # links que mudaram de endereço no site de origem: antigo -> novo (conferido que o novo abre)
 TROCADOS = json.load(open(os.path.join(RAIZ, 'padrao', 'links-trocados.json'), encoding='utf8')) if os.path.exists(os.path.join(RAIZ, 'padrao', 'links-trocados.json')) else {}
+# texto de copiar que o Bruno mandou corrigir: a comparação com a cópia antiga aceita só a correção anotada aqui
+CORRIGIDOS = json.load(open(os.path.join(RAIZ, 'padrao', 'textos-corrigidos.json'), encoding='utf8')) if os.path.exists(os.path.join(RAIZ, 'padrao', 'textos-corrigidos.json')) else {}
+def sem_acento(t):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn')
+# a lista da página central: toda página de guia precisa de uma linha em padrao/guias.js
+def central():
+    js = "global.window={};require(process.argv[1]);console.log(JSON.stringify({g:window.GUIAS,t:window.TEMAS}))"
+    r = subprocess.run(['node', '-e', js, os.path.join(RAIZ, 'padrao', 'guias.js')], capture_output=True, text=True)
+    if r.returncode: return None, {}
+    d = json.loads(r.stdout); return {g['slug']: g for g in d['g']}, d['t']
+GUIAS, TEMAS = central()
+
+def conferir_central(slug, G):
+    """A linha da página em guias.js: existe, está completa e o número bate com a página."""
+    erros, avisos = [], []
+    if GUIAS is None: return ['padrao/guias.js não abre'], []
+    g = GUIAS.get(slug)
+    if not g: return ['página fora da central: falta a linha dela em padrao/guias.js (não aparece na página inicial nem no "Veja também")'], []
+    for campo in ('titulo', 'frase', 'tema', 'itens', 'num'):
+        if not g.get(campo): erros.append(f'central: falta "{campo}" na linha de guias.js')
+    if g.get('tema') and g['tema'] not in TEMAS: erros.append(f'central: tema "{g["tema"]}" não existe em TEMAS')
+    if not g.get('palavra'): avisos.append('central: linha sem a palavra do vídeo')
+    if g.get('titulo', '').rstrip().endswith('.'): avisos.append('central: título com ponto final')
+    m = re.match(r'(\d+) (prompts?|comandos?|códigos?|pedidos?)$', g.get('itens') or '')
+    if m and G:
+        # seção com abas (ChatGPT x Claude) repete o mesmo roteiro: conta a aba mais longa, não a soma
+        n = sum(max(sum(1 for c in a['itens'] if c.get('texto')) for a in sc['abas']) if sc.get('abas') else sum(1 for c in sc.get('itens') or [] if c.get('texto')) for sc in G.get('secoes') or [])
+        if n and n != int(m.group(1)): avisos.append(f'central diz "{g["itens"]}" e a página tem {n} textos de copiar')
+    return erros, avisos
+
+def conferir_comandos():
+    """Página única de comandos: o número da central bate com dados.js, nada repetido, toda imagem citada existe."""
+    erros = []
+    pasta = os.path.join(RAIZ, '100-comandos-slash-gpt')
+    js = "const s=require('fs').readFileSync(process.argv[1],'utf8');console.log(JSON.stringify(new Function(s.replace(/^const DATA=/,'return ').replace(/;\\s*$/,''))()))"
+    r = subprocess.run(['node', '-e', js, os.path.join(pasta, 'dados.js')], capture_output=True, text=True)
+    if r.returncode: return ['dados.js não abre']
+    D = json.loads(r.stdout)
+    ch = lambda c: re.sub(r'[-\s/]', '', sem_acento(c).lower())
+    nomes = {}
+    for x in D:
+        for c in [x['c']] + (x.get('k') or []):
+            if ch(c) in nomes: erros.append(f'comando repetido: {c} (já existe como {nomes[ch(c)]})')
+            nomes[ch(c)] = x['c']
+        for campo in ('i', 'a'):
+            if x.get(campo) and not os.path.exists(os.path.join(pasta, 'img', x[campo] + '.webp')): erros.append(f'imagem não existe: img/{x[campo]}.webp ({x["c"]})')
+    if [x['n'] for x in D] != list(range(1, len(D) + 1)): erros.append('numeração (n) fora de ordem')
+    g = (GUIAS or {}).get('100-comandos-slash-gpt') or {}
+    if str(g.get('num')) != str(len(D)) or not str(g.get('itens', '')).startswith(str(len(D)) + ' '): erros.append(f'central diz "{g.get("itens")}" e dados.js tem {len(D)} comandos: acerte itens e num em padrao/guias.js')
+    print(f'  {len(D)} comandos, {sum(1 for x in D if x.get("i"))} com resultado')
+    return erros
+
 IGNORA = re.compile(r'fonts\.g|cdnjs|instagram\.com/bperobelli|bperobelli\.com\.br/?$|w3\.org|schema\.org')
 
 class Velha(HTMLParser):
@@ -91,13 +144,18 @@ def conferir(slug):
         for m in re.finditer(r'(?:prompt|text|texto|code|cmd|copy)\s*:\s*(`[^`]{40,}`|"(?:[^"\\]|\\.){40,}"|\'(?:[^\'\\]|\\.){40,}\')', vsrc): v.textos.append(m.group(1)[1:-1])
         # compara com os textos de copiar já abertos (sem as barras de escape do código) e com a página inteira
         alvo = norm(' \n '.join(c['texto'] for _, c in itens_de(G) if c.get('texto'))) + ' ' + norm(src)
+        corr = CORRIGIDOS.get(slug) or {}
+        def acerta(t):
+            for de, para in (corr.get('trocas') or {}).items(): t = t.replace(de.lower(), para.lower())
+            return sem_acento(t) if corr.get('sem_acento') else t
+        if corr.get('sem_acento'): alvo = sem_acento(alvo)
         # página antiga que copiava de data-copy: o que valia era o texto do botão; o da tela podia ser um resumo
         n_tela = len({norm(t) for t in v.textos} - v.do_botao)
         so_resumo = bool(v.do_botao) and n_tela <= len(v.do_botao) and all(b in alvo for b in v.do_botao)
-        novos = sorted({norm(c['texto']) for _, c in itens_de(G) if c.get('texto')}, key=len, reverse=True)
+        novos = sorted({sem_acento(norm(c['texto'])) if corr.get('sem_acento') else norm(c['texto']) for _, c in itens_de(G) if c.get('texto')}, key=len, reverse=True)
         vistos = set()
         for t in v.textos:
-            n = norm(t)
+            n = acerta(norm(t))
             if n in vistos or len(n) < 30: continue
             vistos.add(n)
             if n not in alvo:
@@ -118,6 +176,7 @@ def conferir(slug):
         n_copia = sum(1 for s, c in itens_de(G) if c.get('texto'))
         print(f'  antiga: {len(vistos)} textos de copiar, {len(v.links)} links, {len(v.imgs)} imagens | nova: {n_copia} cartões de copiar')
     else: avisos.append('sem cópia antiga para comparar')
+    e, a = conferir_central(slug, G); erros += e; avisos += a
     return erros, avisos
 
 if __name__ == '__main__':
@@ -125,9 +184,10 @@ if __name__ == '__main__':
     if slugs == ['--todas']:
         slugs = sorted(d for d in os.listdir(RAIZ) if os.path.exists(os.path.join(RAIZ, d, 'index.html')) and 'window.GUIA' in open(os.path.join(RAIZ, d, 'index.html'), encoding='utf8').read() and not d.startswith('_'))
     ruim = 0
+    if sys.argv[1:] == ['--todas']: slugs.append('100-comandos-slash-gpt')
     for s in slugs:
         print(s)
-        e, a = conferir(s)
+        e, a = (conferir_comandos(), []) if s == '100-comandos-slash-gpt' else conferir(s)
         for x in e: print('  ERRO:', x)
         for x in a: print('  aviso:', x)
         if not e: print('  OK')

@@ -15,7 +15,7 @@ window.TEMAS = { aprender: 'Aprender IA', dinheiro: 'Dinheiro', trabalho: 'Carre
 window.GUIAS = [
   { slug: '100-comandos-slash-gpt', titulo: 'Quase 400 comandos secretos',
     frase: 'Todos numa página só, em 9 grupos, com exemplos reais e prontos para copiar.',
-    palavra: 'SEGREDO HUMANO', tema: 'aprender', ia: 'ChatGPT e Claude', itens: '396 comandos', num: '396', busca: 'CODIGO ESTUDO LIVRO ATALHOS SHORTCUTS SLASH', destaque: true },
+    palavra: 'SEGREDO HUMANO', tema: 'aprender', ia: 'ChatGPT e Claude', itens: '391 comandos', num: '391', busca: 'CODIGO ESTUDO LIVRO ATALHOS SHORTCUTS SLASH', destaque: true },
   { slug: 'chatgpt-dinheiro-esquecido', titulo: 'Ache o dinheiro esquecido no seu CPF',
     frase: 'Três comandos para a IA procurar nas bases oficiais.',
     palavra: 'DINHEIRO', tema: 'dinheiro', ia: 'ChatGPT e Claude', itens: '3 comandos', num: '3', destaque: true },
@@ -73,7 +73,7 @@ window.GUIAS = [
   { slug: 'imagem-outdoor', titulo: 'Transforme qualquer imagem em anúncio de outdoor',
     frase: 'Códigos para outdoor gigante, ensaio premium e capa de jornal.',
     palavra: '', tema: 'fotos', ia: 'ChatGPT', itens: '4 códigos', num: '4' },
-  { slug: 'chatgpt-professor-idiomas', titulo: 'ChatGPT como seu professor de inglês',
+  { slug: 'chatgpt-professor-idiomas', titulo: 'ChatGPT como seu professor de idiomas',
     frase: 'Tutor do zero, plano de 90 dias e parceiro de conversa com correção.',
     palavra: 'INGLÊS', tema: 'estudo', ia: 'ChatGPT', itens: '7 prompts', num: '7' },
   { slug: 'configuracoes-privacidade-chatgpt', titulo: 'Veja e apague o que a IA sabe sobre você',

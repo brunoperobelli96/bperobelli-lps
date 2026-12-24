@@ -130,11 +130,46 @@ node padrao/gerar-pdf.mjs <pasta-da-pagina> <endereço-sem-barras>
 
 O arquivo sai com o nome que está em `GUIA.pdf`, dentro da pasta. Mudou o conteúdo, gere de novo.
 
-## Página nova = linha nova na página central
+## Fechamento obrigatório: alimentar a página central
 
-A página inicial (`/index.html`) lista os guias a partir de `padrao/guias.js`.
-**Toda página nova precisa de uma linha no topo de `GUIAS`**, com `slug`, `titulo`, `frase`, `palavra` (a do vídeo), `tema`, `ia`, `itens`, `num` e, se precisar, `busca` (outras palavras que também devem achar o guia). A linha nova entra logo abaixo dos três com `destaque: true`.
-Sem essa linha a página não aparece na central nem no "Veja também" dos outros guias.
+A página inicial (`/index.html`) e o "Veja também" de cada guia leem tudo de `padrao/guias.js`. A página só está pronta quando a central sabe dela. **Este é sempre o último passo antes das checagens**, em página nova e em página alterada.
+
+### Página nova
+
+Ponha uma linha no topo de `GUIAS`, logo abaixo dos três com `destaque: true` (o mais novo aparece primeiro):
+
+```js
+{ slug: 'pasta-da-pagina', titulo: 'Título curto, sem ponto final',
+  frase: 'Uma frase do que a pessoa leva.',
+  palavra: 'PALAVRA', tema: 'trabalho', ia: 'ChatGPT', itens: '7 prompts', num: '7', busca: 'OUTRAS PALAVRAS' },
+```
+
+Como preencher, lendo a própria página (`window.GUIA`), sem inventar:
+
+- `titulo` e `frase`: saem do `titulo` e do `apoio` da página, encurtados. Mesma promessa, mesma voz.
+- `palavra`: a palavra que o vídeo manda comentar. Se a mesma página atende mais de um vídeo, as outras palavras vão em `busca`.
+- `tema`: uma das chaves de `TEMAS` (no topo do arquivo). Escolha pelo que a pessoa quer resolver, não pela ferramenta. Tema novo só com o OK do Bruno.
+- `ia`: `'ChatGPT'`, `'Claude'`, `'ChatGPT e Claude'` ou vazio (lista de cursos, por exemplo). Igual ao `selo` da página.
+- `itens` e `num`: contados na página (`'7 prompts'`, `'15 cursos'`). Têm de bater com os `fatos` e com o que a página entrega.
+- `busca`: sinônimos e nomes que a pessoa digitaria e que não estão no título (ex.: `'EXCEL TABELA'`).
+
+Antes de criar a página, procure na lista um guia com o mesmo tema e a mesma promessa. Se existir, a regra é juntar: o conteúdo novo entra na página que já existe e a palavra nova entra em `busca`. Duas páginas quase iguais confundem quem chega.
+
+### Página alterada
+
+Mudou o título, a promessa ou a quantidade de itens? Acerte a linha dela em `guias.js` na mesma hora. A linha não muda de lugar.
+
+### Comando ou código novo
+
+Não vira página. Entra em `100-comandos-slash-gpt/dados.js`, a página única dos comandos. Antes de pôr, procure pelo nome e pelo que ele faz: se já existe um comando que faz a mesma coisa, fica um nome só e o outro entra no campo `k` do que ficou (a busca e o link direto acham pelos dois). Depois acerte `itens` e `num` da linha `100-comandos-slash-gpt` em `guias.js` e suba o número de `dados.js?v=` no `index.html` dela.
+
+### Conferir que a central recebeu
+
+1. `python3 padrao/conferir.py <slug>` acusa erro se a página não tem linha em `guias.js`, se falta campo ou se o tema não existe, e avisa se o número da central é diferente do da página. Na página de comandos, confere o total, os repetidos e as imagens.
+2. Com o site servido na máquina, abra `/?q=PALAVRA`: o guia tem de aparecer na busca da página inicial. Abra também a página inicial sem busca e veja o guia novo no topo da lista.
+3. Depois de publicar, repita o `/?q=PALAVRA` no endereço de verdade.
+
+Página que não é guia (parceria, kit) fica fora de `guias.js` de propósito e entra na lista `OUTRAS` do `404.html`.
 
 ## Conferência antes de publicar (duas checagens)
 
@@ -142,6 +177,8 @@ Sem essa linha a página não aparece na central nem no "Veja também" dos outro
 2. Tela de celular: com o site servido na máquina (porta 8765), abrir `/_ferramentas/checar-tela.html?paginas=<slug>,<slug>`. A ferramenta abre cada página em 375 px e confere rolagem de lado, tela montada, texto quebrado, toque menor que 44 px, imagens, PDF, links internos, âncoras e erro de JavaScript. Sem `?paginas=` ela confere todas as páginas de `padrao/guias.js`.
 
 Para conferir tudo de uma vez: `python3 padrao/conferir.py --todas`. Só publica com as duas checagens limpas.
+
+Texto de copiar que o Bruno mandou corrigir (acento, troca de palavra): anote em `padrao/textos-corrigidos.json`, com o motivo. A checagem 1 passa a aceitar só essa correção; qualquer outra diferença continua sendo erro. Antes de mexer, guarde a versão atual em `_antigas/<slug>/index-antes-da-correcao-AAAA-MM-DD.html`, sem apagar o `index.html` que já está lá.
 
 ## Outras coisas que o motor aceita
 
