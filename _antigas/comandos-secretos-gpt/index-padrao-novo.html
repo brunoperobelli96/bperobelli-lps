@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100 comandos secretos do ChatGPT | Bruno Perobelli</title>
+<meta name="description" content="Comandos para colar no final de qualquer prompt do ChatGPT e mudar o formato e o tom da resposta. Em 10 categorias, prontos para copiar.">
+<meta property="og:title" content="100 comandos secretos do ChatGPT">
+<meta property="og:description" content="Cole uma palavra no final do prompt e a resposta muda. Comandos em 10 categorias, prontos para copiar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bperobelli.com.br/img/og.jpg">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/padrao/guia.css?v=4">
+</head>
+<body>
+<div class="pagina">
+  <header class="barra"><a href="/">Bruno Perobelli</a><span>Guia gratuito</span></header>
+  <main id="tela"></main>
+  <footer class="rodape"><a class="bt bt-2" href="https://www.instagram.com/bperobelli/" target="_blank" rel="noopener">Seguir @bperobelli</a></footer>
+</div>
+<script>
+window.GUIA = {
+  selo: 'ChatGPT',
+  termo: 'código',
+  titulo: '100 comandos <i>secretos</i> do ChatGPT.',
+  apoio: 'Cole uma palavra no final do seu pedido e a resposta muda completamente. Funciona direto no chat, sem plugin e sem ferramenta nova.',
+  fatos: ['10 categorias', 'Copiar e colar', 'Sem plugin'],
+  secoes: [
+    { id: 'comandos', nav: 'Escrita', selo: '8 códigos', titulo: 'Escrita e estilo',
+      apoio: 'Organizados por categoria. Use Ctrl+F (ou Cmd+F) pra achar rápido o que precisar.',
+      modo: '<b>Como usar:</b> escreva seu pedido normal e cole o código no final. Exemplo: <code>Explica o que é inflação ELI5</code>',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { id: 'escrita-e-estilo', titulo: '/human', desc: 'Reescreve o texto para parecer natural, não robótico', texto: '/human' },
+        { titulo: '/rewrite', desc: 'Reformula mantendo o significado principal', texto: '/rewrite' },
+        { titulo: '/improve', desc: 'Melhora clareza, fluidez e qualidade geral', texto: '/improve' },
+        { titulo: '/shorten', desc: 'Condensa em uma versão mais compacta', texto: '/shorten' },
+        { titulo: '/expand', desc: 'Adiciona detalhes, profundidade e contexto', texto: '/expand' },
+        { titulo: '/simplify', desc: 'Torna o texto mais fácil de entender', texto: '/simplify' },
+        { titulo: '/formal', desc: 'Muda o tom para profissional', texto: '/formal' },
+        { titulo: '/casual', desc: 'Muda o tom para relaxado e conversacional', texto: '/casual' }
+      ] },
+    { id: 'niveis-de-explicacao', nav: 'Explicação', selo: '9 códigos', titulo: 'Níveis de explicação',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'ELI5', desc: 'Explica como se você tivesse 5 anos', texto: 'ELI5' },
+        { titulo: 'EL10', desc: 'Simples, com um pouco mais de profundidade', texto: 'EL10' },
+        { titulo: 'EL15', desc: 'Nível básico de adolescente, com detalhe moderado', texto: 'EL15' },
+        { titulo: 'ELICollege', desc: 'Profundidade e rigor acadêmico', texto: 'ELICollege' },
+        { titulo: 'ELIPhD', desc: 'Altamente avançado e técnico', texto: 'ELIPhD' },
+        { titulo: '/analogies', desc: 'Explica usando comparações com coisas familiares', texto: '/analogies' },
+        { titulo: '/deep', desc: 'Explicação mais detalhada e em camadas', texto: '/deep' },
+        { titulo: '/why', desc: 'Foca na razão ou mecanismo por trás de algo', texto: '/why' },
+        { titulo: '/firstprinciples', desc: 'Decompõe até as verdades fundamentais', texto: '/firstprinciples' }
+      ] },
+    { id: 'formatacao-e-saida', nav: 'Formatação', selo: '8 códigos', titulo: 'Formatação e saída',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'TLDR', desc: 'Resumo mais curto e útil', texto: 'TLDR' },
+        { titulo: 'BULLETS', desc: 'Transforma a saída em tópicos', texto: 'BULLETS' },
+        { titulo: 'TABLE', desc: 'Formata como tabela para comparação', texto: 'TABLE' },
+        { titulo: 'CHECKLIST', desc: 'Converte em checklist acionável', texto: 'CHECKLIST' },
+        { titulo: 'STEPS', desc: 'Transforma em processo passo a passo', texto: 'STEPS' },
+        { titulo: '/outline', desc: 'Organiza em um esboço estruturado', texto: '/outline' },
+        { titulo: '/summary', desc: 'Resumo conciso dos pontos principais', texto: '/summary' },
+        { titulo: '/keypoints', desc: 'Extrai apenas os pontos mais importantes', texto: '/keypoints' }
+      ] },
+    { id: 'aprendizado-e-estudo', nav: 'Estudo', selo: '9 códigos', titulo: 'Aprendizado e estudo',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'QUIZME', desc: 'Cria perguntas de quiz a partir do material', texto: 'QUIZME' },
+        { titulo: 'FLASHCARDS', desc: 'Transforma o material em flashcards', texto: 'FLASHCARDS' },
+        { titulo: 'TESTME', desc: 'Testa o entendimento com perguntas', texto: 'TESTME' },
+        { titulo: 'SOCRATIC', desc: 'Ensina fazendo perguntas guiadas', texto: 'SOCRATIC' },
+        { titulo: '/socratic', desc: 'Muda para um estilo de ensino por perguntas', texto: '/socratic' },
+        { titulo: 'FEYNMAN', desc: 'Explica da forma mais simples para entendimento real', texto: 'FEYNMAN' },
+        { titulo: 'MISCONCEPTIONS', desc: 'Lista mal-entendidos comuns sobre um tema', texto: 'MISCONCEPTIONS' },
+        { titulo: 'TIMELINE', desc: 'Organiza em ordem cronológica', texto: 'TIMELINE' },
+        { titulo: '/teachme', desc: 'Estrutura a resposta como uma aula', texto: '/teachme' }
+      ] },
+    { id: 'brainstorming-e-ideias', nav: 'Ideias', selo: '9 códigos', titulo: 'Brainstorming e ideias',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'IDEAS10', desc: 'Gera 10 ideias em torno de um tema', texto: 'IDEAS10' },
+        { titulo: 'ALT3', desc: 'Fornece 3 alternativas diferentes', texto: 'ALT3' },
+        { titulo: 'HOOKS10', desc: 'Gera 10 ideias de ganchos para conteúdo', texto: 'HOOKS10' },
+        { titulo: 'HOOK10', desc: 'Cria 10 opções curtas de ganchos para testar', texto: 'HOOK10' },
+        { titulo: 'IDEAGEN', desc: 'Produz um leque mais amplo de direções', texto: 'IDEAGEN' },
+        { titulo: 'SCAMPER', desc: 'Usa o framework de criatividade SCAMPER', texto: 'SCAMPER' },
+        { titulo: 'REMIX', desc: 'Combina dois conceitos em uma ideia híbrida', texto: 'REMIX' },
+        { titulo: '/brainstorm100', desc: 'Força a geração de um lote massivo de ideias', texto: '/brainstorm100' },
+        { titulo: '/viralhooks', desc: 'Gera ganchos feitos para chamar atenção rápido', texto: '/viralhooks' }
+      ] },
+    { id: 'analise-e-decisao', nav: 'Análise', selo: '13 códigos', titulo: 'Análise e decisão',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'PROSCONS', desc: 'Lista vantagens e desvantagens', texto: 'PROSCONS' },
+        { titulo: 'SWOT', desc: 'Forças, fraquezas, oportunidades, ameaças', texto: 'SWOT' },
+        { titulo: 'COMPARE', desc: 'Compara duas ou mais opções lado a lado', texto: 'COMPARE' },
+        { titulo: '/assumptions', desc: 'Identifica suposições ocultas em uma afirmação', texto: '/assumptions' },
+        { titulo: '/counter', desc: 'Gera o contra-argumento mais forte', texto: '/counter' },
+        { titulo: '/debate', desc: 'Explora os dois lados de forma equilibrada', texto: '/debate' },
+        { titulo: '/steelman', desc: 'Constrói a versão mais forte de um argumento contrário', texto: '/steelman' },
+        { titulo: '/devilsadvocate', desc: 'Desafia sua ideia argumentando contra ela', texto: '/devilsadvocate' },
+        { titulo: 'RISKMAP', desc: 'Identifica os principais riscos em um plano', texto: 'RISKMAP' },
+        { titulo: 'SECONDORDER', desc: 'Olha além dos efeitos imediatos', texto: 'SECONDORDER' },
+        { titulo: 'REDTEAM', desc: 'Critica de forma agressiva para expor fraquezas', texto: 'REDTEAM' },
+        { titulo: 'DECIDE', desc: 'Cria um framework estruturado de decisão', texto: 'DECIDE' },
+        { titulo: 'PARETO', desc: 'Encontra as ações que geram mais resultado', texto: 'PARETO' }
+      ] },
+    { id: 'pensamento-avancado', nav: 'Pensamento', selo: '14 códigos', titulo: 'Pensamento avançado',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'DELTR', desc: 'Decompor, avaliar, limitar, transformar, reconstruir', texto: 'DELTR' },
+        { titulo: 'OODA', desc: 'Observar, orientar, decidir, agir', texto: 'OODA' },
+        { titulo: 'KILLCRITIC', desc: 'Força uma crítica direta focada em falhas', texto: 'KILLCRITIC' },
+        { titulo: 'PARADOX', desc: 'Procura contradições dentro de uma ideia', texto: 'PARADOX' },
+        { titulo: 'LENSSTACK', desc: 'Examina um tema por múltiplas perspectivas', texto: 'LENSSTACK' },
+        { titulo: 'X10THINK', desc: 'Pensa 10x mais profundamente antes de responder', texto: 'X10THINK' },
+        { titulo: 'HIDDENASSUMPTIONS', desc: 'Revela suposições fáceis de não notar', texto: 'HIDDENASSUMPTIONS' },
+        { titulo: 'FRACTAL', desc: 'Explora dando zoom em diferentes níveis', texto: 'FRACTAL' },
+        { titulo: 'BLACKSWAN', desc: 'Foca em possibilidades raras de alto impacto', texto: 'BLACKSWAN' },
+        { titulo: 'REVERSEENGINEER', desc: 'Infere como algo funciona, de trás para frente', texto: 'REVERSEENGINEER' },
+        { titulo: 'SIGNALVSNOISE', desc: 'Separa informação útil de distrações', texto: 'SIGNALVSNOISE' },
+        { titulo: 'HYPOTHESISGEN', desc: 'Gera múltiplas explicações para uma observação', texto: 'HYPOTHESISGEN' },
+        { titulo: 'SYSTEMMAP', desc: 'Mapeia atores, forças e relações de um sistema', texto: 'SYSTEMMAP' },
+        { titulo: 'META', desc: 'Examina o enquadramento da própria pergunta', texto: 'META' }
+      ] },
+    { id: 'criativo-e-conteudo', nav: 'Conteúdo', selo: '7 códigos', titulo: 'Criativo e conteúdo',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/simulate', desc: 'Simula um cenário, conversa ou role-play', texto: '/simulate' },
+        { titulo: '/predict', desc: 'Projeta resultados futuros prováveis', texto: '/predict' },
+        { titulo: '/futurehistory', desc: 'Descreve o futuro como se já tivesse acontecido', texto: '/futurehistory' },
+        { titulo: '/reverse', desc: 'Descreve o fracasso primeiro e depois inverte', texto: '/reverse' },
+        { titulo: 'SCRIPT', desc: 'Formata a saída como roteiro para vídeo ou diálogo', texto: 'SCRIPT' },
+        { titulo: 'THREAD', desc: 'Estrutura a resposta como thread de rede social', texto: 'THREAD' },
+        { titulo: '/storymode', desc: 'Muda a resposta para um estilo narrativo', texto: '/storymode' }
+      ] },
+    { id: 'programacao', nav: 'Programação', selo: '3 códigos', titulo: 'Programação',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'DEBUG', desc: 'Encontra possíveis bugs ou erros no código', texto: 'DEBUG' },
+        { titulo: 'EXPLAINCODE', desc: 'Explica o que o código faz em linguagem simples', texto: 'EXPLAINCODE' },
+        { titulo: 'OPTIMIZE', desc: 'Melhora o código em velocidade e eficiência', texto: 'OPTIMIZE' }
+      ] },
+    { id: 'utilidade-e-poder', nav: 'Utilidade', selo: '18 códigos', titulo: 'Utilidade e poder',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/convert', desc: 'Converte conteúdo de um formato para outro', texto: '/convert' },
+        { titulo: '/translate', desc: 'Traduz o texto para outro idioma', texto: '/translate' },
+        { titulo: '/tonechange', desc: 'Muda o tom emocional ou estilístico', texto: '/tonechange' },
+        { titulo: '/examples', desc: 'Adiciona exemplos para facilitar o entendimento', texto: '/examples' },
+        { titulo: '/usecases', desc: 'Lista situações práticas em que a ideia se aplica', texto: '/usecases' },
+        { titulo: '/breakdown', desc: 'Divide um tema complexo em partes menores', texto: '/breakdown' },
+        { titulo: '/stepbystep', desc: 'Força um processo sequencial', texto: '/stepbystep' },
+        { titulo: '/insights', desc: 'Extrai observações ou padrões notáveis', texto: '/insights' },
+        { titulo: '/clarify', desc: 'Esclarece ambiguidades no significado', texto: '/clarify' },
+        { titulo: '/expandideas', desc: 'Pega uma ideia bruta e a desenvolve mais', texto: '/expandideas' },
+        { titulo: '/compress', desc: 'Reduz o conteúdo preservando a mensagem principal', texto: '/compress' },
+        { titulo: '/reframe', desc: 'Apresenta a mesma ideia sob outro ângulo', texto: '/reframe' },
+        { titulo: '/coach', desc: 'Estrutura a resposta como orientação de um mentor', texto: '/coach' },
+        { titulo: '/critique', desc: 'Revisa o trabalho e aponta o que melhorar', texto: '/critique' },
+        { titulo: '/improvehooks', desc: 'Refina os ganchos para ficarem mais atraentes', texto: '/improvehooks' },
+        { titulo: '/systemrewrite', desc: 'Reescreve o texto para ficar mais estruturado', texto: '/systemrewrite' },
+        { titulo: '/autoprompt', desc: 'Gera um prompt melhor a partir de um pedido bruto', texto: '/autoprompt' },
+        { titulo: '/godmode', desc: 'Força uma resposta mais assertiva e completa', texto: '/godmode' }
+      ] },
+    { id: 'como-usar', nav: 'Como usar', selo: 'Passo a passo', titulo: 'Como usar os comandos',
+      apoio: 'O comando é um complemento do que você já escreve.',
+      itens: [
+        { titulo: 'Escreva seu pedido normal',
+          desc: '<p>Pergunte o que precisar, do jeito que você já faz hoje.</p><p>Exemplo: <code>Explica o que é inflação</code></p>' },
+        { titulo: 'Cole o comando no final',
+          desc: '<p>Adicione o código de um dos comandos da lista, sem mais nada.</p><p>Exemplo: <code>Explica o que é inflação ELI5</code></p>' },
+        { titulo: 'Receba a resposta no formato certo',
+          desc: '<p>O ChatGPT entende o comando como instrução de formato e tom.</p><p>No exemplo, vem uma resposta simples, como se você tivesse 5 anos.</p>' },
+        { tipo: 'aviso', html: '<b>Dica:</b> comandos com barra (<code>/rewrite</code>) e sem barra (<code>TLDR</code>) funcionam do mesmo jeito. Use o que vier no fluxo da frase.' }
+      ],
+      fim: 'Quer ver o resultado de cada um antes de usar? <a href="/100-comandos-slash-gpt/">Veja a página com mais de 240 comandos e exemplos</a>.' }
+  ],
+  fontes: [['mavgpt.ai', 'https://mavgpt.ai/resources/chatgpt-secret-codes', '(fonte original da lista)']]
+};
+</script>
+<script src="/padrao/guia.js?v=4"></script>
+</body>
+</html>

@@ -13,9 +13,9 @@
    destaque true só nos três do "Comece por aqui" */
 window.TEMAS = { aprender: 'Aprender IA', dinheiro: 'Dinheiro', trabalho: 'Carreira', escrita: 'Escrita', fotos: 'Fotos e vídeo', privacidade: 'Privacidade', estudo: 'Estudo', vida: 'Casa e viagem', claude: 'Claude a fundo', negocios: 'Negócios' };
 window.GUIAS = [
-  { slug: '100-comandos-slash-gpt', titulo: 'Mais de 240 comandos secretos',
-    frase: 'Veja o resultado real de cada um antes de copiar.',
-    palavra: 'SEGREDO HUMANO', tema: 'aprender', ia: 'ChatGPT e Claude', itens: '246 comandos', num: '246', busca: 'CODIGO ESTUDO LIVRO', destaque: true },
+  { slug: '100-comandos-slash-gpt', titulo: 'Quase 400 comandos secretos',
+    frase: 'Todos numa página só, em 9 grupos, com exemplos reais e prontos para copiar.',
+    palavra: 'SEGREDO HUMANO', tema: 'aprender', ia: 'ChatGPT e Claude', itens: '398 comandos', num: '398', busca: 'CODIGO ESTUDO LIVRO', destaque: true },
   { slug: 'chatgpt-dinheiro-esquecido', titulo: 'Ache o dinheiro esquecido no seu CPF',
     frase: 'Três comandos para a IA procurar nas bases oficiais.',
     palavra: 'DINHEIRO', tema: 'dinheiro', ia: 'ChatGPT e Claude', itens: '3 comandos', num: '3', destaque: true },
@@ -178,9 +178,6 @@ window.GUIAS = [
   { slug: 'codigos-secretos-estudo', titulo: '3 códigos secretos para estudar com o ChatGPT',
     frase: 'Dúvidas, perguntas de prova e flashcards na mesma conversa.',
     palavra: '', tema: 'estudo', ia: 'ChatGPT', itens: '3 códigos e 2 extras', num: '3' },
-  { slug: 'comandos-secretos-gpt', titulo: 'Comandos secretos do ChatGPT, por categoria',
-    frase: 'Cole uma palavra no final do pedido e a resposta muda de formato e tom.',
-    palavra: '', tema: 'aprender', ia: 'ChatGPT', itens: '98 códigos', num: '98' },
   { slug: 'cursos-claude', titulo: '18 cursos gratuitos do Claude',
     frase: 'Os cursos oficiais da Anthropic, por trilha, com resumo e link direto.',
     palavra: '', tema: 'aprender', ia: 'Claude', itens: '18 cursos', num: '18' },
@@ -205,9 +202,6 @@ window.GUIAS = [
   { slug: 'mirofish', titulo: 'MiroFish: milhares de pessoas testando a sua ideia',
     frase: 'Instale em 3 passos, sem terminal, e teste a ideia com um pedido pronto.',
     palavra: 'MIRO', tema: 'negocios', ia: 'Claude', itens: '3 passos', num: '3' },
-  { slug: 'prompt-shortcuts-claude', titulo: '100 atalhos de prompt para o Claude',
-    frase: 'Cole um código no final do prompt e a resposta muda de formato e tom.',
-    palavra: '', tema: 'aprender', ia: 'Claude', itens: '100 códigos', num: '100' },
   { slug: 'prompts-curriculos', titulo: '4 prompts para um currículo irrecusável',
     frase: 'Diagnóstico, palavras-chave, reescrita e simulação de entrevista.',
     palavra: '', tema: 'trabalho', ia: 'Claude', itens: '4 prompts', num: '4' },

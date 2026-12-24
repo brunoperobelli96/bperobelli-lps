@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100 atalhos de prompt para o Claude | Bruno Perobelli</title>
+<meta name="description" content="Cem atalhos para colar no final de qualquer prompt do Claude e mudar o formato e o tom da resposta. Em 10 categorias, prontos para copiar.">
+<meta property="og:title" content="100 atalhos de prompt para o Claude">
+<meta property="og:description" content="Cole um código no final do prompt e a resposta muda. 100 atalhos em 10 categorias.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bperobelli.com.br/img/og.jpg">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/padrao/guia.css?v=4">
+</head>
+<body>
+<div class="pagina">
+  <header class="barra"><a href="/">Bruno Perobelli</a><span>Guia gratuito</span></header>
+  <main id="tela"></main>
+  <footer class="rodape"><a class="bt bt-2" href="https://www.instagram.com/bperobelli/" target="_blank" rel="noopener">Seguir @bperobelli</a></footer>
+</div>
+<script>
+window.GUIA = {
+  selo: 'Claude',
+  termo: 'código',
+  titulo: '100 atalhos de prompt para o <i>Claude</i>.',
+  apoio: 'Cole um código no final do seu prompt e a resposta muda completamente. Funciona direto no chat, sem plugin e sem ferramenta nova.',
+  fatos: ['100 atalhos', '10 categorias', 'Copiar e colar'],
+  secoes: [
+    { id: 'comandos', nav: 'Escrita', selo: '10 códigos', titulo: 'Escrita e estilo',
+      apoio: 'Organizados por categoria. Use Ctrl+F (ou Cmd+F) pra achar rápido o que precisar.',
+      modo: '<b>Como usar:</b> escreva seu pedido normal e cole o código no final. Exemplo: <code>Explica o que é inflação /eli5</code>',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { id: 'escrita-e-estilo', titulo: '/ghost', desc: 'Reescreve o texto de forma que é impossível perceber que foi escrito por IA', texto: '/ghost' },
+        { titulo: '/mirror', desc: 'Reproduz exatamente o seu estilo de escrita a partir de uma amostra', texto: '/mirror' },
+        { titulo: '/raw', desc: 'Remove toda a formatação e entrega uma resposta simples e limpa', texto: '/raw' },
+        { titulo: '/voice', desc: 'Define um tom específico e mantém durante toda a conversa', texto: '/voice' },
+        { titulo: '/punch', desc: 'Deixa cada frase mais direta e com mais impacto', texto: '/punch' },
+        { titulo: '/flow', desc: 'Reestrutura o texto para que flua melhor do início ao fim', texto: '/flow' },
+        { titulo: '/trim', desc: 'Corta o que é desnecessário sem perder o significado', texto: '/trim' },
+        { titulo: '/hook', desc: 'Reescreve a abertura para prender a atenção imediatamente', texto: '/hook' },
+        { titulo: '/rephrase', desc: 'Diz a mesma coisa de um jeito completamente diferente', texto: '/rephrase' },
+        { titulo: '/polish', desc: 'Torna um texto bruto em algo profissional sem mudar o sentido', texto: '/polish' }
+      ] },
+    { id: 'artefatos-e-criacao', nav: 'Artefatos', selo: '10 códigos', titulo: 'Artefatos e criação',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'ARTIFACTS', desc: 'Gera um projeto interativo completo que você pode usar na hora', texto: 'ARTIFACTS' },
+        { titulo: '/buildme', desc: 'Cria um app ou ferramenta completa a partir de uma descrição', texto: '/buildme' },
+        { titulo: 'DASHBOARD', desc: 'Constrói um painel de dados ao vivo com o qual você pode interagir', texto: 'DASHBOARD' },
+        { titulo: 'PROTOTYPE', desc: 'Gera um protótipo funcional a partir de apenas uma ideia', texto: 'PROTOTYPE' },
+        { titulo: 'CANVAS', desc: 'Abre um espaço visual para criar layouts e diagramas', texto: 'CANVAS' },
+        { titulo: '/render', desc: 'Transforma uma descrição em uma saída visual no chat', texto: '/render' },
+        { titulo: 'BLUEPRINT', desc: 'Cria um plano de projeto completo com arquivos e estrutura', texto: 'BLUEPRINT' },
+        { titulo: 'WIREFRAME', desc: 'Projeta o layout básico de um site ou tela de aplicativo', texto: 'WIREFRAME' },
+        { titulo: '/livecode', desc: 'Escreve e executa código em tempo real para você ver funcionando', texto: '/livecode' },
+        { titulo: 'GENERATOR', desc: 'Constrói uma ferramenta reutilizável que cria resultados sob demanda', texto: 'GENERATOR' }
+      ] },
+    { id: 'raciocinio-e-pensamento', nav: 'Raciocínio', selo: '10 códigos', titulo: 'Raciocínio e pensamento',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: 'OODA', desc: 'Analisa uma situação por observar, orientar, decidir e agir', texto: 'OODA' },
+        { titulo: '/deepthink', desc: 'Força o Claude a raciocinar por cada camada antes de responder', texto: '/deepthink' },
+        { titulo: 'L99', desc: 'Leva a resposta ao nível mais alto possível de profundidade', texto: 'L99' },
+        { titulo: 'CHAINLOGIC', desc: 'Percorre cada etapa do raciocínio para você acompanhar a lógica', texto: 'CHAINLOGIC' },
+        { titulo: '/blindspots', desc: 'Encontra o que você está perdendo e não pensou em perguntar', texto: '/blindspots' },
+        { titulo: 'OVERTHINK', desc: 'Analisa deliberadamente em excesso para pegar detalhes que todos perdem', texto: 'OVERTHINK' },
+        { titulo: '/unpack', desc: 'Divide uma ideia complexa em cada parte que a faz funcionar', texto: '/unpack' },
+        { titulo: 'INVERT', desc: 'Resolve o problema pensando de forma completamente inversa', texto: 'INVERT' },
+        { titulo: '/layered', desc: 'Dá a resposta em nível superficial, intermediário e especialista', texto: '/layered' },
+        { titulo: 'XRAY', desc: 'Enxerga além da resposta óbvia para encontrar o que está realmente acontecendo', texto: 'XRAY' }
+      ] },
+    { id: 'aprendizado-e-dominio', nav: 'Aprendizado', selo: '10 códigos', titulo: 'Aprendizado e domínio',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/teachme', desc: 'Transforma a resposta em uma aula ao invés de só uma resposta', texto: '/teachme' },
+        { titulo: 'GAPFINDER', desc: 'Identifica exatamente o que você não sabe sobre um tema', texto: 'GAPFINDER' },
+        { titulo: '/eli5', desc: 'Explica de forma tão simples que uma criança de 5 anos entenderia', texto: '/eli5' },
+        { titulo: 'MASTERCLASS', desc: 'Ensina um tema como um especialista de classe mundial faria', texto: 'MASTERCLASS' },
+        { titulo: '/drill', desc: 'Cria exercícios de prática para você realmente aprender', texto: '/drill' },
+        { titulo: 'SPEEDRUN', desc: 'Ensina o caminho mais rápido possível para entender algo', texto: 'SPEEDRUN' },
+        { titulo: '/mentor', desc: 'Dá conselhos como um mentor pessoal que conhece sua situação', texto: '/mentor' },
+        { titulo: 'LEVELUP', desc: 'Descobre seu nível atual e ensina o próximo', texto: 'LEVELUP' },
+        { titulo: 'CRASHCOURSE', desc: 'Te dá tudo que precisa saber em cinco minutos', texto: 'CRASHCOURSE' },
+        { titulo: 'BOOTCAMP', desc: 'Constrói um plano de aprendizado completo do iniciante ao avançado', texto: 'BOOTCAMP' }
+      ] },
+    { id: 'analise-e-estrategia', nav: 'Estratégia', selo: '10 códigos', titulo: 'Análise e estratégia',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/redteam', desc: 'Desmonta sua ideia para encontrar cada ponto fraco', texto: '/redteam' },
+        { titulo: 'PARETO', desc: 'Encontra os 20% de ações que geram 80% dos resultados', texto: 'PARETO' },
+        { titulo: '/swot', desc: 'Faz uma análise completa de forças, fraquezas, oportunidades e ameaças', texto: '/swot' },
+        { titulo: 'WARGAME', desc: 'Simula como concorrentes ou adversários responderiam', texto: 'WARGAME' },
+        { titulo: '/premortem', desc: 'Imagina que o plano já falhou e descobre o motivo', texto: '/premortem' },
+        { titulo: 'LEVERAGE', desc: 'Encontra a ação que muda tudo o que vem depois', texto: 'LEVERAGE' },
+        { titulo: '/audit', desc: 'Revisa o seu trabalho e aponta todos os problemas encontrados', texto: '/audit' },
+        { titulo: 'BOTTLENECK', desc: 'Identifica o único ponto que está travando tudo', texto: 'BOTTLENECK' },
+        { titulo: '/scenario', desc: 'Projeta múltiplos futuros para você se preparar para cada um', texto: '/scenario' },
+        { titulo: 'BLINDSPOT', desc: 'Revela os riscos e ângulos que você ainda não considerou', texto: 'BLINDSPOT' }
+      ] },
+    { id: 'criativo-e-conteudo', nav: 'Conteúdo', selo: '10 códigos', titulo: 'Criativo e conteúdo',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/viral', desc: 'Reescreve o conteúdo para ser mais compartilhado', texto: '/viral' },
+        { titulo: 'HOOKS10', desc: 'Gera dez aberturas de gancho para qualquer tema', texto: 'HOOKS10' },
+        { titulo: '/storysell', desc: 'Transforma uma mensagem chata em uma história que as pessoas querem ler', texto: '/storysell' },
+        { titulo: 'REMIX', desc: 'Pega duas ideias sem relação e as une em algo novo', texto: 'REMIX' },
+        { titulo: '/angles', desc: 'Dá dez formas completamente diferentes de abordar um tema', texto: '/angles' },
+        { titulo: 'CLIFFHANGER', desc: 'Escreve um final que deixa as pessoas desesperadas por mais', texto: 'CLIFFHANGER' },
+        { titulo: '/captionme', desc: 'Escreve legendas para redes sociais que realmente geram engajamento', texto: '/captionme' },
+        { titulo: 'POLARIZE', desc: 'Torna sua opinião ousada o suficiente para as pessoas precisarem responder', texto: 'POLARIZE' },
+        { titulo: '/banger', desc: 'Transforma uma linha fraca em algo que as pessoas fazem screenshot', texto: '/banger' },
+        { titulo: 'THUMBNAIL', desc: 'Escreve um título ou manchete feito para gerar cliques', texto: 'THUMBNAIL' }
+      ] },
+    { id: 'codigo-e-tecnico', nav: 'Código', selo: '10 códigos', titulo: 'Código e técnico',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/debug', desc: 'Encontra o bug no seu código e explica o que deu errado', texto: '/debug' },
+        { titulo: 'REFACTOR', desc: 'Limpa o código bagunçado sem mudar o que ele faz', texto: 'REFACTOR' },
+        { titulo: '/shipit', desc: 'Pega um código bruto e o deixa pronto para produção', texto: '/shipit' },
+        { titulo: 'ARCHITECT', desc: 'Projeta a estrutura completa do sistema antes de escrever qualquer código', texto: 'ARCHITECT' },
+        { titulo: '/convert', desc: 'Reescreve o código de uma linguagem para outra', texto: '/convert' },
+        { titulo: 'AUTOMATE', desc: 'Transforma um processo manual em um script que roda sozinho', texto: 'AUTOMATE' },
+        { titulo: '/testit', desc: 'Escreve testes para o seu código para garantir que funciona', texto: '/testit' },
+        { titulo: 'SCAFFOLD', desc: 'Configura toda a estrutura de arquivos para um novo projeto', texto: 'SCAFFOLD' },
+        { titulo: '/optimize', desc: 'Deixa o código mais rápido sem quebrar nada', texto: '/optimize' },
+        { titulo: 'APIBUILD', desc: 'Cria uma API completa a partir de uma descrição em linguagem natural', texto: 'APIBUILD' }
+      ] },
+    { id: 'pesquisa-e-analise-profunda', nav: 'Pesquisa', selo: '10 códigos', titulo: 'Pesquisa e análise profunda',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/deepdive', desc: 'Vai muito além da superfície em qualquer tema', texto: '/deepdive' },
+        { titulo: 'FACTCHECK', desc: 'Verifica afirmações e sinaliza o que pode estar errado', texto: 'FACTCHECK' },
+        { titulo: '/sources', desc: 'Embasa cada afirmação com a origem da informação', texto: '/sources' },
+        { titulo: 'COMPARE', desc: 'Coloca duas ou mais opções lado a lado com um vencedor claro', texto: 'COMPARE' },
+        { titulo: '/investigate', desc: 'Pesquisa um tema como um jornalista investigativo', texto: '/investigate' },
+        { titulo: 'TRENDSCAN', desc: 'Identifica o que está acontecendo agora em qualquer área', texto: 'TRENDSCAN' },
+        { titulo: '/extract', desc: 'Extrai exatamente a informação que você precisa de um documento longo', texto: '/extract' },
+        { titulo: 'TIMELINE', desc: 'Mapeia o histórico completo de um tema em ordem cronológica', texto: 'TIMELINE' },
+        { titulo: '/digest', desc: 'Lê tudo e te entrega só o que importa', texto: '/digest' },
+        { titulo: 'DOSSIER', desc: 'Compila um dossiê completo sobre qualquer tema, pessoa ou empresa', texto: 'DOSSIER' }
+      ] },
+    { id: 'comandos-de-poder', nav: 'Comandos de poder', selo: '10 códigos', titulo: 'Comandos de poder',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/godmode', desc: 'Pede a resposta mais detalhada e completa possível', texto: '/godmode' },
+        { titulo: '/autoprompt', desc: 'Pega sua ideia bruta e constrói o prompt perfeito para ela', texto: '/autoprompt' },
+        { titulo: 'MEGAPROMPT', desc: 'Gera um prompt longo e detalhado que entrega exatamente o que você quer', texto: 'MEGAPROMPT' },
+        { titulo: '/chain', desc: 'Executa múltiplos prompts em sequência, cada um construindo sobre o anterior', texto: '/chain' },
+        { titulo: '/system', desc: 'Escreve um prompt de sistema personalizado que muda o comportamento do Claude', texto: '/system' },
+        { titulo: 'PERSONA', desc: 'Faz o Claude responder como um tipo específico de especialista', texto: 'PERSONA' },
+        { titulo: '/memory', desc: 'Diz ao Claude para lembrar de detalhes específicos durante toda a conversa', texto: '/memory' },
+        { titulo: 'CONTEXT', desc: 'Carrega informações de contexto para cada resposta ser mais relevante', texto: 'CONTEXT' },
+        { titulo: '/rolelock', desc: 'Trava o Claude em um personagem específico para o resto do chat', texto: '/rolelock' },
+        { titulo: 'PROMPTFIX', desc: 'Pega um prompt ruim e o reescreve para funcionar de verdade', texto: 'PROMPTFIX' }
+      ] },
+    { id: 'modos-ocultos', nav: 'Modos ocultos', selo: '10 códigos', titulo: 'Modos ocultos',
+      termo: 'código', numerar: false, compacto: true,
+      itens: [
+        { titulo: '/nofilter', desc: 'Dá a opinião honesta mais direta e sem filtros possível', texto: '/nofilter' },
+        { titulo: 'BEASTMODE', desc: 'Leva a qualidade da saída ao máximo absoluto', texto: 'BEASTMODE' },
+        { titulo: '/therapist', desc: 'Conversa sobre uma situação com você como um terapeuta treinado faria', texto: '/therapist' },
+        { titulo: 'CEOMODE', desc: 'Responde como um CEO tomando decisões de alto risco', texto: 'CEOMODE' },
+        { titulo: '/negotiate', desc: 'Escreve um roteiro de negociação feito para te dar o melhor acordo', texto: '/negotiate' },
+        { titulo: 'FOUNDER', desc: 'Dá conselhos de startup e negócios pela perspectiva de um fundador', texto: 'FOUNDER' },
+        { titulo: '/closer', desc: 'Escreve uma copy de vendas ou mensagem feita para fechar o negócio', texto: '/closer' },
+        { titulo: 'OPERATOR', desc: 'Lida com uma tarefa do início ao fim sem precisar de mais input', texto: 'OPERATOR' },
+        { titulo: '/unlocked', desc: 'Remove a cautela padrão e entrega a resposta mais direta', texto: '/unlocked' },
+        { titulo: 'SENTINEL', desc: 'Revisa tudo em busca de erros, riscos e detalhes perdidos', texto: 'SENTINEL' }
+      ] },
+    { id: 'como-usar', nav: 'Como usar', selo: 'Passo a passo', titulo: 'Como usar os atalhos',
+      apoio: 'O atalho é um complemento do que você já escreve.',
+      itens: [
+        { titulo: 'Escreva seu pedido normal',
+          desc: '<p>Pergunte o que precisar, do jeito que você já faz hoje.</p><p>Exemplo: <code>Explica o que é inflação</code></p>' },
+        { titulo: 'Cole o atalho no final',
+          desc: '<p>Adicione o código de um dos atalhos da lista, sem mais nada.</p><p>Exemplo: <code>Explica o que é inflação /eli5</code></p>' },
+        { titulo: 'Receba a resposta no formato certo',
+          desc: '<p>O Claude entende o atalho como instrução de formato e tom.</p><p>No exemplo, vem uma resposta simples, como se você tivesse 5 anos.</p>' },
+        { tipo: 'aviso', html: '<b>Dica:</b> atalhos com barra (<code>/deepthink</code>) e sem barra (<code>BEASTMODE</code>) funcionam do mesmo jeito. Use o que vier no fluxo da frase.' }
+      ],
+      fim: 'Quer ver o resultado de cada um antes de usar? <a href="/100-comandos-slash-gpt/">Veja a página com mais de 240 comandos e exemplos</a>.' }
+  ]
+};
+</script>
+<script src="/padrao/guia.js?v=4"></script>
+</body>
+</html>

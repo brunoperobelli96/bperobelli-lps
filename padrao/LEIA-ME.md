@@ -122,7 +122,7 @@ Se um item tem vários prompts, cada prompt vira um cartão, com `rotulo` dizend
 
 ## PDF
 
-Toda página de guia tem PDF (menos a página de 246 comandos). Depois de escrever a página:
+Toda página de guia tem PDF (menos a página de comandos, `100-comandos-slash-gpt`, que é a página única de todos os comandos: comando novo entra em `dados.js` dela, nunca numa lista separada). Depois de escrever a página:
 
 ```bash
 node padrao/gerar-pdf.mjs <pasta-da-pagina> <endereço-sem-barras>
