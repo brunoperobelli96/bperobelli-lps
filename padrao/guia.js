@@ -94,7 +94,7 @@
     <small>Guia gratuito · Bruno Perobelli · IA do jeito simples</small>`;
   /* ícone da aba: o mesmo da página inicial, em todo guia que não trouxer o seu */
   if (!document.querySelector('link[rel~="icon"]')) { const ic = document.createElement('link'); ic.rel = 'icon'; ic.href = '/img/bruno-instagram.webp'; document.head.appendChild(ic); }
-  const lista = document.createElement('script'); lista.src = '/padrao/guias.js?v=3';
+  const lista = document.createElement('script'); lista.src = '/padrao/guias.js?v=4';
   lista.onload = () => {
     const todosG = window.GUIAS || [], aqui = location.pathname.split('/').filter(Boolean)[0];
     const eu = todosG.find(g => g.slug === aqui), outros = todosG.filter(g => g.slug !== aqui);
