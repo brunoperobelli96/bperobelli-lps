@@ -133,6 +133,10 @@ def conferir(slug):
     if not G.get('pdf'): avisos.append('sem PDF')
     for obrig in ('/padrao/guia.css?v=5', '/padrao/guia.js?v=5', 'rel="canonical"', 'id="tela"', 'class="barra"', 'class="rodape"', 'og:image', 'viewport'):
         if obrig not in src: erros.append(f'casca incompleta: falta {obrig}')
+    # imagem de compartilhamento: própria da página (gerada pelo padrao/capas.mjs) e o arquivo tem de existir
+    og = re.search(r'<meta property="og:image" content="https://bperobelli\.com\.br/([^"]+)">', src)
+    if og and og.group(1) == 'img/og.jpg': erros.append(f'imagem de compartilhamento ainda é a geral: rode node padrao/capas.mjs {slug}')
+    elif og and not os.path.exists(os.path.join(RAIZ, og.group(1))): erros.append(f'imagem de compartilhamento não existe: {og.group(1)}')
     if re.search(r'<style|gsap|jspdf', src): erros.append('página tem CSS/JS próprio ou biblioteca antiga')
     # voz: travessão e clichês fora dos textos de copiar
     visivel = json.dumps({k: v for k, v in G.items()}, ensure_ascii=False)

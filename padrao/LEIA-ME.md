@@ -187,6 +187,15 @@ Página que não é guia (parceria, kit) fica fora de `guias.js` de propósito e
 Depois de pôr a página na central, rode `python3 padrao/mapa.py`. Ele reescreve `sitemap.xml` e `robots.txt` a partir do
 `guias.js` e avisa se alguma página ficou sem o endereço oficial. Com `--acertar`, ele mesmo põe as duas linhas.
 
+## Imagem de compartilhamento (a que aparece no WhatsApp e no direct)
+
+Cada guia tem a sua, em `img/capas/<slug>.jpg` (1200 x 630): foto do Bruno, quantidade e IA, título e frase. Tudo sai do
+`guias.js`; o trecho em itálico vem do `<i>` do título da página. Depois de pôr a página na central, rode
+`node padrao/capas.mjs <slug>`: ele desenha a imagem e troca a linha `og:image` da página (a casca nasce apontando para a
+imagem geral, `img/og.jpg`, e a checagem 1 reprova enquanto ela não for trocada). Mudou o título, a frase ou a quantidade
+no `guias.js`? Rode de novo para a página. Sem nome de pasta, ele refaz todas. Página com imagem própria (a de comandos)
+fica como está. Precisa do Google Chrome instalado e de internet (para as letras).
+
 ## Conferência antes de publicar (duas checagens)
 
 1. `python3 padrao/conferir.py <slug>`: compara com a cópia em `_antigas/<slug>/` (todo texto de copiar e todo link continuam na página nova) e aponta travessão e campos faltando.
