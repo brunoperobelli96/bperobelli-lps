@@ -1,8 +1,11 @@
 # Como montar uma página de guia (padrão "Vitrine")
 
 Toda página isca do site usa o mesmo motor: `padrao/guia.css` + `padrao/guia.js`.
-A página só define o conteúdo em `window.GUIA`. Modelo completo e comentado: `configurar-chatgpt/index.html`.
-Modelo curto (só comandos em sequência): `chatgpt-dinheiro-esquecido/index.html`.
+A página só define o conteúdo em `window.GUIA`. Modelo completo: `configurar-chatgpt/index.html`.
+Modelo curto (só comandos em sequência, ver "Formato curto"): `chatgpt-dinheiro-esquecido/index.html`.
+
+Os comandos deste manual rodam de dentro da pasta do site (`bperobelli-lps`). "Site servido na máquina" quer dizer
+`python3 -m http.server 8765` rodando nessa pasta, com o site em `http://localhost:8765/`.
 
 ## Casca da página (copie igual, troque só o que está em MAIÚSCULAS)
 
@@ -58,10 +61,10 @@ Não escreva CSS nem JavaScript próprios na página. Se o conteúdo não couber
 | `termo` | Palavra usada nos botões de copiar: `'comando'` (padrão), `'prompt'`, `'código'`, `'pedido'`. |
 | `titulo` | Título grande. Curto. Pode ter UM trecho em `<i>…</i>` (fica roxo e itálico). Termina com ponto. |
 | `apoio` | Uma ou duas frases abaixo do título. |
-| `fatos` | Três etiquetas curtas, ex.: `['7 prompts', 'Funciona no plano gratuito', 'Leva 5 minutos']`. Só fatos que estão na página. |
+| `fatos` | Até três etiquetas curtas, ex.: `['7 prompts', 'Funciona no plano gratuito', 'Leva 5 minutos']`. Só fatos que estão na página. |
 | `pdf` | Nome do arquivo PDF na pasta da página (`'nome-curto-bperobelli.pdf'`). Ver "PDF" abaixo. |
 | `pdfRotulo` | (opcional) texto do botão do PDF, se o padrão não servir. |
-| `exemplo` | (opcional) `{titulo, img, w, h, alt, legenda}`: imagem de resultado real logo abaixo do topo. Só se a página antiga já tinha a imagem. |
+| `exemplo` | (opcional) `{titulo, img, w, h, alt, legenda}`: imagem de resultado real logo abaixo do topo. Só resultado de verdade, tirado da própria IA; nunca montado. |
 | `secoes` | Lista de seções, na ordem em que aparecem. Ver abaixo. |
 | `lugares` | (opcional) `{selo, titulo, itens: [['Nome', 'frase'], …]}`: grade de cartõezinhos informativos. |
 | `cuidados` | (opcional) `{selo, titulo, apoio, itens: [['Nome', 'frase'], …]}`: lista de alertas. |
@@ -71,7 +74,7 @@ Não escreva CSS nem JavaScript próprios na página. Se o conteúdo não couber
 ### Seção (`secoes[i]`)
 
 ```js
-{ id: 'prompts',            // âncora (#prompts). Obrigatório. Preserve os ids que a página antiga usava em links.
+{ id: 'prompts',            // âncora (#prompts). Obrigatório. Em página que já existe, mantenha os ids: há links apontando para eles.
   nav: 'Os prompts',        // nome curto no índice de botões do topo (até ~18 letras)
   selo: 'Prompts prontos',  // etiqueta pequena
   titulo: 'Cole direto no ChatGPT',
@@ -118,12 +121,30 @@ Se um item tem vários prompts, cada prompt vira um cartão, com `rotulo` dizend
 { tipo: 'cuidados', itens: [['Nome', 'frase'], …] }   // lista com "!"
 ```
 
+### Formato curto (só comandos em sequência)
+
+Quando a página é uma lista só de comandos, estes campos entram no lugar de `secoes`. O motor monta com eles uma seção
+única, com a âncora `#comandos` e a contagem na etiqueta ("3 comandos").
+
+```js
+comandosTitulo: 'Copie na ordem, na mesma conversa',  // título da seção
+comandosApoio: 'Uma frase.',                          // opcional
+modo: '<b>Antes de colar:</b> …',                     // opcional, caixa de aviso antes dos cartões
+comandos: [ { titulo: '…', desc: '…', texto: '…' } ], // cartões, iguais aos de uma seção
+nota: 'Observação final (HTML simples).',             // opcional
+// OU, no lugar de `comandos`, os comandos separados em etapas:
+grupos: [ { nome: 'Etapa', apoio: 'opcional', comandos: [ … ], extra: 'Aviso no fim da etapa (opcional).' } ],
+```
+
+Os outros campos de `GUIA` (`selo`, `titulo`, `apoio`, `fatos`, `pdf`, `exemplo`, `lugares`, `cuidados`, `fontes`) valem igual.
+Se a página precisa de mais de uma seção, use `secoes`.
+
 ## Regras de conteúdo
 
 1. **O que a pessoa veio buscar vem primeiro.** Se o vídeo prometeu prompts, a primeira seção são os prompts. Explicação ("como usar", "o que você recebe") vem depois, curta.
 2. **Texto de copiar é sagrado.** Prompt, comando e código ficam idênticos ao original (sem aspas em volta). Não resuma, não "melhore".
-3. **Links e imagens são preservados.** Todo link externo e toda imagem da página antiga continuam na nova.
-4. **Nada inventado.** Nenhum número, exemplo, promessa ou recurso que não estivesse na página antiga.
+3. **Links e imagens são preservados.** Em página que já existe, todo link externo e toda imagem continuam nela depois da mudança.
+4. **Nada inventado.** Nenhum número, exemplo, promessa ou recurso que não esteja no conteúdo de origem: a própria página, quando ela já existe, ou o material que o Bruno mandou, em página nova.
 5. **Voz do Bruno**: frases curtas, simples, diretas, segunda pessoa ("você"). Sem travessão (—). Sem construções do tipo "não é X, é Y" / "não X, mas Y". Sem jargão e sem palavras de IA ("desbloqueie", "potencialize", "mergulhe", "jornada", "revolucione", "poderoso"). Sem emoji.
 6. **Nada de data ou "último vídeo"** nos títulos. Sem venda e sem captura de e-mail.
 7. **Celular primeiro**: títulos curtos, parágrafos de até 3 linhas, no máximo ~6 seções.
@@ -141,7 +162,7 @@ O arquivo sai com o nome que está em `GUIA.pdf`, dentro da pasta. Mudou o conte
 
 ## Fechamento obrigatório: alimentar a página central
 
-A página inicial (`/index.html`) e o "Veja também" de cada guia leem tudo de `padrao/guias.js`. A página só está pronta quando a central sabe dela. **Este é sempre o último passo antes das checagens**, em página nova e em página alterada.
+A página inicial (`/index.html`) e o "Veja também" de cada guia leem tudo de `padrao/guias.js`. A página só está pronta quando a central sabe dela. **Este passo vem sempre com a página já escrita e antes do mapa do site, da imagem de compartilhamento e das checagens**, em página nova e em página alterada.
 
 ### Página nova
 
@@ -198,7 +219,7 @@ fica como está. Precisa do Google Chrome instalado e de internet (para as letra
 
 ## Conferência antes de publicar (duas checagens)
 
-1. `python3 padrao/conferir.py <slug>`: compara com a cópia em `_antigas/<slug>/` (todo texto de copiar e todo link continuam na página nova) e aponta travessão e campos faltando.
+1. `python3 padrao/conferir.py <slug>`: compara com a cópia em `_antigas/<slug>/index.html` (todo texto de copiar e todo link continuam na página) e aponta travessão e campos faltando. Página nova não tem cópia: ele avisa e confere o resto.
 2. Tela de celular: com o site servido na máquina (porta 8765), abrir `/_ferramentas/checar-tela.html?paginas=<slug>,<slug>`. A ferramenta abre cada página em 375 px e confere rolagem de lado, tela montada, texto quebrado, toque menor que 44 px, imagens, PDF, links internos, âncoras e erro de JavaScript. Sem `?paginas=` ela confere todas as páginas de `padrao/guias.js`.
 
 Para conferir tudo de uma vez: `python3 padrao/conferir.py --todas`. Só publica com as duas checagens limpas.
